@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farmacia · Animal Medical Center</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F7FD6">
+<link rel="icon" type="image/png" href="img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=29">
+<link rel="stylesheet" href="css/secciones-comun.css?v=1">
+<link rel="stylesheet" href="css/seccion-farmacia.css?v=1">
+</head>
+<body>
+
+<!-- Solo para ver la sección suelta (no se copia): -->
+<div class="fa-demo-lead">
+  <p><strong>Farmacia</strong></p>
+  <p>Prototipo de la sección. Desliza hacia abajo <span aria-hidden="true">↓</span></p>
+</div>
+
+<!-- copiar desde aquí -->
+<!-- ===== Farmacia: vitrina en abanico con filtros (Flip) y 3 sellos de servicio =====
+     CSS: css/seccion-farmacia.css · JS: js/seccion-farmacia.js (necesita gsap, ScrollTrigger, Flip y secciones-comun.js).
+     Sin JS: se ven las 4 categorías y los filtros quedan ocultos (no hay botones muertos). -->
+<section class="sc fa" id="farmacia" aria-labelledby="fa-titulo">
+  <svg class="fa-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="faGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#DDBB63"/>
+        <stop offset=".55" stop-color="#B8903C"/>
+        <stop offset="1" stop-color="#8E6C28"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Farmacia veterinaria</p>
+      <h2 class="sc-title" id="fa-titulo" data-sc-titulo>Todo lo que tu mascota necesita, en un solo lugar</h2>
+      <div class="sc-head__side">
+        <p class="sc-lede">Lo que el médico receta, lo encuentras aquí mismo. Productos veterinarios confiables, con asesoría profesional incluida.</p>
+        <p class="sc-cta">
+          <a class="sc-btn globo globo--oro" href="farmacia.html">Ver catálogo y precios</a>
+          <a class="sc-btn sc-btn--line globo globo--wa" href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener"
+             aria-label="Pedir por WhatsApp. Se abre en una pestaña nueva.">Pedir por WhatsApp</a>
+        </p>
+      </div>
+    </header>
+
+    <!-- Filtros: los muestra seccion-farmacia.js (sin JS quedan ocultos) -->
+    <div class="fa-filtros" role="group" aria-label="Filtrar las categorías de la farmacia" hidden>
+      <button class="fa-filtro globo globo--chip" type="button" data-fa-filtro="todo" aria-pressed="true"><span class="fa-filtro__marca" aria-hidden="true"></span><span class="fa-filtro__txt">Todo</span></button>
+      <button class="fa-filtro globo globo--chip" type="button" data-fa-filtro="prevencion" aria-pressed="false"><span class="fa-filtro__txt">Prevención</span></button>
+      <button class="fa-filtro globo globo--chip" type="button" data-fa-filtro="tratamiento" aria-pressed="false"><span class="fa-filtro__txt">Tratamiento</span></button>
+      <button class="fa-filtro globo globo--chip" type="button" data-fa-filtro="nutricion" aria-pressed="false"><span class="fa-filtro__txt">Nutrición</span></button>
+    </div>
+    <p class="fa-estado" role="status" aria-live="polite"></p>
+
+    <!-- Vitrina: li = lugar en la fila (lo mueve Flip) · .fa-fan = arco del abanico · .fa-card = inclinación (base común) -->
+    <ul class="fa-list" aria-label="Categorías de la farmacia">
+      <li class="fa-item" data-fa-grupo="prevencion">
+        <div class="fa-fan">
+          <article class="fa-card" data-sc-inclina aria-labelledby="fa-c1">
+            <div class="fa-foto">
+              <img class="fa-foto__img fa-foto__img--vacunas" src="img/farmacia/vacunas-1024.webp"
+                srcset="img/farmacia/vacunas-640.webp 640w, img/farmacia/vacunas-1024.webp 1024w"
+                sizes="(min-width: 1024px) min(22vw, 320px), min(78vw, 320px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Una veterinaria prepara un frasco de vacuna junto a un cachorro beagle sentado en la mesa de examen">
+            </div>
+            <div class="fa-body">
+              <div class="fa-top">
+                <span class="fa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                  <g transform="rotate(-45 12 12)">
+                    <rect class="fa-g" x="7.6" y="9.6" width="4.6" height="4.8" rx=".6"/>
+                    <rect x="7" y="9.3" width="9.2" height="5.4" rx="1.1"/>
+                    <path d="M16.2 12h3M19.2 9.6v4.8M7 12H2.8M16.2 8.4v7.2"/>
+                  </g>
+                </svg></span>
+                <span class="fa-tag">Prevención</span>
+              </div>
+              <h3 class="fa-name" id="fa-c1">Vacunas</h3>
+              <p class="fa-text">Protección contra las enfermedades más comunes en perros y gatos.</p>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="fa-item" data-fa-grupo="prevencion">
+        <div class="fa-fan">
+          <article class="fa-card" data-sc-inclina aria-labelledby="fa-c2">
+            <div class="fa-foto">
+              <img class="fa-foto__img fa-foto__img--desparasitacion" src="img/farmacia/desparasitacion-1024.webp"
+                srcset="img/farmacia/desparasitacion-640.webp 640w, img/farmacia/desparasitacion-1024.webp 1024w"
+                sizes="(min-width: 1024px) min(22vw, 320px), min(78vw, 320px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Un veterinario aplica una pipeta en la nuca de un gato naranja tranquilo, echado sobre una manta">
+            </div>
+            <div class="fa-body">
+              <div class="fa-top">
+                <span class="fa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 3.2 19 6v5.3c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/>
+                  <g class="fa-g">
+                    <ellipse cx="12" cy="14.3" rx="2.3" ry="1.85"/>
+                    <circle cx="9.5" cy="11.5" r=".95"/>
+                    <circle cx="11.1" cy="9.9" r="1"/>
+                    <circle cx="12.9" cy="9.9" r="1"/>
+                    <circle cx="14.5" cy="11.5" r=".95"/>
+                  </g>
+                </svg></span>
+                <span class="fa-tag">Prevención</span>
+              </div>
+              <h3 class="fa-name" id="fa-c2">Desparasitación</h3>
+              <p class="fa-text">Prevención y control de pulgas, garrapatas y parásitos internos.</p>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="fa-item" data-fa-grupo="tratamiento">
+        <div class="fa-fan">
+          <article class="fa-card" data-sc-inclina aria-labelledby="fa-c3">
+            <div class="fa-foto">
+              <img class="fa-foto__img fa-foto__img--medicamentos" src="img/farmacia/medicamentos-1024.webp"
+                srcset="img/farmacia/medicamentos-640.webp 640w, img/farmacia/medicamentos-1024.webp 1024w"
+                sizes="(min-width: 1024px) min(22vw, 320px), min(78vw, 320px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Manos con guantes azules toman una caja blanca de una repisa ordenada; al fondo, una dueña espera con su perro">
+            </div>
+            <div class="fa-body">
+              <div class="fa-top">
+                <span class="fa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                  <rect class="fa-g" x="7.4" y="3.2" width="9.2" height="3.6" rx="1"/>
+                  <rect x="7.4" y="3.2" width="9.2" height="3.6" rx="1"/>
+                  <rect x="6.4" y="6.8" width="11.2" height="14" rx="2.3"/>
+                  <path d="M12 11.1v5.4M9.3 13.8h5.4"/>
+                </svg></span>
+                <span class="fa-tag">Tratamiento</span>
+              </div>
+              <h3 class="fa-name" id="fa-c3">Medicamentos</h3>
+              <p class="fa-text">Amplia variedad de fármacos veterinarios para cada tratamiento.</p>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="fa-item" data-fa-grupo="nutricion">
+        <div class="fa-fan">
+          <article class="fa-card" data-sc-inclina aria-labelledby="fa-c4">
+            <div class="fa-foto">
+              <img class="fa-foto__img fa-foto__img--alimentos" src="img/farmacia/alimentos-1024.webp"
+                srcset="img/farmacia/alimentos-640.webp 640w, img/farmacia/alimentos-1024.webp 1024w"
+                sizes="(min-width: 1024px) min(22vw, 320px), min(78vw, 320px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Un border collie come de un plato blanco junto a un saco de alimento y una taza medidora dorada">
+            </div>
+            <div class="fa-body">
+              <div class="fa-top">
+                <span class="fa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                  <g class="fa-g">
+                    <circle cx="8.6" cy="10.4" r="1.45"/>
+                    <circle cx="11.9" cy="9.6" r="1.55"/>
+                    <circle cx="15.3" cy="10.4" r="1.45"/>
+                    <circle cx="10.3" cy="7.3" r="1.25"/>
+                    <circle cx="13.7" cy="7.3" r="1.25"/>
+                  </g>
+                  <path d="M3.4 12.2h17.2l-1.7 6a2 2 0 0 1-1.9 1.5H7a2 2 0 0 1-1.9-1.5z"/>
+                </svg></span>
+                <span class="fa-tag">Nutrición</span>
+              </div>
+              <h3 class="fa-name" id="fa-c4">Alimentos balanceados</h3>
+              <p class="fa-text">Nutrición de calidad y dietas especiales recomendadas por el médico.</p>
+            </div>
+          </article>
+        </div>
+      </li>
+    </ul>
+    <p class="fa-pista" aria-hidden="true">Desliza para ver más <span>→</span></p>
+
+    <!-- Los 3 servicios de la farmacia: sellos dorados sobre un «sobre» de papel. El nombre va dentro del sello (h3). -->
+    <ul class="fa-servicios">
+      <li class="fa-serv">
+        <div class="sc-sello fa-sello" data-sc-sello="-9">
+          <h3 class="sc-sello__cara fa-sello__cara">
+            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="fa-sello__luz" d="M12 4.2c4.6 0 8 3 8 6.9s-3.4 6.9-8 6.9c-1 0-1.9-.1-2.8-.4L5 19.3l1.1-3.4C4.8 14.7 4 13 4 11.1 4 7.2 7.4 4.2 12 4.2z"/>
+              <path d="M12 4.2c4.6 0 8 3 8 6.9s-3.4 6.9-8 6.9c-1 0-1.9-.1-2.8-.4L5 19.3l1.1-3.4C4.8 14.7 4 13 4 11.1 4 7.2 7.4 4.2 12 4.2z"/>
+              <path d="M8.6 11.2h.01M12 11.2h.01M15.4 11.2h.01" stroke-width="2.4"/>
+            </svg>
+            <span>Pedido por WhatsApp</span>
+          </h3>
+        </div>
+        <p class="fa-serv__txt">Escríbenos el producto y te confirmamos disponibilidad y precio en horario de atención. Preparamos tu pedido para que solo pases a retirarlo.</p>
+      </li>
+      <li class="fa-serv">
+        <div class="sc-sello fa-sello" data-sc-sello="7">
+          <h3 class="sc-sello__cara fa-sello__cara">
+            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect class="fa-sello__luz" x="9" y="8.2" width="11.4" height="11.6" rx="1.8"/>
+              <rect x="9" y="8.2" width="11.4" height="11.6" rx="1.8"/>
+              <path d="M12 8.2V6.9a2.7 2.7 0 0 1 5.4 0v1.3M2.8 11.4h4M1.8 14.6h5.2M3.8 17.8h3.2"/>
+            </svg>
+            <span>Entrega a domicilio</span>
+          </h3>
+        </div>
+        <p class="fa-serv__txt">¿No puedes acercarte? Llevamos el tratamiento y los productos hasta la puerta de tu casa.</p>
+      </li>
+      <li class="fa-serv">
+        <div class="sc-sello fa-sello" data-sc-sello="-5">
+          <h3 class="sc-sello__cara fa-sello__cara">
+            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle class="fa-sello__luz" cx="18.6" cy="11.6" r="2.4"/>
+              <path d="M5.6 3.4v5a4.4 4.4 0 0 0 8.8 0v-5M4.4 3.4h2.4M13.2 3.4h2.4M10 12.8v2.6a4.3 4.3 0 0 0 8.6 0V14"/>
+              <circle cx="18.6" cy="11.6" r="2.4"/>
+            </svg>
+            <span>Asesoría profesional</span>
+          </h3>
+        </div>
+        <p class="fa-serv__txt">Cada producto con la orientación de nuestro equipo veterinario. Dosis, uso correcto y seguridad para tu mascota.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- fin -->
+
+<div class="fa-demo-tail" aria-hidden="true"></div>
+
+<script src="js/vendor/gsap-3.15/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/SplitText.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/Flip.min.js?v=1" defer></script>
+<script src="js/secciones-comun.js?v=1" defer></script>
+<script src="js/seccion-farmacia.js?v=1" defer></script>
+</body>
+</html>

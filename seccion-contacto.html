@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto con agenda · Animal Medical Center</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F7FD6">
+<link rel="icon" type="image/png" href="img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=29">
+<link rel="stylesheet" href="css/secciones-comun.css?v=1">
+<link rel="stylesheet" href="css/seccion-contacto.css?v=1">
+</head>
+<body class="co-demo">
+
+<!-- Solo para ver el prototipo suelto (no se copia): -->
+<div class="co-demo-lead">
+  <p><strong>Contacto con agenda</strong></p>
+  <p>Prototipo de la sección. Desliza hacia abajo <span aria-hidden="true">↓</span></p>
+</div>
+
+<!-- copiar desde aquí -->
+<!-- ===== Contacto con agenda (#4 de la investigación: agenda elástica con atajos y pase dorado) =====
+     Sin JS: se ven el portal, WhatsApp y el mensaje directo (formulario normal a wa.me).
+     Con JS (js/seccion-contacto.js): días, preferencia y pase dorado. Los datos no salen del navegador
+     hasta que la persona toca «Enviar por WhatsApp». Los horarios conservan data-cfg (panel de la clínica). -->
+<section class="sc co" id="contacto" aria-labelledby="co-title">
+  <svg class="co-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="coGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#DDBB63"/>
+        <stop offset=".55" stop-color="#B8903C"/>
+        <stop offset="1" stop-color="#8E6C28"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Contáctanos</p>
+      <h2 class="sc-title" id="co-title" data-sc-titulo>Estamos a un clic de distancia</h2>
+      <div class="sc-head__side">
+        <p class="sc-lede">Agenda tu cita en el portal o resuelve tus dudas.</p>
+        <p class="sc-cta">
+          <a class="sc-btn sc-btn--line globo globo--linea" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener"
+             aria-label="Ir al portal de pre-consulta y citas. Se abre en una pestaña nueva.">Ir al portal de citas</a>
+        </p>
+      </div>
+    </header>
+
+    <div class="co-grid">
+      <!-- ===== Agenda ===== -->
+      <div class="co-agenda" id="co-agenda" data-modo="agenda">
+        <fieldset class="co-modo">
+          <legend class="co-oculto">¿Cómo quieres contactarnos?</legend>
+          <label class="co-modo__op"><input type="radio" name="co-modo" value="agenda" checked><span>Agendar consulta</span></label>
+          <label class="co-modo__op"><input type="radio" name="co-modo" value="escribir"><span>Escribir directo</span></label>
+        </fieldset>
+
+        <div class="co-panel co-panel--agenda">
+          <!-- Sin JS -->
+          <div class="co-sinjs">
+            <p class="co-sinjs__txt">Elige el día y la hora en el portal de pre-consulta, o escríbenos por WhatsApp y te ayudamos a agendar.</p>
+            <p class="co-acciones">
+              <a class="sc-btn globo globo--oro" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Agendar en el portal</a>
+              <a class="sc-btn sc-btn--line globo globo--wa" href="https://wa.me/593969688873" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            </p>
+          </div>
+
+          <!-- Con JS -->
+          <form class="co-form" id="co-form" hidden novalidate>
+            <fieldset class="co-campo">
+              <legend class="co-etq">¿Qué día te queda mejor?</legend>
+              <div class="co-atajos" id="co-atajos" role="group" aria-label="Atajos de día"></div>
+              <div class="co-dias" id="co-dias" role="radiogroup" aria-label="Próximos 14 días"></div>
+              <p class="co-horario" id="co-horario" aria-live="polite">
+                <span class="co-ic co-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.2"/><path class="co-g" d="M12 7.6v4.6l3 1.9" stroke="url(#coGold)" stroke-width="2"/></svg></span>
+                <span id="co-horario-txt"></span>
+              </p>
+            </fieldset>
+
+            <fieldset class="co-campo">
+              <legend class="co-etq">¿A qué hora prefieres?</legend>
+              <div class="co-chips">
+                <label class="co-chip"><input type="radio" name="co-pref" value="manana"><span>Mañana</span></label>
+                <label class="co-chip"><input type="radio" name="co-pref" value="tarde"><span>Tarde</span></label>
+                <label class="co-chip"><input type="radio" name="co-pref" value="igual" checked><span>Me da igual</span></label>
+              </div>
+              <p class="co-nota" id="co-nota-pref" hidden></p>
+            </fieldset>
+
+            <div class="co-fila">
+              <div class="co-campo co-campo--nombre">
+                <label class="co-etq" for="co-nombre">Nombre de tu mascota <span class="co-opc">(opcional)</span></label>
+                <input class="co-input" id="co-nombre" name="nombre" type="text" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Luna">
+              </div>
+              <fieldset class="co-campo">
+                <legend class="co-etq">Especie</legend>
+                <div class="co-chips">
+                  <label class="co-chip"><input type="radio" name="co-especie" value="perro"><span>Perro</span></label>
+                  <label class="co-chip"><input type="radio" name="co-especie" value="gato"><span>Gato</span></label>
+                  <label class="co-chip"><input type="radio" name="co-especie" value="otro"><span>Otro</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="co-campo">
+              <legend class="co-etq">Motivo</legend>
+              <div class="co-chips">
+                <label class="co-chip"><input type="radio" name="co-motivo" value="consulta" checked><span>Consulta</span></label>
+                <label class="co-chip"><input type="radio" name="co-motivo" value="vacuna"><span>Vacuna o desparasitación</span></label>
+                <label class="co-chip"><input type="radio" name="co-motivo" value="control"><span>Control</span></label>
+                <label class="co-chip"><input type="radio" name="co-motivo" value="otro"><span>Otro</span></label>
+              </div>
+            </fieldset>
+
+            <p class="co-enviar"><button class="sc-btn globo globo--oro" type="submit">Ver mi solicitud</button></p>
+            <p class="co-aviso">Es una solicitud: la clínica te confirma el horario por WhatsApp.</p>
+          </form>
+
+          <!-- Pase dorado (aparece al terminar) -->
+          <div class="co-pase-zona" id="co-pase-zona" hidden>
+            <article class="co-pase" id="co-pase" data-sc-inclina aria-labelledby="co-pase-titulo" tabindex="-1">
+              <div class="co-pase__cabeza">
+                <p class="co-pase__marca" aria-hidden="true"><img src="img/logo-isotype.png?v=3" alt="" width="240" height="240" loading="lazy" decoding="async"><span>Animal Medical Center</span></p>
+                <h3 class="co-pase__titulo" id="co-pase-titulo">Solicitud lista para enviar</h3>
+                <p class="co-pase__sub">Envíanosla por WhatsApp y te confirmamos el horario.</p>
+              </div>
+              <div class="co-pase__corte" aria-hidden="true"></div>
+              <dl class="co-pase__datos">
+                <div><dt>Día</dt><dd id="co-r-dia"></dd></div>
+                <div><dt>Horario de ese día</dt><dd id="co-r-horario"></dd></div>
+                <div><dt>Preferencia</dt><dd id="co-r-pref"></dd></div>
+                <div><dt>Mascota</dt><dd id="co-r-mascota"></dd></div>
+                <div><dt>Motivo</dt><dd id="co-r-motivo"></dd></div>
+              </dl>
+              <p class="co-pase__acciones">
+                <a class="sc-btn co-pase__wa globo globo--wa" id="co-wa" href="https://wa.me/593969688873" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+              </p>
+              <p class="co-pase__alt"><a href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Prefiero llenar la pre-consulta en el portal</a></p>
+              <p class="co-pase__alt"><button class="co-volver" id="co-volver" type="button">Cambiar datos</button></p>
+            </article>
+          </div>
+        </div>
+
+        <div class="co-panel co-panel--escribir">
+          <form class="co-msg" id="co-msg" action="https://wa.me/593969688873" method="get" target="_blank">
+            <label class="co-etq" for="co-texto">Tu mensaje</label>
+            <textarea class="co-input co-texto" id="co-texto" name="text" rows="4" required
+              placeholder="Hola, quisiera consultar por mi mascota…"></textarea>
+            <p class="co-enviar"><button class="sc-btn globo globo--wa" type="submit">Enviar por WhatsApp</button></p>
+          </form>
+          <p class="co-etq co-etq--correos">O escríbenos un correo</p>
+          <ul class="co-correos">
+            <li><a href="mailto:info@vetanimalmedicalcenter.com">info<wbr>@vetanimalmedicalcenter.com</a></li>
+            <li><a href="mailto:citas@vetanimalmedicalcenter.com">citas<wbr>@vetanimalmedicalcenter.com</a></li>
+            <li><a href="mailto:farmacia@vetanimalmedicalcenter.com">farmacia<wbr>@vetanimalmedicalcenter.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== Datos y mapa ===== -->
+      <div class="co-lado">
+        <div class="co-datos">
+          <ul class="co-lista">
+            <li class="co-item">
+              <span class="co-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s6.5-6.6 6.5-11.4A6.5 6.5 0 0 0 5.5 9.6C5.5 14.4 12 21 12 21z"/><circle class="co-g" cx="12" cy="9.6" r="2.6"/></svg></span>
+              <div class="co-item__txt">
+                <p class="co-item__tit">Dirección</p>
+                <p>Av. Simón Bolívar y Libertad, esquina · Barrio Central · Santa Rosa – El Oro – Ecuador</p>
+                <a class="co-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Sim%C3%B3n+Bol%C3%ADvar+y+Libertad,+Santa+Rosa,+El+Oro,+Ecuador" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="co-item">
+              <span class="co-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.2"/><path class="co-g" d="M12 7.6v4.6l3 1.9" stroke="url(#coGold)" stroke-width="2"/></svg></span>
+              <div class="co-item__txt">
+                <p class="co-item__tit">Horario</p>
+                <ul class="co-horas">
+                  <li><span>Lunes a Viernes</span><span data-cfg="horario_lv">Con cita previa</span></li>
+                  <li><span>Sábados</span><span data-cfg="horario_sab">08:00 – 13:00</span></li>
+                  <li><span>Domingos</span><span data-cfg="horario_dom">08:00 – 13:00</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="co-item">
+              <span class="co-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.6a8.4 8.4 0 0 0-7.3 12.6L3.6 20.4l4.3-1.1A8.4 8.4 0 1 0 12 3.6z"/><g class="co-g"><circle cx="8.6" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="15.4" cy="12" r="1.15"/></g></svg></span>
+              <div class="co-item__txt">
+                <p class="co-item__tit">WhatsApp</p>
+                <a class="co-link co-link--fuerte" href="https://wa.me/593969688873" target="_blank" rel="noopener">0969688873</a>
+              </div>
+            </li>
+            <li class="co-item">
+              <span class="co-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.4"/><path class="co-g" d="M3.8 7.2 12 13l8.2-5.8" stroke="url(#coGold)" stroke-width="1.9"/></svg></span>
+              <div class="co-item__txt">
+                <p class="co-item__tit">Correos</p>
+                <a class="co-link" href="mailto:info@vetanimalmedicalcenter.com">info<wbr>@vetanimalmedicalcenter.com</a>
+                <a class="co-link" href="mailto:citas@vetanimalmedicalcenter.com">citas<wbr>@vetanimalmedicalcenter.com</a>
+                <a class="co-link" href="mailto:farmacia@vetanimalmedicalcenter.com">farmacia<wbr>@vetanimalmedicalcenter.com</a>
+              </div>
+            </li>
+          </ul>
+          <ul class="co-redes" aria-label="Redes sociales">
+            <li><a class="co-red" href="https://www.facebook.com/AnimalMedicalCenterEC/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12Z"/></svg></a></li>
+            <li><a class="co-red" href="https://www.instagram.com/vet_animalmedicalcenter/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="co-red--trazo"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" class="co-red__punto"/></svg></a></li>
+            <li><a class="co-red" href="https://www.tiktok.com/@animalmedicalcenterec" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3c.3 2.2 1.6 3.9 3.8 4.1v2.7c-1.3.1-2.6-.3-3.8-1v6.3a5.7 5.7 0 11-5.7-5.7c.3 0 .6 0 .9.1v2.8a3 3 0 102.1 2.8V3H16Z"/></svg></a></li>
+            <li><a class="co-red" href="https://www.youtube.com/@AnimalMedicalCenterEC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 00-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 001.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 001.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 001.8-1.8C23 15.2 23 12 23 12Zm-13 3V9l5 3-5 3Z"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="co-mapa">
+          <iframe title="Ubicación de Animal Medical Center en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.%20Sim%C3%B3n%20Bol%C3%ADvar%20y%20Libertad,%20Santa%20Rosa,%20El%20Oro,%20Ecuador&amp;z=16&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- fin -->
+
+<script src="js/vendor/gsap-3.15/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/SplitText.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/Flip.min.js?v=1" defer></script>
+<script src="js/secciones-comun.js?v=1" defer></script>
+<script src="js/seccion-contacto.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+/* ============================================================
+   Cabecera de vidrio líquido — Animal Medical Center (css/cabecera-vidrio.css)
+   Va con js/cabecera-vidrio.js (sin dependencias) y con el <svg> del filtro que
+   está dentro del <header>. Cárgalo después de styles.css, hero-nuevo.css y
+   botones-nuevo.css: pisa los estilos viejos del menú solo cuando el header
+   tiene la clase .cv.
+
+   Capas de la píldora (de atrás hacia adelante):
+     .cv-vidrio ........ el vidrio: desenfoca y tiñe lo de atrás (backdrop-filter)
+                         · en Chrome/Edge además refracta el borde (filtro SVG
+                           #cvRefraccion, lo arma el JS con la medida exacta)
+                         · en Safari/Firefox: desenfoque + saturación (respaldo)
+       .cv-velo ........ tinte azul (modo cielo)        } se cruzan por opacidad
+       ::after ......... tinte blanco (modo claro)      } al cambiar de modo
+       .cv-halo ........ brillo interior cálido que sigue al destello
+       ::before ........ filo especular blanco de 1 px (luz que pega en el canto)
+       .cv-destello .... anillo de 1,5 px donde vive el destello dorado (.cv-luz)
+     marca · enlaces · botón: encima del vidrio
+
+   Dos modos (los pone el JS según lo que hay debajo):
+     sobre el cielo del hero ... vidrio azul, texto blanco
+     .cv-claro (resto) ......... vidrio claro esmerilado, texto azul marino
+   Sin JS: el modo claro entra con .scrolled (lo pone hero-nuevo.js).
+   ============================================================ */
+
+.site-header.cv{
+  --cv-alto:64px;                 /* alto de la píldora */
+  --cv-arriba:14px;               /* separación del borde de arriba */
+  --cv-lado:16px;                 /* separación de los costados */
+  --cv-tinta:#FFFFFF;
+  --cv-sub:#FFF4DA;               /* subtítulo de la marca sobre el cielo (champaña muy claro: pasa AA) */
+  --cv-foco:#FFFFFF;
+  --cv-foco-halo:rgba(14,20,51,.55);
+  --cv-hover:rgba(255,255,255,.16);
+  --cv-sombra-texto:0 1px 2px rgba(6,24,74,.28);
+  /* Las dos capas de tinte se cruzan por opacidad (un degradado no se puede animar):
+     --cv-velo  = vidrio azul sobre el cielo (velo azul profundo + brillo en los cantos)
+     --cv-blanco = vidrio claro esmerilado
+     Valores para navegadores sin backdrop-filter (casi opacos); abajo se aclaran. */
+  --cv-brillo-cantos:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 16%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 78%,rgba(255,255,255,.10) 100%);
+  --cv-velo:var(--cv-brillo-cantos),linear-gradient(rgba(22,70,160,.62),rgba(22,70,160,.62));
+  --cv-blanco:rgba(255,255,255,.95);
+  --cv-o-cielo:1;
+  --cv-o-claro:0;
+  /* misma forma de lista en los dos modos (4 internas + 2 externas): así la sombra se funde, no salta */
+  --cv-sombra:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    inset 0 10px 18px -12px rgba(255,255,255,.38),
+    inset 0 -8px 16px -12px rgba(255,255,255,.22),
+    0 14px 34px -16px rgba(6,26,82,.55),
+    0 2px 6px -2px rgba(6,26,82,.18);
+  --cv-filo:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.22) 30%,rgba(255,255,255,.06) 52%,rgba(255,255,255,.14) 78%,rgba(255,255,255,.5) 100%);
+  --cv-halo-alfa:.32;
+
+  position:fixed;inset:0 0 auto;z-index:60;
+  padding:var(--cv-arriba) var(--cv-lado) 0;
+  background:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;   /* el vidrio va en la píldora, no en toda la franja */
+  pointer-events:none;                                  /* la franja transparente no tapa clics */
+  transition:none;
+}
+.site-header.cv.scrolled{padding:var(--cv-arriba) var(--cv-lado) 0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Con backdrop-filter (Chrome, Edge, Safari, Firefox): velo azul del 34 al 46 % (el texto blanco pasa AA
+   por el velo, no por el desenfoque) y blanco al ~97 % (aunque el navegador no pinte el desenfoque,
+   el texto de atrás no se lee ni se mezcla con el menú; Safari y Firefox lo esmerilan encima). */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .site-header.cv{
+    /* más denso abajo: ahí llega el brillo de las letras blancas del hero cuando suben con el mouse */
+    --cv-velo:var(--cv-brillo-cantos),linear-gradient(180deg,rgba(10,44,122,.34) 0%,rgba(10,44,122,.37) 40%,rgba(10,44,122,.46) 100%);
+    --cv-blanco:linear-gradient(180deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.97) 45%,rgba(255,255,255,.97) 70%,rgba(255,255,255,.98) 100%);
+  }
+}
+/* Chrome / Edge de escritorio (lo decide el JS, que además arma el mapa de refracción):
+   ahí el desenfoque se pinta seguro, así que el blanco puede ser más transparente */
+.site-header.cv.cv-refracta{
+  --cv-blanco:linear-gradient(180deg,rgba(255,255,255,.91) 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,.84) 70%,rgba(255,255,255,.89) 100%);
+}
+
+/* Modo claro: sobre secciones blancas, azul marino y fotos (y sobre las letras del hero) */
+.site-header.cv.cv-claro,
+.site-header.cv.scrolled:not(.cv-listo){
+  --cv-tinta:#0E1433;
+  --cv-sub:#5A4415;               /* dorado oscuro: AA aunque debajo pase una foto */
+  --cv-foco:#2D5BE3;
+  --cv-foco-halo:rgba(255,255,255,.9);
+  --cv-hover:rgba(14,20,51,.06);
+  --cv-sombra-texto:none;
+  --cv-o-cielo:0;
+  --cv-o-claro:1;
+  --cv-sombra:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 0 0 1px rgba(14,20,51,.07),
+    inset 0 -10px 18px -14px rgba(14,20,51,.10),
+    inset 0 0 0 0 rgba(255,255,255,0),
+    0 12px 30px -14px rgba(14,20,51,.34),
+    0 2px 6px -2px rgba(14,20,51,.10);
+  --cv-filo:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.5) 35%,rgba(255,255,255,.2) 60%,rgba(255,255,255,.7) 100%);
+  --cv-halo-alfa:.22;
+}
+
+/* ---------- La píldora ---------- */
+.site-header.cv .nav{
+  position:relative;isolation:isolate;                 /* el vidrio (z -1) queda detrás de la marca y los enlaces */
+  pointer-events:auto;
+  width:100%;max-width:1180px;height:var(--cv-alto);margin-inline:auto;
+  padding:0 9px 0 9px;gap:16px;border-radius:999px;
+}
+@media (min-width:761px){
+  .site-header.cv .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .site-header.cv .brand{justify-self:start}
+  .site-header.cv .nav-cta{justify-self:end}
+}
+
+/* ---------- Vidrio ---------- */
+.cv-svg{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.cv-vidrio{
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;
+  box-shadow:var(--cv-sombra);
+  transition:box-shadow .3s ease;
+}
+/* Desenfoque: el mismo en los dos modos (así no salta al cambiar; solo se cruzan los tintes).
+   Escrito tal cual, sin var(), por prudencia con -webkit-backdrop-filter en Safari. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .site-header.cv .cv-vidrio{-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+}
+/* Chrome / Edge: refracción real en el canto (filtro SVG) sobre un esmerilado de 10 px */
+.site-header.cv.cv-refracta .cv-vidrio{backdrop-filter:blur(10px) url(#cvRefraccion) saturate(160%)}
+
+/* Capas de dentro del vidrio (de atrás hacia adelante): velo azul · blanco · brillo cálido · filo · destello */
+.cv-velo,.cv-vidrio::after{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transition:opacity .3s ease}
+.cv-velo{z-index:0;background:var(--cv-velo);opacity:var(--cv-o-cielo)}
+.cv-vidrio::after{content:"";z-index:0;background:var(--cv-blanco);opacity:var(--cv-o-claro)}
+
+/* Filo especular: anillo de 1 px, más claro arriba (luz de arriba) */
+.cv-vidrio::before{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--cv-filo);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+
+/* Destello dorado: una luz que solo se ve en el canto (anillo de 1,5 px) y un brillo cálido por dentro */
+.cv-destello{
+  position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.cv-luz,.cv-halo{position:absolute;left:0;top:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.cv-halo{z-index:1}
+.cv-luz{
+  width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;
+  background:radial-gradient(closest-side,#FFF6DC 0%,#F2D27C 16%,rgba(214,170,72,.82) 34%,rgba(201,162,74,.38) 62%,rgba(201,162,74,0) 100%);
+}
+.cv-halo{
+  width:320px;height:150px;margin:-75px 0 0 -160px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,232,168,var(--cv-halo-alfa)) 0%,rgba(255,226,150,calc(var(--cv-halo-alfa) * .45)) 45%,rgba(255,226,150,0) 100%);
+}
+/* sin JS: destello quieto arriba a la izquierda */
+.site-header.cv:not(.cv-listo) .cv-luz{opacity:.55;transform:translate3d(150px,-24px,0)}
+
+/* ---------- Marca ---------- */
+.site-header.cv .brand{gap:11px;min-width:0;border-radius:999px}
+.site-header.cv .brand-badge,
+.site-header.cv.scrolled .brand-badge{
+  width:46px;height:46px;padding:0;border-radius:50%;flex:none;
+  background:rgba(250,246,236,.96);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 4px 12px -4px rgba(6,24,74,.4);
+}
+.site-header.cv.cv-claro .brand-badge{box-shadow:inset 0 0 0 1px rgba(14,20,51,.08),0 3px 10px -4px rgba(14,20,51,.28)}
+.site-header.cv .brand-logo,
+.site-header.cv.scrolled .brand-logo{height:38px;width:auto}
+.site-header.cv .brand-text b,
+.site-header.cv:not(.scrolled) .brand-text b{
+  font-size:1rem;color:var(--cv-tinta);text-shadow:var(--cv-sombra-texto);white-space:nowrap;
+  transition:color .3s ease;
+}
+.site-header.cv .brand-text span,
+.site-header.cv:not(.scrolled) .brand-text span{
+  font-size:.62rem;letter-spacing:.22em;color:var(--cv-sub);margin-top:4px;white-space:nowrap;   /* mismo tamaño que antes (9,9 px) */
+  text-shadow:var(--cv-sombra-texto);transition:color .3s ease;
+}
+
+/* ---------- Enlaces (escritorio) ---------- */
+@media (min-width:761px){
+  .site-header.cv .nav-links{gap:2px}
+  .site-header.cv .nav-links a:not(.nav-cta-mobile),
+  .site-header.cv:not(.scrolled) .nav-links a:not(.nav-cta-mobile){
+    display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;
+    font-size:.92rem;font-weight:600;letter-spacing:.005em;color:var(--cv-tinta);opacity:1;
+    text-shadow:var(--cv-sombra-texto);
+    transition:color .3s ease,background-color .2s ease;
+  }
+  /* raya dorada al pasar el cursor (antes animaba el ancho; ahora escala: solo GPU) */
+  .site-header.cv .nav-links a:not(.nav-cta-mobile)::after{
+    left:15px;right:15px;bottom:7px;width:auto;height:2px;
+    transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease);
+  }
+  .site-header.cv .nav-links a:not(.nav-cta-mobile):hover::after{width:auto;transform:scaleX(1)}
+}
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  .site-header.cv .nav-links a:not(.nav-cta-mobile):hover{background:var(--cv-hover)}
+}
+
+/* ---------- Botón de la derecha (globo dorado en píldora) ---------- */
+.site-header.cv .nav-cta{gap:8px}
+.site-header.cv .nav-cta > .globo{
+  min-height:46px;padding:0 22px;border-radius:999px;font-size:15px;white-space:nowrap;
+}
+
+/* ---------- Foco con teclado: visible sobre el vidrio azul y sobre el claro ---------- */
+.site-header.cv .brand:focus-visible,
+.site-header.cv .nav-links a:focus-visible,
+.site-header.cv .nav-toggle:focus-visible{
+  outline:2px solid var(--cv-foco);outline-offset:2px;box-shadow:0 0 0 5px var(--cv-foco-halo);
+}
+.site-header.cv .brand:focus-visible{outline-offset:4px}
+
+/* ---------- Botón hamburguesa ---------- */
+.site-header.cv .nav-toggle{border-radius:50%}
+.site-header.cv .nav-toggle span,
+.site-header.cv .nav-toggle span::before,
+.site-header.cv .nav-toggle span::after,
+.site-header.cv:not(.scrolled) .nav-toggle span,
+.site-header.cv:not(.scrolled) .nav-toggle span::before,
+.site-header.cv:not(.scrolled) .nav-toggle span::after{background:var(--cv-tinta)}
+/* menú abierto: la raya del medio desaparece y la X queda oscura sobre el panel crema */
+.nav-open .site-header.cv .nav-toggle span{background:transparent}
+.nav-open .site-header.cv .nav-toggle span::before,
+.nav-open .site-header.cv .nav-toggle span::after{background:var(--ink)}
+
+/* ---------- Anchos medianos: la marca queda solo con el sello ---------- */
+@media (min-width:761px) and (max-width:1100px){
+  .site-header.cv .brand-text{display:none}
+  .site-header.cv .nav-links a:not(.nav-cta-mobile),
+  .site-header.cv:not(.scrolled) .nav-links a:not(.nav-cta-mobile){padding:0 12px}
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width:760px){
+  .site-header.cv{--cv-alto:58px;--cv-arriba:10px;--cv-lado:12px}
+  .site-header.cv .nav{padding:0 7px 0 7px}
+  .site-header.cv .brand-badge,
+  .site-header.cv.scrolled .brand-badge{width:44px;height:44px}
+  .site-header.cv .brand-logo,
+  .site-header.cv.scrolled .brand-logo{height:36px}
+  .site-header.cv .nav-toggle{width:44px;height:44px}
+  /* botón «Agenda tu cita» del panel: hero-nuevo.css le quitaba el relleno de los lados */
+  .site-header.cv .nav-links .nav-cta-mobile{min-height:48px;margin-top:10px;padding:0 26px;border-radius:999px}
+  /* panel del menú: foco azul cobalto sobre el crema */
+  .site-header.cv .nav-links a:focus-visible{outline:2px solid #2D5BE3;outline-offset:3px;box-shadow:none}
+  .nav-open .site-header.cv .nav-toggle:focus-visible{outline-color:#2D5BE3;box-shadow:0 0 0 5px rgba(255,255,255,.9)}
+}
+
+/* Teléfono acostado: píldora más baja (hero-nuevo.css la compactaba igual) */
+@media (max-height:500px) and (orientation:landscape){
+  .site-header.cv{--cv-alto:50px;--cv-arriba:6px}
+  .site-header.cv .brand-badge,
+  .site-header.cv.scrolled .brand-badge{width:38px;height:38px}
+  .site-header.cv .brand-logo,
+  .site-header.cv.scrolled .brand-logo{height:31px}
+  .site-header.cv .nav-links a:not(.nav-cta-mobile){min-height:36px}
+  .site-header.cv .nav-cta > .globo{min-height:38px;padding:0 16px;font-size:14px}
+}
+
+/* ---------- Accesibilidad ---------- */
+/* Reducir transparencia (macOS/iOS: Accesibilidad › Pantalla): esmerilado casi opaco, sin refracción
+   (el JS no la arma) y sin brillo interior; quedan el filo de luz y el destello dorado */
+@media (prefers-reduced-transparency:reduce){
+  .site-header.cv,
+  .site-header.cv.cv-refracta{
+    --cv-velo:var(--cv-brillo-cantos),linear-gradient(rgba(16,58,150,.82),rgba(16,58,150,.82));
+    --cv-blanco:rgba(255,255,255,.95);
+  }
+  .cv-halo{display:none}
+}
+/* Más contraste: fondo sólido y canto definido */
+@media (prefers-contrast:more){
+  .site-header.cv,
+  .site-header.cv.cv-refracta{--cv-velo:#0E1433;--cv-blanco:#FFFFFF;--cv-sombra-texto:none}
+  .site-header.cv .cv-vidrio{box-shadow:inset 0 0 0 1.5px #FFFFFF}
+  .site-header.cv.cv-claro .cv-vidrio,
+  .site-header.cv.scrolled:not(.cv-listo) .cv-vidrio{box-shadow:inset 0 0 0 1.5px #0E1433}
+}
+/* Alto contraste de Windows: colores del sistema, sin capas decorativas */
+@media (forced-colors:active){
+  .cv-vidrio{display:none}
+  .site-header.cv .nav{background:Canvas;border:1px solid CanvasText}
+  .site-header.cv .brand-text b,.site-header.cv .brand-text span,.site-header.cv .nav-links a{color:CanvasText}
+}
+/* Reducir movimiento: el destello queda quieto (lo estaciona el JS); sin transiciones de color largas */
+@media (prefers-reduced-motion:reduce){
+  .cv-vidrio,.cv-velo,.cv-vidrio::after,.site-header.cv .brand-text b,.site-header.cv .brand-text span,.site-header.cv .nav-links a{transition:none}
+}
+/* Impresión: barra simple */
+@media print{
+  .site-header.cv{position:absolute}
+  .cv-vidrio{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+  .cv-velo,.cv-destello,.cv-halo{display:none}
+  .site-header.cv{--cv-tinta:#0E1433;--cv-sub:#7A5F26}
+}

@@ -1,0 +1,121 @@
+/* ============================================================
+   Nosotros — Animal Medical Center (prefijo no-)
+   Se apoya en css/secciones-comun.css (.sc, .sc-head, [data-sc-inclina], .sc-sello).
+   - Titular con una ventanita (píldora) de foto entre «trata» y «a», y un trazo dorado a mano bajo «la familia».
+     Cada palabra va en su máscara (.no-m > .no-w) para que el JS la suba por renglón y abra la ventanita
+     moviendo solo transform. El estado por defecto (sin JS / «reducir movimiento») es el final: abierta y trazo completo.
+   - Foto grande de la recepción con el sello dorado del lema; Misión y Visión en 2 tarjetas blancas.
+   ============================================================ */
+.no-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- Titular con ventanita y trazo ---------- */
+.no-titulo{padding-bottom:.32em}                    /* aire para el trazo bajo el último renglón */
+.no-m{display:inline-block;vertical-align:top;padding:.12em 0 .18em;margin:-.12em 0 -.18em}
+.no-w{display:inline-block}
+.no-titulo.is-anima .no-m{overflow:hidden;overflow:clip}   /* máscara solo mientras anima (la pone el JS) */
+
+.no-ventana{
+  position:relative;display:inline-block;vertical-align:top;
+  width:2.2em;height:.8em;margin:.1em .02em 0;
+  border-radius:999px;overflow:hidden;overflow:clip;
+  background:#DCE4F5;
+  box-shadow:0 0 0 .045em #fff, 0 .14em .34em -.14em rgba(14,20,51,.45);
+}
+.no-ventana__img{
+  position:absolute;left:-6%;top:-6%;display:block;width:112%;height:112%;max-width:none;margin:0;
+  object-fit:cover;object-position:50% 50%;
+}
+
+.no-familia{position:relative;display:inline-block;vertical-align:top;white-space:nowrap}
+.no-trazo{position:absolute;left:-.1em;top:calc(100% - .24em);width:calc(100% + .4em);height:auto;
+  overflow:visible;pointer-events:none}
+.no-trazo__path{fill:none;stroke:#C79A3E;stroke:url(#noGold);stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round}
+
+.no-marca{font-family:"Fraunces",Georgia,serif;font-weight:700;color:#0E1433;letter-spacing:.005em}
+
+/* ---------- Cuerpo: foto + Misión/Visión ---------- */
+.no-cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:clamp(8px, 2vw, 24px) 0 0}
+
+.no-foto{position:relative;margin:0 0 44px;aspect-ratio:3 / 2;border-radius:28px;background:#E4E9F5;
+  box-shadow:0 1px 2px rgba(14,20,51,.06), 0 26px 52px -30px rgba(14,20,51,.5)}
+.no-foto__marco{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;overflow:clip}
+.no-foto__img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;
+  border-radius:inherit;object-fit:cover;object-position:48% 52%;transform-origin:48% 52%}
+
+/* Sello del lema: se coloca con top/right (el giro lo pone el JS en transform) */
+.no-sello{--sc-sello:150px;position:absolute;z-index:3;right:14px;bottom:-48px}
+.no-sello__cara{margin:0;padding:18px 16px;
+  font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1.12;letter-spacing:-.012em;
+  color:#0F0C07;text-wrap:balance}
+
+.no-mv{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.no-mv__item{display:flex;margin:0;padding:0}
+.no-card{
+  display:flex;flex-direction:column;width:100%;margin:0;padding:22px 22px 24px;
+  border-radius:24px;background:#fff;
+  box-shadow:0 1px 2px rgba(14,20,51,.06), 0 22px 44px -30px rgba(14,20,51,.45);
+}
+.no-card__top{display:flex;align-items:center;gap:14px;margin:0}
+.no-icon{
+  --no-ic:46px;
+  display:grid;place-items:center;flex:none;width:var(--no-ic);height:var(--no-ic);margin:0;border-radius:50%;
+  border:2px solid transparent;                              /* aro dorado metálico, como .pq-icon */
+  background:radial-gradient(120% 120% at 30% 20%,#FFFDF7 0%,#FBF4E2 55%,#F3E6C3 100%) padding-box, var(--sc-gold) border-box;
+  box-shadow:0 8px 16px -10px rgba(142,108,40,.75);
+}
+.no-icon svg{display:block;width:56%;height:56%;overflow:visible;
+  fill:none;stroke:#0E1433;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.no-icon .no-g{fill:#B8903C;fill:url(#noGoldIc);stroke:none}
+.no-icon .no-pupila{fill:#0E1433;stroke:none}
+.no-card__name{margin:0;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
+  font-size:clamp(22px, 2vw, 27px);line-height:1.08;letter-spacing:-.028em;color:#0E1433}
+.no-card__text{margin:14px 0 0;font-size:16px;line-height:1.6;color:#4A5272;text-wrap:pretty}
+
+@media (min-width:640px){
+  .no-mv{grid-template-columns:repeat(2, minmax(0,1fr));gap:20px}
+  .no-sello{--sc-sello:156px;right:28px;bottom:-52px}
+  .no-sello__cara{font-size:15px;padding:20px 18px}
+  .no-foto{margin-bottom:40px}
+}
+/* PC: foto a la izquierda (7/12), Misión y Visión apiladas a la derecha */
+@media (min-width:1024px){
+  .no-cuerpo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px, 2vw, 28px);align-items:stretch;margin-top:8px}
+  /* ancho fijo a la columna: con aspect-ratio y alto estirado, el ancho saldría de la proporción y se metería bajo las tarjetas */
+  .no-foto{align-self:stretch;justify-self:stretch;width:100%;margin:0}
+  .no-sello{--sc-sello:164px;right:clamp(24px, 3vw, 40px);bottom:-50px}
+  .no-mv{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;gap:clamp(16px, 1.6vw, 22px)}
+  .no-card{padding:26px 28px 28px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .no-foto{aspect-ratio:2 / 1}
+}
+
+/* ---------- La foto aparece con el scroll (2026-12-04) ----------
+   Antes de bajar no hay foto: se descubre de arriba abajo (cortina) mientras se aleja de 1,1× a 1×;
+   el fondo gris y la sombra del marco llegan con ella (si no, se vería una caja vacía). Avanza y retrocede con el
+   scroll. El recorte va en .no-foto__marco y no en .no-foto, para no cortar el sello que cuelga por debajo.
+   Sin soporte de animation-timeline (Firefox) o con «reducir movimiento»: la foto está desde el principio. */
+@keyframes no-foto-sube{from{clip-path:inset(0 0 100% 0 round 28px 28px 0 0)}to{clip-path:inset(0 0 0 0 round 28px)}}
+@keyframes no-foto-marco{
+  from{background-color:rgba(228,233,245,0);box-shadow:0 1px 2px rgba(14,20,51,0), 0 26px 52px -30px rgba(14,20,51,0)}
+  to{background-color:#E4E9F5;box-shadow:0 1px 2px rgba(14,20,51,.06), 0 26px 52px -30px rgba(14,20,51,.5)}
+}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .no-foto{view-timeline:--no-foto block}
+    .no-foto,.no-foto__marco{animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;
+      animation-timeline:--no-foto;animation-range:cover 6vh cover 62vh}
+    .no-foto{animation-name:no-foto-marco}
+    .no-foto__marco{animation-name:no-foto-sube}
+    /* acercamiento: lo mueve js/secciones-comun.js («fotosAcercan») con el avance de la cortina, no una animación CSS (Chrome pinta blanda una foto con animación de escala ligada al scroll). Mientras dura, .ap-zoom maqueta la foto 1,1 veces más grande alrededor de 48 % 52 % (su transform-origin) y el js la achica (scale ≤ 1, también nítida en Safari); al terminar le quita clase y escala. */
+    .no-foto__img.ap-zoom{left:-4.8%;top:-5.2%;width:110%;height:110%}
+  }
+}
+
+/* ---------- Solo para la página de prueba (no se copia) ---------- */
+.no-demo-lead{min-height:100vh;min-height:100svh;display:grid;place-content:center;gap:10px;padding:24px;
+  box-sizing:border-box;text-align:center;color:#4A5272;background:#fff;font-size:1rem;line-height:1.5}
+.no-demo-lead p{margin:0}
+.no-demo-lead strong{display:block;font:800 clamp(1.6rem,4vw,2.4rem)/1.05 "Inter Tight","Inter",sans-serif;
+  letter-spacing:-.035em;color:#0E1433}
+.no-demo-tail{height:40vh;background:#fff}

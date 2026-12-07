@@ -1,0 +1,273 @@
+/* ============================================================
+   Contacto con agenda (prefijo co-) — Animal Medical Center
+   #4 de la investigación: pastilla «Agendar / Escribir» con resorte, atajos de día,
+   selector azul que viaja (GSAP Flip) y pase dorado que se inclina (data-sc-inclina).
+   Usa la base común (css/secciones-comun.css): .sc, .sc-head, .sc-btn.
+   Sin JS: portal, WhatsApp y el mensaje directo funcionan como enlaces y formulario normales.
+   ============================================================ */
+.co{background:#fff}
+.co-defs{position:absolute;width:0;height:0;overflow:hidden}
+.co-oculto{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px, 2.6vw, 32px);align-items:start}
+
+/* ---------- Tarjeta de la agenda ---------- */
+.co-agenda{
+  position:relative;min-width:0;margin:0;
+  padding:clamp(16px, 3.2vw, 36px);border-radius:28px;background:var(--sc-paper);
+}
+
+/* Pastilla de dos opciones */
+.co-modo{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  margin:0 0 clamp(20px, 3vw, 28px);padding:5px;border:0;min-width:0;border-radius:999px;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(14,20,51,.08), 0 6px 18px -12px rgba(14,20,51,.25);
+}
+.co-modo__op{
+  position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;margin:0;padding:0 10px;
+  border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.co-modo__op input,.co-dia input,.co-chip input{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.co-modo__op span{position:relative;z-index:1;font:700 15px/1.2 "Inter",system-ui,sans-serif;color:var(--sc-ink);text-align:center;
+  transition:color .2s ease .08s}                       /* el color sigue al selector una fracción después */
+.co-modo__op:has(input:checked){background:var(--sc-blue)}
+.co-modo__op:has(input:checked) span{color:#fff}
+.co-modo__op:has(input:focus-visible){outline:3px solid var(--sc-blue);outline-offset:3px}
+/* indicador azul que viaja (lo pone el JS); más específico que «.co-modo__op span» y «.co-dia span» */
+.co-modo__op > .co-modo__ind,.co-dia > .co-dia__sel{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--sc-blue);
+  box-shadow:0 8px 18px -10px rgba(45,91,227,.75);pointer-events:none;transition:none}
+.co--js .co-modo__op:has(input:checked),.co--js .co-dia:has(input:checked){background:transparent}
+
+/* Paneles: los cambia la pastilla (CSS con :has; el JS también marca data-modo) */
+.co-panel--escribir{display:none}
+.co-agenda:has(input[value="escribir"]:checked) .co-panel--escribir,.co-agenda[data-modo="escribir"] .co-panel--escribir{display:block}
+.co-agenda:has(input[value="escribir"]:checked) .co-panel--agenda,.co-agenda[data-modo="escribir"] .co-panel--agenda{display:none}
+
+/* Sin JS */
+.co-sinjs__txt{margin:0;max-width:46ch;font-size:16px;line-height:1.55;color:var(--sc-muted)}
+.co-acciones{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.co--js .co-sinjs{display:none}
+
+/* Campos */
+.co-form[hidden],.co-pase-zona[hidden]{display:none}
+.co-campo{min-width:0;margin:0 0 22px;padding:0;border:0}
+.co-etq{display:block;margin:0 0 10px;padding:0;font:700 15px/1.3 "Inter",system-ui,sans-serif;color:var(--sc-ink)}
+.co-opc{font-weight:500;color:var(--sc-muted)}
+.co-nota,.co-aviso{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--sc-muted)}
+.co-aviso{margin-top:12px}
+
+/* Atajos Hoy / Mañana / Sábado */
+.co-atajos{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:8px;margin:0 0 12px}
+.co-atajo{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;margin:0;padding:8px 6px;border:0;border-radius:16px;
+  background:#fff;color:var(--sc-ink);box-shadow:inset 0 0 0 1px rgba(14,20,51,.14);
+  font:700 15px/1.2 "Inter",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:box-shadow .2s ease, color .2s ease, transform .15s var(--sc-ease);
+}
+.co-atajo small{font:500 13px/1.2 "Inter",system-ui,sans-serif;color:var(--sc-muted)}
+.co-atajo.is-activo small{color:#1D3FA8}
+.co-atajo.is-activo{color:#1D3FA8;box-shadow:inset 0 0 0 2px var(--sc-blue)}
+.co-atajo:disabled{opacity:.45;cursor:not-allowed}
+.co-atajo:focus-visible{outline:3px solid var(--sc-blue);outline-offset:3px}
+.co-atajo:active{transform:scale(.97)}
+
+/* Fila de los próximos 14 días: en el teléfono se desliza con el dedo (scroll-snap) */
+.co-dias{
+  display:flex;gap:8px;margin:0 -4px;padding:4px 4px 10px;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:4px;
+  scrollbar-width:thin;scrollbar-color:rgba(14,20,51,.18) transparent;-webkit-overflow-scrolling:touch;
+}
+.co-dia{
+  position:relative;flex:0 0 auto;scroll-snap-align:start;display:grid;align-content:center;justify-items:center;gap:2px;
+  width:62px;height:74px;margin:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgba(14,20,51,.10);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.co-dia span{position:relative;z-index:1;transition:color .2s ease .08s}
+.co-dia__sem{font:600 13px/1.1 "Inter",system-ui,sans-serif;color:var(--sc-muted)}
+.co-dia__num{font:800 22px/1 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.02em;color:var(--sc-ink)}
+.co-dia:has(input:checked){background:var(--sc-blue)}
+.co-dia:has(input:checked) span{color:#fff}
+.co-dia:has(input:focus-visible){outline:3px solid var(--sc-blue);outline-offset:2px}
+.co-dia:has(input:disabled){opacity:.4;cursor:not-allowed}
+.co-dia:has(input:disabled) input{cursor:not-allowed}
+
+/* Horario real del día elegido */
+.co-horario{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#fff;
+  font-size:15px;line-height:1.45;color:var(--sc-ink)}
+.co-horario b{font-weight:700}
+
+/* Chips (preferencia, especie, motivo) */
+.co-chips{display:flex;flex-wrap:wrap;gap:8px}
+.co-chip{
+  position:relative;display:inline-flex;align-items:center;min-height:46px;margin:0;padding:0 18px;border-radius:999px;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(14,20,51,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:box-shadow .2s ease, background-color .2s ease;
+}
+.co-chip span{font:600 15px/1.2 "Inter",system-ui,sans-serif;color:var(--sc-ink)}
+.co-chip:has(input:checked){background:#E3E9FD;box-shadow:inset 0 0 0 2px var(--sc-blue)}
+.co-chip:has(input:checked) span{color:#1D3FA8}
+.co-chip:has(input:focus-visible){outline:3px solid var(--sc-blue);outline-offset:3px}
+.co-chip:has(input:disabled){opacity:.42;cursor:not-allowed}
+.co-chip:has(input:disabled) span{text-decoration:line-through}
+
+.co-fila{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.co-input{
+  display:block;width:100%;min-height:48px;margin:0;padding:12px 16px;border:1px solid rgba(14,20,51,.16);border-radius:14px;
+  background:#fff;color:var(--sc-ink);font:400 16px/1.4 "Inter",system-ui,sans-serif;     /* 16 px: iOS no hace zoom */
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.co-input::placeholder{color:#6B7290}
+.co-input:focus{outline:none;border-color:var(--sc-blue);box-shadow:0 0 0 3px rgba(45,91,227,.2)}
+.co-texto{min-height:132px;resize:vertical}
+.co-enviar{margin:26px 0 0}
+.co-enviar .sc-btn{width:100%}
+
+/* ---------- Pase dorado ---------- */
+.co-pase-zona{display:grid;justify-items:center;padding:clamp(4px, 1.6vw, 16px) 0;perspective:1200px}
+.co-pase{
+  --co-fondo:var(--sc-paper);                      /* color de las muescas = fondo de la tarjeta de la agenda */
+  position:relative;width:min(100%, 440px);margin:0;padding:24px clamp(20px, 4vw, 28px) 20px;container-type:inline-size;
+  border:2px solid transparent;border-radius:24px;outline:none;
+  background:linear-gradient(#fff,#fff) padding-box, linear-gradient(150deg,#F2DC93,#DDBB63 28%,#B8903C 60%,#8E6C28) border-box;
+  box-shadow:0 2px 6px rgba(14,20,51,.06), 0 30px 60px -30px rgba(142,108,40,.65);
+}
+.co-pase:focus-visible{outline:3px solid var(--sc-blue);outline-offset:4px}
+.co-pase__marca{display:flex;align-items:center;gap:8px;margin:0}
+.co-pase__marca img{display:block;width:24px;height:24px;max-width:none}
+.co-pase__marca span{font:700 13px/1.2 "Fraunces",Georgia,serif;color:var(--sc-ink)}
+.co-pase__titulo{margin:16px 0 0;font:800 clamp(24px, 6.4vw, 28px)/1.08 "Inter Tight","Inter",system-ui,sans-serif;
+  letter-spacing:-.03em;word-spacing:.06em;color:var(--sc-ink)}
+.co-pase__sub{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--sc-muted)}
+.co-pase__corte{position:relative;height:0;margin:18px -28px;border-top:2px dashed rgba(184,144,60,.45)}
+.co-pase__corte::before,.co-pase__corte::after{       /* muescas laterales del pase */
+  content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--co-fondo)}
+.co-pase__corte::before{left:-14px}
+.co-pase__corte::after{right:-14px}
+.co-pase__datos{display:grid;gap:10px;margin:0}
+.co-pase__datos div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:baseline}
+.co-pase__datos dt{margin:0;font:600 14px/1.4 "Inter",system-ui,sans-serif;color:var(--sc-muted)}
+.co-pase__datos dd{margin:0;font:700 15px/1.4 "Inter",system-ui,sans-serif;color:var(--sc-ink);overflow-wrap:break-word}
+/* pase angosto (teléfono): cada dato debajo de su etiqueta, sin partir palabras */
+@container (max-width: 400px){
+  .co-pase__datos{gap:12px}
+  .co-pase__datos div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+.co-pase__acciones{margin:22px 0 0}
+.co-pase__wa{width:100%}
+.co-pase__alt{display:flex;justify-content:center;margin:6px 0 0;text-align:center}
+.co-pase__alt a,.co-volver{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;margin:0;border:0;background:none;
+  font:600 15px/1.3 "Inter",system-ui,sans-serif;color:#1D3FA8;text-decoration:underline;text-decoration-thickness:1.5px;
+  text-underline-offset:4px;cursor:pointer;border-radius:10px;
+}
+.co-volver{color:var(--sc-muted);text-decoration:none}
+.co-pase__alt a:focus-visible,.co-volver:focus-visible{outline:3px solid var(--sc-blue);outline-offset:2px}
+
+/* ---------- Escribir directo ---------- */
+.co-msg{margin:0}
+.co-etq--correos{margin-top:28px}
+.co-correos{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.co-correos a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.3 "Inter",system-ui,sans-serif;color:#1D3FA8;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* ---------- Datos y mapa ---------- */
+.co-lado{display:grid;gap:clamp(18px, 2.6vw, 24px);min-width:0;align-content:start}
+.co-datos{padding:clamp(20px, 3vw, 32px);border-radius:28px;background:var(--sc-paper)}
+.co-lista{display:grid;gap:20px;margin:0;padding:0;list-style:none}
+.co-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.co-item__txt{min-width:0;font-size:15px;line-height:1.5;color:var(--sc-muted)}
+.co-item__txt p{margin:0}
+.co-item__tit{margin:0 0 2px!important;font:700 15px/1.3 "Inter",system-ui,sans-serif;color:var(--sc-ink)}
+.co-link{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;max-width:100%;
+  font:600 15px/1.3 "Inter",system-ui,sans-serif;color:#1D3FA8;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:4px;overflow-wrap:anywhere}
+.co-link--fuerte{font-weight:700;font-size:17px}
+.co-link:focus-visible,.co-correos a:focus-visible{outline:3px solid var(--sc-blue);outline-offset:2px;border-radius:6px}
+.co-horas{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.co-horas li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(14,20,51,.12)}
+.co-horas li:last-child{border-bottom:0}
+.co-horas span:last-child{font-weight:700;color:var(--sc-ink);text-align:right}
+
+/* Íconos propios: dos tonos y aro dorado (como los de los pósters) */
+.co-ic{
+  display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid transparent;
+  background:radial-gradient(120% 120% at 30% 20%,#FFFDF7 0%,#FBF4E2 55%,#F3E6C3 100%) padding-box, var(--sc-gold) border-box;
+  box-shadow:0 8px 16px -10px rgba(142,108,40,.75);
+}
+.co-ic--sm{width:36px;height:36px}
+.co-ic svg{display:block;width:56%;height:56%;overflow:visible;fill:none;stroke:var(--sc-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.co-ic .co-g{fill:#B8903C;fill:url(#coGold);stroke:none}
+.co-ic path.co-g[stroke]{fill:none;stroke:#B8903C;stroke:url(#coGold)}
+
+/* Redes */
+.co-redes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid rgba(14,20,51,.08)}
+.co-red{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--sc-ink);background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(14,20,51,.10);transition:box-shadow .2s ease, color .2s ease, transform .15s var(--sc-ease);
+}
+.co-red svg{display:block;width:21px;height:21px;fill:currentColor}
+.co-red svg.co-red--trazo{fill:none;stroke:currentColor;stroke-width:1.8}
+.co-red .co-red__punto{fill:currentColor;stroke:none}
+.co-red:focus-visible{outline:3px solid var(--sc-blue);outline-offset:3px}
+.co-red:active{transform:scale(.95)}
+
+/* Mapa */
+.co-mapa{position:relative;overflow:hidden;overflow:clip;border-radius:28px;background:#E4E9F5;aspect-ratio:4 / 3;
+  box-shadow:0 2px 6px rgba(14,20,51,.05), 0 22px 44px -30px rgba(14,20,51,.45)}
+.co-mapa iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+
+/* ---------- Tamaños ---------- */
+@media (max-width:599.98px){
+  .co-acciones .sc-btn{width:100%}
+}
+@media (min-width:600px){
+  .co-atajos{display:flex;flex-wrap:wrap}
+  .co-atajo{flex-direction:row;align-items:baseline;gap:6px;min-height:46px;padding:12px 16px;border-radius:999px}
+  .co-atajo small{font-size:14px}
+  .co-dias{display:grid;grid-template-columns:repeat(7, minmax(0,1fr));overflow:visible;margin:0;padding:0}
+  .co-dia{width:auto;height:72px}
+  .co-fila{grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
+  .co-enviar .sc-btn{width:auto;min-width:240px}
+  .co-mapa{aspect-ratio:16 / 10}
+}
+/* 900–1199 px: agenda a todo el ancho; debajo, datos y mapa lado a lado */
+@media (min-width:900px){
+  .co-lado{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+  .co-mapa{aspect-ratio:auto;min-height:320px}
+}
+/* PC (≥ 1200 px): agenda a la izquierda; a la derecha datos y mapa, que termina en la misma línea que la agenda */
+@media (min-width:1200px){
+  .co-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:clamp(32px, 6vw, 96px);align-items:stretch}   /* mismas columnas que el encabezado: los datos alinean con el párrafo */
+  .co-agenda{align-self:start}
+  .co-lado{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(240px, 1fr);align-content:stretch}
+  .co-mapa{min-height:240px}
+  /* datos más compactos en PC (con mouse no hace falta el alto de 44 px del teléfono) */
+  .co-lista{gap:16px}
+  .co-link{min-height:34px}
+  .co-horas li{padding:4px 0}
+  .co-redes{margin-top:18px;padding-top:16px}
+}
+
+/* ---------- Reacción al cursor (solo mouse) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .co-modo__op:not(:has(input:checked)):hover span{color:var(--sc-blue)}
+  .co-atajo:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.6)}
+  .co-dia:not(:has(input:checked)):not(:has(input:disabled)):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.55)}
+  .co-chip:not(:has(input:checked)):not(:has(input:disabled)):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.55)}
+  .co-red:hover{color:#1D3FA8;box-shadow:inset 0 0 0 1.5px rgba(221,187,99,.9), 0 10px 22px -14px rgba(142,108,40,.8)}
+  .co-link:hover,.co-correos a:hover,.co-pase__alt a:hover{text-decoration-thickness:2px}
+  .co-volver:hover{color:var(--sc-ink)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .co-red:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .co-modo__op span,.co-dia span,.co-chip,.co-atajo,.co-input,.co-red{transition:none}
+}
+
+/* ---------- Solo para la página de prueba (no se copia) ---------- */
+.co-demo{margin:0;background:#F3F6FC}
+.co-demo-lead{min-height:70vh;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;color:#4A5272;
+  font:16px/1.5 "Inter",system-ui,sans-serif}
+.co-demo-lead p{margin:0}
+.co-demo-lead strong{display:block;font:800 clamp(1.6rem,4vw,2.4rem)/1.05 "Inter Tight","Inter",sans-serif;letter-spacing:-.035em;color:#0E1433}

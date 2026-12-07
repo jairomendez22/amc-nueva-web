@@ -1,0 +1,205 @@
+/* ============================================================
+   Botones «globo» — Animal Medical Center (css/botones-nuevo.css)
+   Papel metalizado inflado que se hunde donde lo presionas.
+   Recreación del «Balloon Button» de Malay (@pmalay694), adaptada a la marca.
+
+   Va con js/botones-nuevo.js (sin dependencias). Cárgalo DESPUÉS de los demás CSS:
+   estas clases se suman a las que ya tiene cada botón (.btn, .sc-btn, .fa-filtro…)
+   y ganan por orden. No toca transform ni opacity del botón (las usan las intros).
+
+   Clases:
+     .globo              principal dorado (igual que .globo--oro)
+     .globo--linea       secundario de contorno (perla con filo azul marino)
+     .globo--noche       sobre foto u oscuro (azul marino, texto blanco)
+     .globo--chip        píldora chica (filtros); con aria-pressed="true" pasa a azul
+     .globo--wa          WhatsApp (verde)
+     .globo--en-oscuro   anillo de foco blanco, para dorados sobre fondo oscuro
+     .globo--grande / .globo--chico   tamaños (60 px y 44 px de alto)
+     .globo--negro       la referencia tal cual (negro, texto gris claro)
+
+   Cómo se dibuja:
+     sin JS ........... degradados de --globo-fondo (y un leve oscurecido al presionar)
+     con JS ........... el botón recibe .globo--listo y una capa .globo__piel
+     con WebGL ........ .globo--gl: la piel es el lienzo con arrugas, costuras y luces
+   Tono bajo el texto: --globo-banda-min / -max fijan el contraste AA en cualquier estado.
+   ============================================================ */
+
+.globo{
+  /* Paleta que lee el JS (hex): sombra → base → brillo */
+  --globo-c0:#8E6C28;
+  --globo-c1:#CDA851;
+  --globo-c2:#FFF3C8;
+  --globo-tinta:#0F0C07;                 /* 4,6:1 o más sobre el dorado más oscuro que se permite bajo el texto */
+  /* Luces del estudio (0 a 1) */
+  --globo-relleno:.62;                   /* luz de frente: aclara el centro plano */
+  --globo-arriba:.56;                    /* caja de luz de arriba: la franja brillante */
+  --globo-lado:.36;                      /* pared clara a la izquierda */
+  --globo-suelo:.3;                      /* reflejo del piso en el borde de abajo */
+  --globo-inclina:.22;                   /* la franja brilla más a la izquierda */
+  --globo-arrugas:1;
+  --globo-pliegue:1;                     /* costuras en diagonal de las esquinas */
+  --globo-destello:.25;
+  --globo-inflado:1;
+  --globo-hover:1;                       /* 0 = no se infla al pasar el cursor */
+  --globo-pellizco:.22;                  /* cuánto se juntan las letras hacia el dedo (la referencia: .3) */
+  --globo-hundir:.4;                     /* qué tan hondo se hunde donde presiona el dedo (la referencia: .6) */
+  --globo-banda-min:.12;                 /* bajo el texto nunca más oscuro que esto (dorado: b ≥ .1 da 4,7:1)… */
+  --globo-banda-max:9;                   /* …ni más claro que esto */
+  --globo-foco:#2D5BE3;                  /* anillo de foco… */
+  --globo-foco-halo:#FFFFFF;             /* …con halo, para que se vea sobre cualquier fondo */
+  --globo-sombra:0 12px 24px -11px rgba(112,82,22,.62), 0 2px 5px -1px rgba(70,50,12,.2);
+  --globo-fondo-luz:60%;                 /* brillo de la franja en el respaldo CSS (sin WebGL) */
+  --globo-fondo:
+    linear-gradient(135deg, color-mix(in srgb, var(--globo-c2) 45%, transparent) 0 5%, transparent 18%),
+    linear-gradient(225deg, color-mix(in srgb, var(--globo-c2) 30%, transparent) 0 5%, transparent 18%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--globo-c0) 55%, var(--globo-c1)) 0%,
+      color-mix(in srgb, var(--globo-c2) var(--globo-fondo-luz), var(--globo-c1)) 27%,
+      var(--globo-c1) 47%,
+      color-mix(in srgb, var(--globo-c0) 45%, var(--globo-c1)) 72%,
+      var(--globo-c0) 88%,
+      color-mix(in srgb, var(--globo-c0) 65%, var(--globo-c1)) 100%);
+
+  /* Piel, color, radio y sombra: se imponen a los de la clase vieja del botón */
+  isolation:isolate;
+  border:0;border-radius:14px;
+  background:var(--globo-c1);background:var(--globo-fondo);
+  color:var(--globo-tinta);
+  box-shadow:var(--globo-sombra);
+  cursor:pointer;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  will-change:auto;transition:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;
+}
+/* Medidas por defecto con especificidad cero: ceden ante las reglas de cada sección
+   (el display:none del botón del menú móvil, los anchos al 100 %, el hero en teléfono…). */
+:where(.globo){
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  min-height:52px;margin:0;padding:.85em 1.75em;
+  font:700 16px/1.2 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em;
+  text-decoration:none;text-align:center;
+}
+:where(.globo) svg{width:1.2em;height:1.2em;flex:none}
+/* Las clases viejas movían el botón al pasar o presionar: aquí lo hace la piel */
+.globo:hover,.globo:active{transform:none}
+/* Ni el color ni el espacio del texto cambian al pasar el cursor (p. ej. .sv-more:hover) */
+.globo,.globo:hover{gap:.55em}
+.globo:hover{color:var(--globo-tinta)}
+
+/* Con JS: la piel va en su capa y el botón queda transparente (nunca dos pieles) */
+.globo.globo--listo,
+.globo.globo--listo:hover,
+.globo.globo--listo:active,
+.globo.globo--listo:focus-visible{background:transparent;box-shadow:none}
+.globo__piel{
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;
+  background:var(--globo-c1);background:var(--globo-fondo);
+  box-shadow:var(--globo-sombra);
+  transform-origin:50% 50%;pointer-events:none;
+}
+.globo__lienzo{position:absolute;inset:0;display:block;width:100%;height:100%;visibility:hidden}
+.globo--gl .globo__lienzo{visibility:visible}
+
+/* Letras que se juntan hacia el dedo (copia aria-hidden; solo mientras se mueve) */
+.globo__letras{position:absolute;inset:0;z-index:2;pointer-events:none}
+.globo__l{position:absolute;display:block;margin:0;padding:0;white-space:pre;transform-origin:50% 50%;-webkit-text-fill-color:currentcolor}
+svg.globo__l{overflow:visible}
+.globo--pellizco,
+.globo--pellizco *:not(.globo__letras, .globo__letras *){
+  color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.globo--pellizco svg:not(.globo__letras svg){visibility:hidden}
+
+/* Foco con teclado: anillo de 3 px separado 3 px, con halo por dentro y por fuera */
+.globo:focus-visible,.globo.es-foco,
+.globo.globo--listo:focus-visible,.globo.globo--listo.es-foco{
+  outline:3px solid var(--globo-foco);outline-offset:3px;box-shadow:0 0 0 8px var(--globo-foco-halo)}
+.globo:focus:not(:focus-visible){outline:none}
+
+/* Sin JS: al presionar se oscurece un poco (sin movimiento) */
+.globo:not(.globo--listo):active{filter:brightness(.95)}
+
+/* ---------- Variantes ---------- */
+.globo--oro{}   /* es la de base; se deja explícita para leer el HTML */
+
+.globo--linea{
+  --globo-c0:#C2CADC;--globo-c1:#EDF1F9;--globo-c2:#FFFFFF;
+  --globo-tinta:#0E1433;
+  --globo-relleno:.56;--globo-arriba:.5;--globo-lado:.26;--globo-suelo:.1;--globo-inclina:.2;
+  --globo-banda-min:0;--globo-banda-max:9;--globo-destello:0;   /* el tono más oscuro ya da 10:1 */
+  --globo-sombra:0 10px 22px -12px rgba(14,20,51,.42), 0 1px 3px rgba(14,20,51,.1);
+}
+/* Filo azul marino por encima del lienzo */
+.globo--linea .globo__piel::after,
+.globo--chip:not([aria-pressed="true"]) .globo__piel::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1.5px rgba(14,20,51,.2)}
+.globo--linea:not(.globo--listo),
+.globo--chip:not(.globo--listo):not([aria-pressed="true"]){box-shadow:inset 0 0 0 1.5px rgba(14,20,51,.2), var(--globo-sombra)}
+
+.globo--noche{
+  --globo-c0:#04071A;--globo-c1:#22316B;--globo-c2:#B4C3F4;
+  --globo-tinta:#FFFFFF;
+  --globo-relleno:.06;--globo-arriba:.64;--globo-lado:.34;--globo-suelo:.16;--globo-inclina:.3;
+  --globo-banda-min:0;--globo-banda-max:.66;--globo-destello:.3;
+  --globo-foco:#FFFFFF;--globo-foco-halo:#0E1433;--globo-fondo-luz:20%;
+  --globo-sombra:0 14px 28px -12px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.25);
+}
+.globo--en-oscuro{--globo-foco:#FFFFFF;--globo-foco-halo:#0E1433}
+
+.globo--chip{
+  --globo-c0:#C2CADC;--globo-c1:#EDF1F9;--globo-c2:#FFFFFF;
+  --globo-tinta:#0E1433;
+  --globo-relleno:.56;--globo-arriba:.5;--globo-lado:.24;--globo-suelo:.1;--globo-inclina:.2;
+  --globo-banda-min:0;--globo-banda-max:9;--globo-destello:0;--globo-arrugas:.8;
+  --globo-sombra:0 8px 16px -10px rgba(14,20,51,.4), 0 1px 2px rgba(14,20,51,.08);
+  min-height:46px;padding:0 20px;border-radius:999px;
+  font:600 15px/1.2 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.globo--chip[aria-pressed="true"]{
+  --globo-c0:#1A3AA6;--globo-c1:#2D5BE3;--globo-c2:#AFC4FF;
+  --globo-tinta:#FFFFFF;
+  --globo-relleno:.36;--globo-arriba:.38;--globo-lado:.2;--globo-suelo:.12;
+  --globo-banda-min:0;--globo-banda-max:.56;--globo-destello:.2;--globo-fondo-luz:8%;
+  --globo-sombra:0 10px 20px -10px rgba(45,91,227,.75), 0 1px 3px rgba(20,40,120,.2);
+  color:var(--globo-tinta);
+}
+/* La pastilla azul que se desliza de seccion-farmacia.js ya la dibuja el globo */
+.globo--chip > .fa-filtro__marca{visibility:hidden}
+
+.globo--wa{
+  --globo-c0:#13934C;--globo-c1:#27CF66;--globo-c2:#D4FBE3;
+  --globo-tinta:#0F0C07;
+  --globo-relleno:.58;--globo-arriba:.56;--globo-lado:.34;--globo-suelo:.28;--globo-inclina:.22;
+  --globo-banda-min:0;--globo-banda-max:9;--globo-destello:.2;   /* el verde más oscuro ya da 4,9:1 */
+  --globo-sombra:0 12px 24px -11px rgba(10,95,45,.6), 0 2px 5px -1px rgba(10,60,30,.2);
+}
+
+/* La referencia, tal cual: globo negro con texto gris claro */
+.globo--negro{
+  --globo-c0:#000000;--globo-c1:#7F7F7F;--globo-c2:#F7F7F7;
+  --globo-tinta:#E8E8E8;
+  --globo-relleno:.31;--globo-arriba:.6;--globo-lado:.45;--globo-suelo:.22;--globo-inclina:.3;
+  --globo-banda-min:0;--globo-banda-max:9;--globo-destello:.4;--globo-hover:0;--globo-pellizco:.3;--globo-hundir:.6;
+  --globo-foco:#2D5BE3;
+  --globo-sombra:0 14px 44px rgba(0,0,0,.235), 0 2px 4px rgba(0,0,0,.06);
+  font-weight:600;
+}
+
+/* Tamaño grande (portadas) */
+.globo--grande{min-height:60px;padding:.95em 2.1em;border-radius:16px;font-size:18px}
+/* Tamaño chico (enlaces dentro de tarjetas, «Ver más»): sigue midiendo 44 px de alto */
+.globo--chico{min-height:44px;padding:.55em 1.15em;border-radius:12px;font-size:15px}
+
+/* ---------- Movimiento reducido: todo quieto ---------- */
+@media (prefers-reduced-motion:reduce){
+  .globo__piel{transform:none!important}
+  .globo:active .globo__piel{filter:brightness(.94)}
+}
+
+/* ---------- Alto contraste de Windows: botón de sistema, sin piel ---------- */
+@media (forced-colors:active){
+  .globo__piel{display:none}
+  .globo{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}
+}

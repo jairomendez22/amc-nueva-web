@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nosotros · Animal Medical Center</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F7FD6">
+<link rel="icon" type="image/png" href="img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=29">
+<link rel="stylesheet" href="css/secciones-comun.css?v=1">
+<link rel="stylesheet" href="css/seccion-nosotros.css?v=1">
+</head>
+<body>
+
+<!-- Solo para ver la sección suelta (no se copia): -->
+<div class="no-demo-lead">
+  <p><strong>Nosotros</strong></p>
+  <p>Prototipo de la sección. Desliza hacia abajo <span aria-hidden="true">↓</span></p>
+</div>
+
+<!-- copiar desde aquí -->
+<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano, sello del lema y Misión/Visión =====
+     CSS: css/seccion-nosotros.css · JS: js/seccion-nosotros.js (necesita gsap, ScrollTrigger, DrawSVGPlugin y secciones-comun.js).
+     El titular lo anima seccion-nosotros.js (no lleva data-sc-titulo): sube por renglón con la misma máscara y tiempos
+     de la base, y luego se abre entre «tu» y «mascota» para dejar ver la ventanita. Sin JS o con «reducir movimiento»,
+     la ventanita está abierta y el trazo completo. El lector de pantalla lee la frase entera del aria-label
+     (las palabras sueltas van con aria-hidden, igual que hace SplitText en los otros titulares). -->
+<section class="sc no" id="nosotros" aria-labelledby="no-titulo">
+  <svg class="no-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="noGoldIc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#DDBB63"/>
+        <stop offset=".55" stop-color="#B8903C"/>
+        <stop offset="1" stop-color="#8E6C28"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="sc-wrap">
+    <header class="sc-head">
+      <p class="sc-eyebrow">Conócenos</p>
+      <h2 class="sc-title no-titulo" id="no-titulo" aria-label="Una clínica que trata a tu mascota como de la familia"><span class="no-frase" aria-hidden="true"><span class="no-m"><span class="no-w">Una</span></span> <span class="no-m"><span class="no-w">clínica</span></span> <span class="no-m"><span class="no-w">que</span></span> <span class="no-m"><span class="no-w">trata</span></span> <span class="no-m"><span class="no-w">a</span></span> <span class="no-m"><span class="no-w">tu</span></span> <span class="no-ventana" aria-hidden="true"><img class="no-ventana__img" src="img/nosotros/ventana-830.webp" srcset="img/nosotros/ventana-415.webp 415w, img/nosotros/ventana-830.webp 830w" sizes="(min-width: 900px) 180px, 110px" width="830" height="350" alt="" loading="lazy" decoding="async"></span> <span class="no-m"><span class="no-w">mascota</span></span> <span class="no-m"><span class="no-w">como</span></span> <span class="no-m"><span class="no-w">de</span></span> <span class="no-familia"><span class="no-m"><span class="no-w">la</span></span> <span class="no-m"><span class="no-w">familia</span></span><svg class="no-trazo" viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="noGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+                <stop offset="0" stop-color="#B8903C"/>
+                <stop offset=".22" stop-color="#E9C976"/>
+                <stop offset=".46" stop-color="#C79A3E"/>
+                <stop offset=".7" stop-color="#F0D689"/>
+                <stop offset="1" stop-color="#A9822F"/>
+              </linearGradient>
+            </defs>
+            <path class="no-trazo__path" d="M5 34 C 52 25, 116 19, 180 19 C 226 19, 258 24, 276 32 C 292 39, 297 53, 285 57 C 271 61, 262 47, 275 37 C 287 28, 304 22, 317 17"/>
+          </svg></span></span></h2>
+      <div class="sc-head__side">
+        <p class="sc-lede">Somos <b class="no-marca">Animal Medical Center</b>, un centro de clínica y farmacia veterinaria donde la medicina de calidad se une a un trato humano. Creamos un ambiente acogedor para que tu mascota —y tú— se sientan cuidados.</p>
+      </div>
+    </header>
+
+    <div class="no-cuerpo">
+      <div class="no-foto">
+        <!-- marco que recorta la foto mientras aparece con el scroll (el sello queda fuera del recorte) -->
+        <span class="no-foto__marco"><img class="no-foto__img" src="img/nosotros/recepcion-1536.webp"
+          srcset="img/nosotros/recepcion-960.webp 960w, img/nosotros/recepcion-1536.webp 1536w"
+          sizes="(min-width: 1024px) max(62vw, 820px), calc(100vw - 40px)"
+          width="1536" height="1024" loading="lazy" decoding="async"
+          alt="Una familia llega con su golden retriever a la recepción luminosa de una clínica veterinaria y una recepcionista lo saluda"></span>
+        <!-- Lema (#3): sello dorado que gira con el scroll y se despega con el cursor (secciones-comun.js) -->
+        <div class="sc-sello no-sello" data-sc-sello="-8">
+          <p class="sc-sello__cara no-sello__cara">Tu mascota, nuestro compromiso inquebrantable.</p>
+        </div>
+      </div>
+
+      <ul class="no-mv">
+        <li class="no-mv__item">
+          <article class="no-card" data-sc-inclina aria-labelledby="no-mision">
+            <div class="no-card__top">
+              <span class="no-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="11" cy="13" r="7.6"/>
+                <circle cx="11" cy="13" r="4.1"/>
+                <circle class="no-g" cx="11" cy="13" r="2"/>
+                <path d="M11 13 18.6 5.4M18.6 5.4h2.6M18.6 5.4V2.8"/>
+              </svg></span>
+              <h3 class="no-card__name" id="no-mision">Misión</h3>
+            </div>
+            <p class="no-card__text">Brindar atención integral y de calidad a nuestros pacientes animales, promoviendo su salud y bienestar con servicios médicos y farmacéuticos excepcionales, en un ambiente donde mascotas y dueños se sientan cómodos y cuidados.</p>
+          </article>
+        </li>
+        <li class="no-mv__item">
+          <article class="no-card" data-sc-inclina aria-labelledby="no-vision">
+            <div class="no-card__top">
+              <span class="no-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+                <path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12z"/>
+                <circle class="no-g" cx="12" cy="12" r="3.5"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <circle class="no-pupila" cx="12" cy="12" r="1.25"/>
+              </svg></span>
+              <h3 class="no-card__name" id="no-vision">Visión</h3>
+            </div>
+            <p class="no-card__text">Ser el referente en salud animal de nuestra comunidad, destacando por excelencia clínica, prácticas de vanguardia y tecnología actualizada, ampliando nuestros servicios y nuestro impacto positivo en la vida de las mascotas.</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- fin -->
+
+<div class="no-demo-tail" aria-hidden="true"></div>
+
+<script src="js/vendor/gsap-3.15/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/SplitText.min.js?v=1" defer></script>
+<script src="js/vendor/gsap-3.15/DrawSVGPlugin.min.js?v=1" defer></script>
+<script src="js/secciones-comun.js?v=1" defer></script>
+<script src="js/seccion-nosotros.js?v=1" defer></script>
+</body>
+</html>

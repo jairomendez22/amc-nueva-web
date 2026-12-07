@@ -1,0 +1,154 @@
+/* ============================================================
+   Hero por capas (prototipo) — Animal Medical Center
+   Orden de atrás hacia adelante:
+   cielo (video en bucle) → «Medical Center» → paisaje → cinta dorada → perro → botones
+   Todo lo que es texto, cinta y botones es HTML/SVG: nítido a cualquier resolución.
+   El escenario guarda la proporción de la foto (2752×1536) y usa unidades cqw,
+   así las letras quedan siempre clavadas detrás de las orejas.
+   ============================================================ */
+
+.hx{
+  --mx:0; --my:0;                       /* cursor suavizado, de -1 a 1 (lo pone hero-nuevo.js) */
+  --ratio:.55814;                       /* 1536 / 2752 */
+  --sw:max(100vw, 179.17svh);           /* ancho del escenario: cubre el hero */
+  position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
+  background:#5DA7EC;color:#fff;
+}
+
+/* ---------- Cielo ---------- */
+.hx-sky{position:absolute;inset:-3%;z-index:0;
+  transform:translate3d(calc(var(--mx) * -14px), calc(var(--my) * -8px), 0);will-change:transform}
+.hx-sky__poster,.hx-sky__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hx-sky__video{opacity:0;transition:opacity .9s ease}
+.hx-sky.is-playing .hx-sky__video{opacity:1}
+/* Profundiza el azul arriba (contraste de las letras blancas) y deja claro el horizonte */
+.hx-sky__tint{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(28,104,214,.56) 0%,
+    rgba(46,122,222,.54) 24%,
+    rgba(58,134,228,.50) 33%,
+    rgba(86,158,236,.30) 44%,
+    rgba(140,190,240,.08) 58%,
+    rgba(255,255,255,0) 70%)}
+
+/* ---------- Escenario (misma geometría que la foto) ---------- */
+.hx-stage{
+  position:absolute;z-index:1;left:50%;
+  width:var(--sw);aspect-ratio:2752/1536;
+  /* si sobra alto, recorta 30 % arriba y 70 % abajo (las letras no se esconden bajo la cabecera) */
+  top:calc((100svh - var(--sw) * var(--ratio)) * .3);
+  translate:-50% 0;
+  container-type:inline-size;
+}
+.hx-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;
+  transform:translate3d(calc(var(--mx) * 6px), calc(var(--my) * 3px), 0) scale(1.012);transform-origin:50% 100%;will-change:transform}
+.hx-land{z-index:2}
+.hx-ribbon{z-index:3;overflow:visible;filter:drop-shadow(0 .22cqw .3cqw rgba(70,48,6,.28))}
+.hx-dog{z-index:4}
+
+/* ---------- Letras detrás del perro ---------- */
+.hx-title{
+  position:absolute;z-index:1;margin:0;left:0;right:0;
+  /* tamaño: ~90 % del ancho de la foto, pero nunca más ancho que la pantalla (ventanas casi cuadradas) */
+  font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:900;
+  font-size:min(13.4cqw, 13.2vw);
+  top:calc(19.26cqw - .794em);               /* línea base fija al 34,5 % del alto de la foto: siempre tras las orejas */line-height:.86;letter-spacing:-.045em;
+  text-align:center;white-space:nowrap;color:#fff;
+  text-shadow:0 .012em .05em rgba(10,52,120,.22), 0 .02em .18em rgba(10,52,120,.16);
+  transform:translate3d(calc(var(--mx) * -22px), calc(var(--my) * -10px), 0);will-change:transform;
+  font-kerning:normal;font-feature-settings:"ss02" 0;
+}
+.hx-word{display:inline-block;padding:0 .02em}
+.hx-letter{display:inline-block;will-change:transform,opacity,filter}
+
+/* ---------- Botones ---------- */
+.hx-ui{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:clamp(18px,4svh,44px) 0 clamp(22px,5svh,54px);
+  background:linear-gradient(180deg,rgba(22,20,15,0) 0%,rgba(22,20,15,.32) 45%,rgba(22,20,15,.62) 100%)}
+.hx-ui__inner{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}
+.hx-eyebrow{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);
+  text-shadow:0 1px 10px rgba(0,0,0,.45);white-space:nowrap}
+.hx-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hx-btn{font-size:1rem;padding:1em 1.8em}
+.hx-btn--glass{--bg:rgba(255,255,255,.14);--fg:#fff;border-color:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.hx-btn--glass:hover{background:rgba(255,255,255,.26)}
+.hx-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ---------- Estado inicial de la intro (solo si JS la va a correr) ---------- */
+.hx.js-intro .hx-stage,.hx.js-intro .hx-ui{opacity:0}
+.hx.js-intro .hx-letter{opacity:0}
+.hx.js-intro .hx-ribbon__path{stroke-dashoffset:1}
+.hx.js-intro .hx-eyebrow,.hx.js-intro .hx-btn{opacity:0}
+
+.hx-ribbon__path{fill:none;stroke:url(#hxGold);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1 1;stroke-dashoffset:0}
+
+/* ---------- Teléfono / vertical: escenario más ancho, centrado en el perro, letras en dos líneas ---------- */
+@media (max-aspect-ratio: 4/5){
+  .hx{--sw:min(236vw, 111svh);height:100svh;min-height:540px;background:#5FA9EE}   /* tablet vertical: el escenario no pasa del ~62 % del alto */
+  .hx-stage{
+    top:auto;bottom:clamp(112px,14svh,132px);
+    left:calc(50vw - var(--sw) * .575);translate:0 0;
+  }
+  /* bajo el escenario el césped se funde con el tono tinta del sitio */
+  .hx::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(clamp(112px,14svh,132px) + 40px);
+    background:linear-gradient(180deg,rgba(66,80,26,0) 0,rgba(58,70,22,.92) 40px,#2C3313 calc(40px + 35%),#16140F 100%)}
+  .hx-title{top:auto;bottom:calc(100% - 18.9cqw);left:calc(var(--sw) * .575 - 50vw);right:auto;width:100vw;
+    font-size:10.7cqw;line-height:.84;white-space:normal;letter-spacing:-.05em}
+  .hx-word{display:block}
+  .hx-ui{background:none;padding-bottom:max(22px, env(safe-area-inset-bottom))}
+  .hx-ui__inner{flex-direction:column;align-items:stretch;gap:12px}
+  .hx-eyebrow{text-align:center;white-space:normal;font-size:.68rem;letter-spacing:.16em}
+  .hx-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hx-btn{width:100%;font-size:.88rem;padding:1em .6em}
+}
+
+@media (max-aspect-ratio: 4/5) and (max-width: 374px){
+  .hx-btn{font-size:.8rem;padding:1em .4em;letter-spacing:-.01em}
+}
+
+/* ---------- Movimiento reducido: todo quieto y visible ---------- */
+@media (prefers-reduced-motion: reduce){
+  .hx-sky,.hx-layer,.hx-title{transform:none!important}
+  .hx-sky__video{display:none}
+}
+
+.hx-next{padding:80px 0;background:var(--cream);color:var(--text)}
+
+/* Tope de seguridad: si el JS no corre, todo aparece igual a los 3 s */
+@keyframes hx-failsafe{to{opacity:1;stroke-dashoffset:0}}
+.hx.js-intro .hx-ui,.hx.js-intro .hx-stage,.hx.js-intro .hx-letter,
+.hx.js-intro .hx-eyebrow,.hx.js-intro .hx-btn,.hx.js-intro .hx-ribbon__path{animation:hx-failsafe 0s 3s forwards}
+@media (prefers-reduced-motion: reduce){
+  .hx.js-intro .hx-ui,.hx.js-intro .hx-stage,.hx.js-intro .hx-letter,
+  .hx.js-intro .hx-eyebrow,.hx.js-intro .hx-btn{opacity:1;animation:none}
+  .hx.js-intro .hx-ribbon__path{stroke-dashoffset:0;animation:none}
+}
+
+/* Menú móvil abierto: la «X» queda encima del panel (en styles.css el panel la tapaba) */
+@media (max-width:760px){
+  .nav-open .nav-toggle{position:relative;z-index:62}
+  .nav-open .nav-toggle span::before, .nav-open .nav-toggle span::after{background:var(--ink)}
+}
+@media (max-width:760px){
+  .nav-links{gap:8px}
+  .nav-links a{padding:10px 0}               /* enlaces del menú con alto táctil de 44 px o más */
+}
+@media (max-width:760px){
+  .nav-toggle{width:44px;height:44px}       /* botón del menú con alto táctil de 44 px */
+}
+.hx-btn{text-align:center;justify-content:center}   /* si el texto se parte en dos líneas (320 px), que quede centrado */
+
+/* Teléfono acostado (pantalla baja): cabecera compacta en una sola línea, para no comerse un tercio del alto */
+@media (max-height:500px) and (orientation:landscape){
+  .site-header, .site-header.scrolled{padding:6px 0}
+  .brand-logo, .scrolled .brand-logo{height:40px;width:auto}
+  .brand-badge{padding:3px 7px;border-radius:12px}
+  .brand-text span{display:none}
+  .nav-links{gap:20px}
+  .nav-cta .btn{white-space:nowrap;padding:.55em 1.1em;font-size:.88rem}
+  .hx{min-height:0}                         /* el hero mide lo que la pantalla: los botones quedan a la vista */
+  .hx-ui{padding:10px 0 max(12px, env(safe-area-inset-bottom))}
+  .hx-btn{padding:.6em 1.2em}
+  .hx-eyebrow{display:none}                 /* acostado caía sobre el pelo blanco del perro y no se leía */
+}

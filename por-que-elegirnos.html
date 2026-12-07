@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por qué elegirnos · Animal Medical Center</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F7FD6">
+<link rel="icon" type="image/png" href="img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Página suelta del prototipo (NO se copia a hero-nuevo.html)
+   ============================================================ */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3F6FC;color:#0E1433;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* Banda previa: simula el final de «Servicios» (mismo papel azulado) para que la sección entre con el scroll */
+.pq-demo-lead{min-height:100vh;min-height:100svh;display:grid;place-content:center;gap:10px;padding:24px;
+  box-sizing:border-box;text-align:center;color:#4A5272;font-size:1rem;line-height:1.5}
+.pq-demo-lead p{margin:0}
+.pq-demo-lead strong{display:block;font:800 clamp(1.6rem,4vw,2.4rem)/1.05 "Inter Tight","Inter",sans-serif;
+  letter-spacing:-.035em;color:#0E1433}
+.pq-demo-tail{height:60vh}
+</style>
+<style>
+/* ===== Estilos de «Por qué elegirnos» (copiar desde aquí) =====
+   v3: recreación de «mellow.» (Ramin Nasibov, Collect UI): un marco con 4 columnas finas,
+   cada razón es un arco con su foto; al tocarlo, la foto crece hasta llenar el marco y
+   aparece el detalle. Prefijo pq-. JS: js/por-que-elegirnos.js (sin dependencias).
+   - Las fotos (1024 × 1536) traen caras y manos en el 7–45 % de arriba: el arco va
+     ancho-ajustado (proporción ≥ 0,68) y anclado arriba, para que no corte cabezas.
+   - En el detalle la foto queda vertical y a lo sumo 576 px de ancho: así nunca se
+     agranda más de ~1,1 × en pantallas Retina (nada borroso). El texto va al lado.
+   - Abrir no cambia el alto de la página: el detalle es una capa dentro del marco.
+   ============================================================ */
+.pq{
+  --pq-ink:#0E1433;
+  --pq-muted:#4A5272;                          /* 7,6:1 sobre blanco */
+  --pq-blue:#2D5BE3;
+  --pq-paper:#F3F6FC;                          /* el mismo papel azulado de «Servicios» */
+  --pq-line:rgba(14,20,51,.1);
+  --pq-gold:linear-gradient(135deg,#DDBB63,#B8903C 55%,#8E6C28);
+  --pq-gold-ink:#94702A;                       /* «humano.» sobre blanco: 4,6:1 */
+  --pq-navy:#0F1739;
+  --pq-ease:cubic-bezier(.22,1,.36,1);
+  --pq-gutter:clamp(16px, 4.4vw, 40px);
+  --pq-max:1312px;                             /* el mismo ancho que las demás secciones (.sc-wrap) */
+  --pq-sube:16px;                              /* lo que crece el arco hacia arriba al pasar el mouse */
+  position:relative;isolation:isolate;
+  overflow:hidden;overflow:clip;
+  margin:0;padding:clamp(56px, 8vw, 112px) 0 clamp(64px, 9vw, 128px);
+  background:var(--pq-paper);color:var(--pq-ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.5;text-align:left;
+}
+.pq *,.pq *::before,.pq *::after{box-sizing:border-box}
+.pq-wrap{width:min(100% - 2 * var(--pq-gutter), var(--pq-max));margin-inline:auto}
+
+/* ---------- El marco ---------- */
+.pq-marco{
+  position:relative;isolation:isolate;
+  border-radius:clamp(20px, 2.4vw, 30px);
+  overflow:hidden;overflow:clip;
+  background:#fff;
+  /* el filo va con sombra y no con borde: así las capas absolutas miden igual que el marco */
+  box-shadow:0 0 0 1px rgba(14,20,51,.07), 0 1px 2px rgba(14,20,51,.05), 0 40px 80px -56px rgba(14,20,51,.45);
+}
+
+/* ---------- Encabezado (el oscuro y su copia blanca usan la misma rejilla) ---------- */
+.pq-cab{
+  position:relative;
+  display:grid;grid-template-columns:minmax(0,1fr);
+  padding:24px 20px 26px;
+  border-bottom:1px solid var(--pq-line);
+}
+.pq-marca{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:19px;line-height:1.15;
+  letter-spacing:-.005em;color:var(--pq-ink)}
+.pq-marca::after{content:".";color:#B8903C}
+.pq-bajada{grid-row:3;margin:14px 0 0;max-width:40ch;font-size:15px;line-height:1.5;font-weight:500;color:var(--pq-muted);text-wrap:pretty}
+.pq-titular{grid-row:2;margin:14px 0 0;container-type:inline-size}
+.pq-titulo{
+  margin:0;font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizing:auto;
+  font-size:clamp(34px, 10.6vw, 48px);line-height:1;letter-spacing:-.022em;color:var(--pq-ink);text-wrap:balance;
+}
+.pq-titulo em{font-style:italic;font-weight:400;color:var(--pq-gold-ink);letter-spacing:-.01em}
+.pq-cta{grid-row:4;margin:20px 0 0}
+
+/* píldora de contorno, como «SHOP THE COLLECTION» */
+.pq-pastilla{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:44px;margin:0;padding:0 20px;border-radius:999px;
+  border:1px solid rgba(14,20,51,.3);background:transparent;color:var(--pq-ink);
+  font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:background-color .3s var(--pq-ease), color .3s var(--pq-ease), border-color .3s var(--pq-ease);
+}
+.pq-pastilla:focus-visible{outline:2px solid var(--pq-blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .pq-pastilla:hover{background:var(--pq-ink);border-color:var(--pq-ink);color:#fff}
+}
+
+/* ---------- Las 4 columnas ---------- */
+.pq-fila{
+  display:flex;margin:0;padding:0;list-style:none;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.pq-fila::-webkit-scrollbar{display:none}
+.pq-col{
+  position:relative;flex:0 0 min(76vw, 330px);margin:0;padding:18px 16px 20px;
+  scroll-snap-align:start;container-type:inline-size;
+  /* alto del arco: ancho-ajustado (1,47 × ancho = proporción 0,68), sin bajar de 1,2 × ancho y,
+     si se puede, que el marco entero quepa en la pantalla */
+  --pq-ah:clamp(120cqi, 100svh - 400px, 147cqi);
+}
+.pq-col + .pq-col{border-left:1px solid var(--pq-line)}
+.pq-col:nth-child(2){--pq-n:1}.pq-col:nth-child(3){--pq-n:2}.pq-col:nth-child(4){--pq-n:3}
+
+.pq-card{
+  display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.pq-card:focus{outline:none}
+.pq-card:focus-visible .pq-arco{outline:2px solid var(--pq-blue);outline-offset:4px}
+.pq-hueco{position:relative;display:block;height:calc(var(--pq-ah) + var(--pq-sube))}
+.pq-arco{
+  position:absolute;left:0;right:0;bottom:0;top:var(--pq-sube);
+  display:block;overflow:hidden;
+  border-radius:999px 999px 0 0;            /* medio círculo exacto arriba (los radios se escalan a ancho / 2) */
+  background:#E4E9F5;
+  transition:top .6s var(--pq-ease);
+}
+/* la foto va anclada al fondo del hueco: al crecer el arco solo se descubre más foto, no se reescala.
+   Encuadre (z alrededor de ox/oyn, ver .pq-col--*): se agranda la CAJA de la foto alrededor de ese punto, no con
+   transform: scale(z). WebKit (Safari y todo iPhone) pinta blanda una <img> con scale > 1 (medido 2026-12-04:
+   detalle 331 contra 626 en Chrome). Da exactamente la misma imagen: caja z veces más grande, mismo punto fijo. */
+.pq-foto{
+  position:absolute;display:block;
+  left:calc(var(--pq-ox, 50%) * (1 - var(--pq-z, 1) * var(--ap-k, 1)));
+  bottom:calc((var(--pq-ah) + var(--pq-sube)) * (1 - var(--pq-oyn, .3)) * (1 - var(--pq-z, 1) * var(--ap-k, 1)));
+  width:calc(100% * var(--pq-z, 1) * var(--ap-k, 1));height:calc((var(--pq-ah) + var(--pq-sube)) * var(--pq-z, 1) * var(--ap-k, 1));
+  max-width:none;margin:0;   /* --ap-k: 1,1 mientras aparece (ver «acercamiento» abajo) */
+  object-fit:cover;object-position:var(--pq-fx, 50%) 0%;
+  transform-origin:var(--pq-ox, 50%) calc(var(--pq-oyn, .3) * 100%);
+  transform:translate(var(--pq-mx, 0px), var(--pq-my, 0px));
+  transition:transform .8s var(--pq-ease);
+}
+.pq-num{display:block;margin:16px 0 0;font:600 11px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;color:#6B7290;
+  font-variant-numeric:tabular-nums}
+.pq-nombre{display:block;margin:8px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:400;
+  font-size:clamp(20px, 8.4cqi, 27px);line-height:1.1;letter-spacing:-.012em;color:var(--pq-ink);
+  transition:color .3s var(--pq-ease)}
+.pq-desc{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--pq-muted);text-wrap:pretty}
+
+@media (hover:hover) and (pointer:fine){
+  .pq-card:hover .pq-arco{top:0}
+  .pq-card:hover .pq-foto{transform:translate(var(--pq-mx, 0px), var(--pq-my, 0px)) scale(1.045)}
+  .pq-card:hover .pq-nombre{color:#6E521C}
+}
+.pq-card:focus-visible .pq-arco{top:0}
+
+/* con JS: la descripción vive en el detalle (sigue disponible para lectores de pantalla) */
+.pq--js .pq-desc{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* entrada ligada al scroll (2026-12-04): antes de bajar no hay fotos. Con el scroll cada arco se descubre de
+   arriba abajo (primero la cúpula) mientras su foto se aleja de 1,1× a 1×; después suben el número y el nombre.
+   Rango en vh (no en %): empieza cuando la fila asoma (arriba de la fila al 94 % de la pantalla) y termina con
+   ella al 38 %, así todo el descubrimiento pasa dentro de la pantalla también en pantallas bajas (1190×560).
+   Avanza y retrocede con el scroll. La línea de tiempo es la fila entera (.pq-fila): en el teléfono la fila es un
+   carril horizontal y view() de cada arco quedaría atado a ese carril, que no se mueve en vertical.
+   - El recorte termina 8 px por fuera del arco (concéntrico): así no corta el contorno de foco (4 + 2 px).
+   - Sin soporte de animation-timeline (Firefox): la entrada de antes, con tiempo.
+   - Al abrir el detalle (.pq--fijo) se quita la animación: el arco queda entero y la expansión parte de él. */
+@keyframes pq-arco-sube{
+  from{clip-path:inset(-8px -8px calc(100% + 8px) -8px round 999px 999px 0 0)}
+  to{clip-path:inset(-8px -8px -8px -8px round 999px 999px 0 0)}
+}
+@keyframes pq-texto-sube{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .pq-fila{view-timeline:--pq-fila block}
+    .pq-arco{animation-timeline:--pq-fila;
+      animation-range:cover calc(6vh + var(--pq-n, 0) * 5vh) cover calc(62vh + var(--pq-n, 0) * 4vh)}
+    .pq-arco{animation-name:pq-arco-sube;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both}
+    .pq-num,.pq-nombre{animation:pq-texto-sube linear both;animation-timeline:--pq-fila;
+      animation-range:cover calc(42vh + var(--pq-n, 0) * 4vh) cover calc(68vh + var(--pq-n, 0) * 4vh)}
+    .pq--fijo .pq-arco,.pq--fijo .pq-foto,.pq--fijo .pq-num,.pq--fijo .pq-nombre{animation:none}
+    /* acercamiento: lo mueve js/secciones-comun.js («fotosAcercan») con el avance de la cortina, no una animación CSS (Chrome pinta blanda una foto con animación de escala ligada al scroll). Mientras dura, .ap-zoom maqueta la foto 1,1 veces más grande alrededor de su punto de encuadre (--pq-ox/--pq-oyn), con --ap-k y el js la achica (scale ≤ 1, también nítida en Safari); al terminar le quita clase y escala.
+       Con el detalle abierto (.pq--fijo) la foto va sin acercamiento: la expansión parte de su encuadre normal. */
+    .pq-foto.ap-zoom{--ap-k:1.1}
+    .pq--fijo .pq-foto.ap-zoom{--ap-k:1}
+    .pq--fijo .pq-foto{scale:none !important}
+  }
+  @supports not (animation-timeline: view()){
+    .pq--js .pq-arco,.pq--js .pq-num,.pq--js .pq-nombre{
+      opacity:0;translate:0 40px;
+      transition:top .6s var(--pq-ease), opacity .9s var(--pq-ease), translate 1.1s var(--pq-ease), color .3s var(--pq-ease);
+      transition-delay:0s, calc(var(--pq-n, 0) * 90ms), calc(var(--pq-n, 0) * 90ms), 0s;
+    }
+    .pq--js .pq-num,.pq--js .pq-nombre{translate:0 16px}
+    .pq--visto .pq-arco,.pq--visto .pq-num,.pq--visto .pq-nombre{opacity:1;translate:0 0}
+  }
+}
+
+/* ---------- El detalle (capa dentro del marco) ---------- */
+.pq-panel{position:absolute;inset:0;z-index:3;color:#fff;--pq-p:1;--pq-ip:1}
+.pq-panel[hidden]{display:none}
+.pq-panel__fondo{position:absolute;inset:0;
+  background:radial-gradient(110% 80% at 88% 0%, #1C2858 0%, rgba(28,40,88,0) 62%), var(--pq-navy)}
+/* --pq-vista: alto que se ve de verdad (pantalla menos el menú). Lo pone el JS al abrir si el marco
+   no cabe; así, con el marco alineado arriba, todo el detalle queda a la vista sin tener que bajar. */
+.pq-panel__foto{position:absolute;left:0;right:0;top:0;height:calc(var(--pq-vista, 100%) * .5);overflow:hidden;background:#1A2350}
+.pq-panel__img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;margin:0;
+  object-fit:cover;object-position:var(--pq-pfx, 50%) 0%}
+/* velo arriba de la foto para que se lean los textos blancos encima */
+.pq-panel__foto::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--pq-p);
+  background:linear-gradient(rgba(8,12,32,.5), rgba(8,12,32,0) 24%)}
+.pq-panel__barra{position:absolute;top:14px;left:14px;right:14px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;opacity:var(--pq-ip)}
+.pq-volver--chico{border-color:rgba(255,255,255,.55);background:rgba(10,14,36,.5);color:#fff;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pq-contador{margin:0;font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.82);
+  font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(8,12,32,.5)}
+.pq-panel__cab{display:none}
+
+.pq-panel__info{
+  /* teléfono: anclado abajo del alto visible; si el texto pide más, sube sobre el piso de la foto (nunca se sale) */
+  position:absolute;left:0;right:0;top:auto;bottom:calc(100% - var(--pq-vista, 100%));min-height:calc(var(--pq-vista, 100%) * .5);z-index:1;
+  background:var(--pq-navy);
+  display:flex;flex-direction:column;padding:18px 20px 20px;container-type:inline-size;
+  opacity:var(--pq-ip);transform:translateY(calc((1 - var(--pq-ip)) * 22px));
+}
+.pq-panel__kicker{margin:0;font:600 11px/1.3 "Inter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.72)}
+.pq-panel__titulo{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-optical-sizing:auto;
+  font-size:clamp(34px, 12.6cqi, 92px);line-height:.98;letter-spacing:-.022em;color:#fff;text-wrap:balance;outline:none}
+.pq-panel__pie{margin-top:auto;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end}
+.pq-panel__desc{margin:0;max-width:38ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.84);text-wrap:pretty}
+.pq-panel__cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:16px 0 0;padding:0 22px;border-radius:999px;
+  background:var(--pq-gold);color:#0F0C07;font:700 14px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap;
+  box-shadow:0 12px 26px -12px rgba(184,144,60,.7), inset 0 1px 0 rgba(255,255,255,.38);
+  transition:transform .2s var(--pq-ease)}
+.pq-panel__cta:focus-visible,.pq-sig:focus-visible,.pq-volver:focus-visible{outline:2px solid #E8CB7E;outline-offset:3px}
+.pq-panel__cta:active{transform:scale(.98)}
+
+/* «Siguiente»: círculo con la foto de la próxima razón (en la referencia, «DETAILS») */
+.pq-sig{display:grid;justify-items:end;gap:8px;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:right;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pq-sig__label{font:600 10.5px/1 "Inter",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.pq-sig__circulo{position:relative;display:block;width:72px;height:72px}
+.pq-sig__img{display:block;width:100%;height:100%;max-width:none;border-radius:50%;object-fit:cover;
+  object-position:var(--pq-sfoco, 50% 20%);box-shadow:0 0 0 1px rgba(255,255,255,.25);transition:transform .5s var(--pq-ease)}
+.pq-sig__flecha{position:absolute;right:-6px;bottom:2px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:#fff;color:var(--pq-navy);box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .35s var(--pq-ease)}
+.pq-sig__flecha svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pq-sig__nombre{max-width:14ch;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.84)}
+@media (hover:hover) and (pointer:fine){
+  .pq-sig:hover .pq-sig__img{transform:scale(1.06)}
+  .pq-sig:hover .pq-sig__flecha{transform:translateX(3px)}
+  .pq-panel__cta:hover{transform:translateY(-1px)}
+  .pq-volver--chico:hover{background:#fff;color:var(--pq-navy)}
+}
+.pq-panel__img--nueva{z-index:1}
+.pq-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Tablet (600–899): encabezado en 2 columnas; detalle con la foto a la izquierda ---------- */
+@media (min-width:600px){
+  .pq-cab{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:32px;padding:30px 28px 32px}
+  .pq-marca{grid-column:1;grid-row:1}
+  .pq-titular{grid-column:1;grid-row:2;margin-top:16px}
+  .pq-cta{grid-column:1;grid-row:3}
+  .pq-bajada{grid-column:2;grid-row:2;align-self:end;margin:0}
+  .pq-titulo{font-size:clamp(38px, 9cqi, 56px)}
+  .pq-col{flex-basis:clamp(250px, 40vw, 330px);padding:22px 20px 22px}
+
+  .pq-panel__foto{left:0;top:0;bottom:0;right:auto;width:50%;height:auto}
+  .pq-panel__foto::after{display:none}
+  .pq-panel__barra{top:24px;left:calc(50% + 24px);right:24px}
+  .pq-volver--chico{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pq-panel__info{left:50%;top:0;bottom:auto;height:var(--pq-vista, 100%);min-height:0;background:none;padding:0 24px 24px;justify-content:flex-end}
+  .pq-panel__titulo{margin-top:12px}
+  .pq-panel__pie{margin-top:0;padding-top:22px}
+  .pq-sig__circulo{width:84px;height:84px}
+}
+
+/* ---------- PC (≥ 900): 4 columnas como la referencia; encabezado alineado con ellas ---------- */
+@media (min-width:900px){
+  .pq-cab{grid-template-columns:repeat(4, minmax(0,1fr));column-gap:0;padding:30px 0 34px;align-items:start}
+  .pq-cab > *{padding-inline:24px}
+  .pq-marca{grid-column:1;grid-row:1;font-size:21px}
+  .pq-bajada{grid-column:2;grid-row:1;align-self:start;max-width:none;margin:0;padding-top:3px;font-size:13.5px;line-height:1.5}
+  .pq-bajada > span{display:block;max-width:31ch}
+  .pq-titular{grid-column:3 / span 2;grid-row:1;margin:0}
+  .pq-titulo{font-size:min(78px, 9.6cqi)}
+  .pq-cta{grid-column:3 / span 2;grid-row:2;margin:22px 0 0}
+
+  .pq-fila{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+  .pq-col{padding:24px 24px 24px}
+
+  /* detalle: copia blanca del encabezado encima (se revela con el mismo recorte del panel) */
+  .pq-panel__cab{display:grid;position:absolute;left:0;right:0;top:0;z-index:2;border-bottom-color:rgba(255,255,255,.16)}
+  .pq-panel__cab .pq-marca{color:#fff}
+  .pq-panel__cab .pq-marca::after{color:#E8CB7E}
+  .pq-panel__cab .pq-bajada{color:rgba(255,255,255,.8)}
+  .pq-panel__cab .pq-titulo{color:#fff}
+  .pq-panel__cab .pq-titulo em{color:#E8CB7E}
+  .pq-panel__cab .pq-pastilla{border-color:rgba(255,255,255,.5);color:#fff}
+  .pq-panel__cab .pq-contador{position:absolute;top:34px;right:0;padding-inline:24px}
+  .pq-panel__barra{display:none}
+  .pq-panel__foto{width:min(50%, 576px)}
+  .pq-panel__foto::after{display:block}
+  .pq-panel__info{left:50%;right:0;top:auto;bottom:calc(100% - var(--pq-vista, 100%));height:auto;min-height:0;padding:0 24px 26px}
+  .pq-panel__titulo{margin-top:12px}
+  .pq-panel__desc{font-size:16px}
+  .pq-sig__circulo{width:96px;height:96px}
+}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .pq-panel__cab .pq-pastilla:hover{background:#fff;border-color:#fff;color:var(--pq-navy)}
+}
+
+/* encuadre de cada foto en su arco: acerca un poco la escena (z) alrededor de las caras (o),
+   para que el arco no sea medio mostrador vacío (medido con por-que-elegirnos/pruebas-v3/).
+   ox en % del ancho; oyn es la altura como fracción (0,18 = 18 %), porque se usa para calcular la caja. */
+.pq-col--atencion{--pq-z:1.1;--pq-ox:54%;--pq-oyn:.18}
+.pq-col--diagnostico{--pq-z:1.3;--pq-ox:50%;--pq-oyn:.16}
+.pq-col--farmacia{--pq-z:1.26;--pq-ox:56%;--pq-oyn:.22}
+.pq-col--domicilio{--pq-z:1.1;--pq-ox:58%;--pq-oyn:.14}
+
+@media (prefers-reduced-motion:reduce){
+  .pq-arco,.pq-foto,.pq-nombre,.pq-pastilla,.pq-sig__img,.pq-sig__flecha,.pq-panel__cta{transition:none}
+}
+/* ===== fin de los estilos de «Por qué elegirnos» ===== */
+</style>
+</head>
+<body>
+
+<!-- Solo para ver el prototipo suelto (no se copia): -->
+<div class="pq-demo-lead">
+  <p><strong>Por qué elegirnos</strong></p>
+  <p>Prototipo de la sección. Desliza hacia abajo <span aria-hidden="true">↓</span></p>
+</div>
+
+<!-- ===== Por qué elegirnos: 4 arcos que se abren (copiar desde aquí) ===== -->
+<section class="pq" id="por-que-elegirnos" aria-labelledby="pq-title">
+  <div class="pq-wrap">
+    <div class="pq-marco">
+
+      <header class="pq-cab">
+        <p class="pq-marca">Por qué elegirnos</p>
+        <p class="pq-bajada"><span>Atendemos a tu mascota con la misma seriedad, tecnología y calidez con la que se atiende a una persona.</span></p>
+        <div class="pq-titular">
+          <h2 class="pq-titulo" id="pq-title" data-sc-titulo>Medicina veterinaria con estándar <em>humano.</em></h2>
+        </div>
+        <p class="pq-cta">
+          <a class="pq-pastilla" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener"
+             aria-label="Agendar una consulta para tu mascota. Se abre en una pestaña nueva.">Agendar consulta</a>
+        </p>
+      </header>
+
+      <ol class="pq-fila">
+        <!-- 01 · Caras y manos (% del original 1024×1536): x 21–83, y 7,5–40 -->
+        <li class="pq-col pq-col--atencion" data-kicker="En consulta" data-grande="img/elegirnos/atencion-1024.webp?v=4" data-fx="52%" data-foco="56% 14%">
+          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n1" aria-describedby="pq-d1">
+            <span class="pq-hueco"><span class="pq-arco">
+              <img class="pq-foto" src="img/elegirnos/atencion-640.webp?v=4"
+                srcset="img/elegirnos/atencion-640.webp?v=4 640w, img/elegirnos/atencion-1024.webp?v=4 1024w"
+                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Una veterinaria conversa con calma con una dueña y su perro canela, sentados en la sala de consulta">
+            </span></span>
+            <span class="pq-num">01</span>
+            <span class="pq-nombre" id="pq-n1">Atención cercana</span>
+          </button>
+          <p class="pq-desc" id="pq-d1">Te explicamos cada paso con paciencia. Relaciones basadas en confianza y comunicación abierta.</p>
+        </li>
+        <!-- 02 · x 30–75, y 14–40 -->
+        <li class="pq-col pq-col--diagnostico" data-kicker="Ecografía y laboratorio" data-grande="img/elegirnos/diagnostico-1024.webp" data-fx="55%" data-foco="44% 16%">
+          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n2" aria-describedby="pq-d2">
+            <span class="pq-hueco"><span class="pq-arco">
+              <img class="pq-foto" src="img/elegirnos/diagnostico-640.webp"
+                srcset="img/elegirnos/diagnostico-640.webp 640w, img/elegirnos/diagnostico-1024.webp 1024w"
+                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="Un veterinario le hace una ecografía a un gato atigrado tranquilo sobre la mesa de examen">
+            </span></span>
+            <span class="pq-num">02</span>
+            <span class="pq-nombre" id="pq-n2">Diagnóstico preciso</span>
+          </button>
+          <p class="pq-desc" id="pq-d2">Ecografía y análisis de laboratorio propios para llegar al fondo del problema, sin esperas.</p>
+        </li>
+        <!-- 03 · x 26–75, y 20–40 -->
+        <li class="pq-col pq-col--farmacia" data-kicker="Medicamentos, vacunas y alimento" data-grande="img/elegirnos/farmacia-1024.webp" data-fx="50%" data-foco="52% 24%">
+          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n3" aria-describedby="pq-d3">
+            <span class="pq-hueco"><span class="pq-arco">
+              <img class="pq-foto" src="img/elegirnos/farmacia-640.webp"
+                srcset="img/elegirnos/farmacia-640.webp 640w, img/elegirnos/farmacia-1024.webp 1024w"
+                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="En la farmacia de la clínica, una veterinaria entrega una bolsita y una caja de medicina a una dueña que carga a su caniche">
+            </span></span>
+            <span class="pq-num">03</span>
+            <span class="pq-nombre" id="pq-n3">Farmacia integrada</span>
+          </button>
+          <p class="pq-desc" id="pq-d3">El tratamiento que receta el médico lo encuentras aquí mismo: medicamentos, vacunas y alimento.</p>
+        </li>
+        <!-- 04 · x 22–90, y 7–40 -->
+        <li class="pq-col pq-col--domicilio" data-kicker="Consulta en tu casa" data-grande="img/elegirnos/domicilio-1024.webp?v=4" data-fx="52%" data-foco="50% 15%">
+          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n4" aria-describedby="pq-d4">
+            <span class="pq-hueco"><span class="pq-arco">
+              <img class="pq-foto" src="img/elegirnos/domicilio-640.webp?v=4"
+                srcset="img/elegirnos/domicilio-640.webp?v=4 640w, img/elegirnos/domicilio-1024.webp?v=4 1024w"
+                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
+                width="1024" height="1536" loading="lazy" decoding="async"
+                alt="En la sala de una casa, un veterinario revisa con el estetoscopio a un perro mayor mientras su dueña sonríe desde el sofá">
+            </span></span>
+            <span class="pq-num">04</span>
+            <span class="pq-nombre" id="pq-n4">También a domicilio</span>
+          </button>
+          <p class="pq-desc" id="pq-d4">¿Tu mascota no puede salir? Llevamos la consulta y el cuidado hasta la puerta de tu casa.</p>
+        </li>
+      </ol>
+
+      <!-- Detalle: lo llena js/por-que-elegirnos.js con los datos de la columna que se toca -->
+      <div class="pq-panel" id="pqPanel" role="region" aria-labelledby="pqPanelTitulo" hidden>
+        <div class="pq-panel__fondo"></div>
+        <div class="pq-panel__foto"><img class="pq-panel__img" alt="" width="1024" height="1536" decoding="async"></div>
+
+        <div class="pq-cab pq-panel__cab">
+          <p class="pq-marca" aria-hidden="true">Por qué elegirnos</p>
+          <div class="pq-titular"><p class="pq-titulo" aria-hidden="true">Medicina veterinaria con estándar <em>humano.</em></p></div>
+          <p class="pq-cta"><button class="pq-pastilla pq-volver" type="button"><span aria-hidden="true">‹</span> Las 4 razones</button></p>
+          <p class="pq-contador" aria-hidden="true"><span class="pq-contador__n">01</span> / 04</p>
+        </div>
+
+        <div class="pq-panel__barra">
+          <button class="pq-pastilla pq-volver pq-volver--chico" type="button"><span aria-hidden="true">‹</span> Volver</button>
+          <p class="pq-contador" aria-hidden="true"><span class="pq-contador__n">01</span> / 04</p>
+        </div>
+
+        <div class="pq-panel__info">
+          <p class="pq-panel__kicker"><span class="pq-panel__num">01</span> — <span class="pq-panel__k">En consulta</span></p>
+          <h3 class="pq-panel__titulo" id="pqPanelTitulo" tabindex="-1">Atención cercana</h3>
+          <div class="pq-panel__pie">
+            <div class="pq-panel__texto">
+              <p class="pq-panel__desc"></p>
+              <a class="pq-panel__cta globo globo--oro globo--en-oscuro" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener"
+                 aria-label="Agendar una consulta para tu mascota. Se abre en una pestaña nueva.">Agendar consulta</a>
+            </div>
+            <button class="pq-sig" type="button">
+              <span class="pq-sig__label" aria-hidden="true">Siguiente</span>
+              <span class="pq-sig__circulo">
+                <img class="pq-sig__img" alt="" width="640" height="960" decoding="async">
+                <span class="pq-sig__flecha" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </span>
+              <span class="pq-sig__nombre" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <p class="pq-sr" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ===== fin de «Por qué elegirnos» ===== -->
+
+<div class="pq-demo-tail"></div>
+<script src="js/por-que-elegirnos.js?v=10" defer></script>
+</body>
+</html>
