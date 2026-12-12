@@ -23,7 +23,7 @@
 </div>
 
 <!-- copiar desde aquí -->
-<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano, sello del lema y Misión/Visión =====
+<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano y Misión/Visión (sin sello del lema desde 2026-12-09) =====
      CSS: css/seccion-nosotros.css · JS: js/seccion-nosotros.js (necesita gsap, ScrollTrigger, DrawSVGPlugin y secciones-comun.js).
      El titular lo anima seccion-nosotros.js (no lleva data-sc-titulo): sube por renglón con la misma máscara y tiempos
      de la base, y luego se abre entre «tu» y «mascota» para dejar ver la ventanita. Sin JS o con «reducir movimiento»,
@@ -62,16 +62,12 @@
 
     <div class="no-cuerpo">
       <div class="no-foto">
-        <!-- marco que recorta la foto mientras aparece con el scroll (el sello queda fuera del recorte) -->
+        <!-- marco que recorta la foto mientras aparece con el scroll -->
         <span class="no-foto__marco"><img class="no-foto__img" src="img/nosotros/recepcion-1536.webp"
           srcset="img/nosotros/recepcion-960.webp 960w, img/nosotros/recepcion-1536.webp 1536w"
           sizes="(min-width: 1024px) max(62vw, 820px), calc(100vw - 40px)"
           width="1536" height="1024" loading="lazy" decoding="async"
           alt="Una familia llega con su golden retriever a la recepción luminosa de una clínica veterinaria y una recepcionista lo saluda"></span>
-        <!-- Lema (#3): sello dorado que gira con el scroll y se despega con el cursor (secciones-comun.js) -->
-        <div class="sc-sello no-sello" data-sc-sello="-8">
-          <p class="sc-sello__cara no-sello__cara">Tu mascota, nuestro compromiso inquebrantable.</p>
-        </div>
       </div>
 
       <ul class="no-mv">

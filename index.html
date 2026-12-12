@@ -16,27 +16,32 @@
 <meta name="theme-color" content="#2F7FD6">
 <link rel="icon" type="image/png" href="img/favicon-192.png">
 <link rel="preload" as="image" href="img/hero/perro-2752.webp" type="image/webp" imagesrcset="img/hero/perro-1376.webp 1376w, img/hero/perro-2064.webp 2064w, img/hero/perro-2752.webp 2752w" imagesizes="(max-aspect-ratio: 4/5) min(236vw, 111vh), max(100vw, 179.17vh)" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&family=Sora:wght@700..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fuentes-hero.css">
 <link rel="stylesheet" href="css/styles.css?v=29">
-<link rel="stylesheet" href="css/hero-nuevo.css?v=14">
+<link rel="stylesheet" href="css/hero-nuevo.css?v=15">
 <link rel="stylesheet" href="css/servicios-nuevo.css?v=14">
 <!-- ===== CSS secciones nuevas (armar-pagina.py) ===== -->
-<link rel="stylesheet" href="css/secciones-comun.css?v=18">
-<link rel="stylesheet" href="css/por-que-elegirnos.css?v=18">
-<link rel="stylesheet" href="css/seccion-farmacia.css?v=18">
-<link rel="stylesheet" href="css/seccion-nosotros.css?v=18">
-<link rel="stylesheet" href="css/seccion-contacto.css?v=18">
-<link rel="stylesheet" href="css/seccion-pie.css?v=18">
-<link rel="stylesheet" href="css/hilo-secciones.css?v=18">
-<link rel="stylesheet" href="css/intro-huella.css?v=18">
-<script src="js/intro-huella-inicio.js?v=18"></script>
+<link rel="stylesheet" href="css/secciones-comun.css?v=20">
+<link rel="stylesheet" href="css/pulso.css?v=5">
+<link rel="stylesheet" href="css/seccion-farmacia.css?v=20">
+<link rel="stylesheet" href="css/seccion-nosotros.css?v=20">
+<link rel="stylesheet" href="css/efecto-velocidad-curva.css?v=4">
+<link rel="stylesheet" href="css/seccion-contacto.css?v=20">
+<link rel="stylesheet" href="css/seccion-pie.css?v=20">
+<link rel="stylesheet" href="css/hilo-secciones.css?v=20">
+<link rel="stylesheet" href="css/intro-huella.css?v=20">
+<script src="js/intro-huella-inicio.js?v=20"></script>
 <!-- ===== FIN CSS secciones nuevas ===== -->
 <!-- botones «globo» (botones/botones.html): va al final para ganar a los estilos de cada sección -->
 <link rel="stylesheet" href="css/botones-nuevo.css?v=1">
 <!-- cabecera de vidrio líquido con destello dorado (css/cabecera-vidrio.css + js/cabecera-vidrio.js) -->
-<link rel="stylesheet" href="css/cabecera-vidrio.css?v=1">
+<link rel="stylesheet" href="css/cabecera-vidrio.css?v=2">
+<!-- fondo vivo: seda de luz + perlitas de oro con Three.js detrás de las secciones claras (ANIMAL CENTER VET/fondo-vivo/) -->
+<link rel="stylesheet" href="css/fondo-vivo.css?v=1">
+<!-- fondo líquido de Servicios: velo de fluido transparente que se agita con el cursor (ANIMAL CENTER VET/liquido/) -->
+<link rel="stylesheet" href="css/servicios-liquido.css?v=1">
+<!-- fondos por sección: vitrina en Farmacia, luz de ventana y huellas en Nosotros, calles de Santa Rosa en Contacto (ANIMAL CENTER VET/fondos-secciones/) -->
+<link rel="stylesheet" href="css/fondos-secciones.css?v=5">
 </head>
 <body>
 <!-- ===== ENTRADA CON HUELLA (armar-pagina.py) ===== -->
@@ -111,7 +116,7 @@
   </div>
 
   <div class="hx-stage" id="hxStage">
-    <h1 class="hx-title" id="hx-title"><span class="hx-word">Medical</span> <span class="hx-word">Center</span></h1>
+    <h1 class="hx-title" id="hx-title"><span class="hx-word">Animal</span> <span class="hx-word">Medical</span> <span class="hx-word">Center</span></h1>
 
     <img class="hx-layer hx-land" decoding="sync" src="img/hero/paisaje-2752.webp?v=8" srcset="img/hero/paisaje-1376.webp?v=8 1376w, img/hero/paisaje-2064.webp?v=8 2064w, img/hero/paisaje-2752.webp?v=8 2752w" sizes="(max-aspect-ratio: 4/5) min(236vw, 111vh), max(100vw, 179.17vh)" alt="" width="2752" height="1536" aria-hidden="true">
 
@@ -264,129 +269,7 @@
   </div>
 </section>
 <!-- ===== SECCIONES NUEVAS (armar-pagina.py; no editar a mano: se reemplaza) ===== -->
-<section data-hilo="Por qué elegirnos" class="pq" id="por-que-elegirnos" aria-labelledby="pq-title">
-  <div class="pq-wrap">
-    <div class="pq-marco">
-
-      <header class="pq-cab">
-        <p class="pq-marca">Por qué elegirnos</p>
-        <p class="pq-bajada"><span>Atendemos a tu mascota con la misma seriedad, tecnología y calidez con la que se atiende a una persona.</span></p>
-        <div class="pq-titular">
-          <h2 class="pq-titulo" id="pq-title" data-sc-titulo>Medicina veterinaria con estándar <em>humano.</em></h2>
-        </div>
-        <p class="pq-cta">
-          <a class="pq-pastilla" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener"
-             aria-label="Agendar una consulta para tu mascota. Se abre en una pestaña nueva.">Agendar consulta</a>
-        </p>
-      </header>
-
-      <ol class="pq-fila">
-        <!-- 01 · Caras y manos (% del original 1024×1536): x 21–83, y 7,5–40 -->
-        <li class="pq-col pq-col--atencion" data-kicker="En consulta" data-grande="img/elegirnos/atencion-1024.webp?v=4" data-fx="52%" data-foco="56% 14%">
-          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n1" aria-describedby="pq-d1">
-            <span class="pq-hueco"><span class="pq-arco">
-              <img class="pq-foto" src="img/elegirnos/atencion-640.webp?v=4"
-                srcset="img/elegirnos/atencion-640.webp?v=4 640w, img/elegirnos/atencion-1024.webp?v=4 1024w"
-                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
-                width="1024" height="1536" loading="lazy" decoding="async"
-                alt="Una veterinaria conversa con calma con una dueña y su perro canela, sentados en la sala de consulta">
-            </span></span>
-            <span class="pq-num">01</span>
-            <span class="pq-nombre" id="pq-n1">Atención cercana</span>
-          </button>
-          <p class="pq-desc" id="pq-d1">Te explicamos cada paso con paciencia. Relaciones basadas en confianza y comunicación abierta.</p>
-        </li>
-        <!-- 02 · x 30–75, y 14–40 -->
-        <li class="pq-col pq-col--diagnostico" data-kicker="Ecografía y laboratorio" data-grande="img/elegirnos/diagnostico-1024.webp" data-fx="55%" data-foco="44% 16%">
-          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n2" aria-describedby="pq-d2">
-            <span class="pq-hueco"><span class="pq-arco">
-              <img class="pq-foto" src="img/elegirnos/diagnostico-640.webp"
-                srcset="img/elegirnos/diagnostico-640.webp 640w, img/elegirnos/diagnostico-1024.webp 1024w"
-                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
-                width="1024" height="1536" loading="lazy" decoding="async"
-                alt="Un veterinario le hace una ecografía a un gato atigrado tranquilo sobre la mesa de examen">
-            </span></span>
-            <span class="pq-num">02</span>
-            <span class="pq-nombre" id="pq-n2">Diagnóstico preciso</span>
-          </button>
-          <p class="pq-desc" id="pq-d2">Ecografía y análisis de laboratorio propios para llegar al fondo del problema, sin esperas.</p>
-        </li>
-        <!-- 03 · x 26–75, y 20–40 -->
-        <li class="pq-col pq-col--farmacia" data-kicker="Medicamentos, vacunas y alimento" data-grande="img/elegirnos/farmacia-1024.webp" data-fx="50%" data-foco="52% 24%">
-          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n3" aria-describedby="pq-d3">
-            <span class="pq-hueco"><span class="pq-arco">
-              <img class="pq-foto" src="img/elegirnos/farmacia-640.webp"
-                srcset="img/elegirnos/farmacia-640.webp 640w, img/elegirnos/farmacia-1024.webp 1024w"
-                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
-                width="1024" height="1536" loading="lazy" decoding="async"
-                alt="En la farmacia de la clínica, una veterinaria entrega una bolsita y una caja de medicina a una dueña que carga a su caniche">
-            </span></span>
-            <span class="pq-num">03</span>
-            <span class="pq-nombre" id="pq-n3">Farmacia integrada</span>
-          </button>
-          <p class="pq-desc" id="pq-d3">El tratamiento que receta el médico lo encuentras aquí mismo: medicamentos, vacunas y alimento.</p>
-        </li>
-        <!-- 04 · x 22–90, y 7–40 -->
-        <li class="pq-col pq-col--domicilio" data-kicker="Consulta en tu casa" data-grande="img/elegirnos/domicilio-1024.webp?v=4" data-fx="52%" data-foco="50% 15%">
-          <button class="pq-card" type="button" aria-expanded="false" aria-controls="pqPanel" aria-labelledby="pq-n4" aria-describedby="pq-d4">
-            <span class="pq-hueco"><span class="pq-arco">
-              <img class="pq-foto" src="img/elegirnos/domicilio-640.webp?v=4"
-                srcset="img/elegirnos/domicilio-640.webp?v=4 640w, img/elegirnos/domicilio-1024.webp?v=4 1024w"
-                sizes="(min-width: 900px) 380px, (min-width: 600px) clamp(270px, 44vw, 380px), min(88vw, 390px)"
-                width="1024" height="1536" loading="lazy" decoding="async"
-                alt="En la sala de una casa, un veterinario revisa con el estetoscopio a un perro mayor mientras su dueña sonríe desde el sofá">
-            </span></span>
-            <span class="pq-num">04</span>
-            <span class="pq-nombre" id="pq-n4">También a domicilio</span>
-          </button>
-          <p class="pq-desc" id="pq-d4">¿Tu mascota no puede salir? Llevamos la consulta y el cuidado hasta la puerta de tu casa.</p>
-        </li>
-      </ol>
-
-      <!-- Detalle: lo llena js/por-que-elegirnos.js con los datos de la columna que se toca -->
-      <div class="pq-panel" id="pqPanel" role="region" aria-labelledby="pqPanelTitulo" hidden>
-        <div class="pq-panel__fondo"></div>
-        <div class="pq-panel__foto"><img class="pq-panel__img" alt="" width="1024" height="1536" decoding="async"></div>
-
-        <div class="pq-cab pq-panel__cab">
-          <p class="pq-marca" aria-hidden="true">Por qué elegirnos</p>
-          <div class="pq-titular"><p class="pq-titulo" aria-hidden="true">Medicina veterinaria con estándar <em>humano.</em></p></div>
-          <p class="pq-cta"><button class="pq-pastilla pq-volver" type="button"><span aria-hidden="true">‹</span> Las 4 razones</button></p>
-          <p class="pq-contador" aria-hidden="true"><span class="pq-contador__n">01</span> / 04</p>
-        </div>
-
-        <div class="pq-panel__barra">
-          <button class="pq-pastilla pq-volver pq-volver--chico" type="button"><span aria-hidden="true">‹</span> Volver</button>
-          <p class="pq-contador" aria-hidden="true"><span class="pq-contador__n">01</span> / 04</p>
-        </div>
-
-        <div class="pq-panel__info">
-          <p class="pq-panel__kicker"><span class="pq-panel__num">01</span> — <span class="pq-panel__k">En consulta</span></p>
-          <h3 class="pq-panel__titulo" id="pqPanelTitulo" tabindex="-1">Atención cercana</h3>
-          <div class="pq-panel__pie">
-            <div class="pq-panel__texto">
-              <p class="pq-panel__desc"></p>
-              <a class="pq-panel__cta globo globo--oro globo--en-oscuro" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener"
-                 aria-label="Agendar una consulta para tu mascota. Se abre en una pestaña nueva.">Agendar consulta</a>
-            </div>
-            <button class="pq-sig" type="button">
-              <span class="pq-sig__label" aria-hidden="true">Siguiente</span>
-              <span class="pq-sig__circulo">
-                <img class="pq-sig__img" alt="" width="640" height="960" decoding="async">
-                <span class="pq-sig__flecha" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-              </span>
-              <span class="pq-sig__nombre" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-        <p class="pq-sr" aria-live="polite"></p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== Farmacia: vitrina en abanico con filtros (Flip) y 3 sellos de servicio =====
+<!-- ===== Farmacia: vitrina en abanico con filtros (Flip) y 3 servicios =====
      CSS: css/seccion-farmacia.css · JS: js/seccion-farmacia.js (necesita gsap, ScrollTrigger, Flip y secciones-comun.js).
      Sin JS: se ven las 4 categorías y los filtros quedan ocultos (no hay botones muertos). -->
 <section data-hilo="Farmacia" class="sc fa" id="farmacia" aria-labelledby="fa-titulo">
@@ -544,52 +427,115 @@
     </ul>
     <p class="fa-pista" aria-hidden="true">Desliza para ver más <span>→</span></p>
 
-    <!-- Los 3 servicios de la farmacia: sellos dorados sobre un «sobre» de papel. El nombre va dentro del sello (h3). -->
+    <!-- Los 3 servicios de la farmacia sobre un «sobre» de papel: ícono y título simples.
+         (2026-12-09, pedido de Jairo: sin los sellos dorados redondos.) -->
     <ul class="fa-servicios">
       <li class="fa-serv">
-        <div class="sc-sello fa-sello" data-sc-sello="-9">
-          <h3 class="sc-sello__cara fa-sello__cara">
-            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="fa-sello__luz" d="M12 4.2c4.6 0 8 3 8 6.9s-3.4 6.9-8 6.9c-1 0-1.9-.1-2.8-.4L5 19.3l1.1-3.4C4.8 14.7 4 13 4 11.1 4 7.2 7.4 4.2 12 4.2z"/>
-              <path d="M12 4.2c4.6 0 8 3 8 6.9s-3.4 6.9-8 6.9c-1 0-1.9-.1-2.8-.4L5 19.3l1.1-3.4C4.8 14.7 4 13 4 11.1 4 7.2 7.4 4.2 12 4.2z"/>
-              <path d="M8.6 11.2h.01M12 11.2h.01M15.4 11.2h.01" stroke-width="2.4"/>
-            </svg>
-            <span>Pedido por WhatsApp</span>
-          </h3>
-        </div>
+        <h3 class="fa-serv__tit">
+          <svg class="fa-serv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 4.2c4.6 0 8 3 8 6.9s-3.4 6.9-8 6.9c-1 0-1.9-.1-2.8-.4L5 19.3l1.1-3.4C4.8 14.7 4 13 4 11.1 4 7.2 7.4 4.2 12 4.2z"/>
+            <path d="M8.6 11.2h.01M12 11.2h.01M15.4 11.2h.01" stroke-width="2.4"/>
+          </svg>
+          <span>Pedido por WhatsApp</span>
+        </h3>
         <p class="fa-serv__txt">Escríbenos el producto y te confirmamos disponibilidad y precio en horario de atención. Preparamos tu pedido para que solo pases a retirarlo.</p>
       </li>
       <li class="fa-serv">
-        <div class="sc-sello fa-sello" data-sc-sello="7">
-          <h3 class="sc-sello__cara fa-sello__cara">
-            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect class="fa-sello__luz" x="9" y="8.2" width="11.4" height="11.6" rx="1.8"/>
-              <rect x="9" y="8.2" width="11.4" height="11.6" rx="1.8"/>
-              <path d="M12 8.2V6.9a2.7 2.7 0 0 1 5.4 0v1.3M2.8 11.4h4M1.8 14.6h5.2M3.8 17.8h3.2"/>
-            </svg>
-            <span>Entrega a domicilio</span>
-          </h3>
-        </div>
+        <h3 class="fa-serv__tit">
+          <svg class="fa-serv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="9" y="8.2" width="11.4" height="11.6" rx="1.8"/>
+            <path d="M12 8.2V6.9a2.7 2.7 0 0 1 5.4 0v1.3M2.8 11.4h4M1.8 14.6h5.2M3.8 17.8h3.2"/>
+          </svg>
+          <span>Entrega a domicilio</span>
+        </h3>
         <p class="fa-serv__txt">¿No puedes acercarte? Llevamos el tratamiento y los productos hasta la puerta de tu casa.</p>
       </li>
       <li class="fa-serv">
-        <div class="sc-sello fa-sello" data-sc-sello="-5">
-          <h3 class="sc-sello__cara fa-sello__cara">
-            <svg class="fa-sello__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <circle class="fa-sello__luz" cx="18.6" cy="11.6" r="2.4"/>
-              <path d="M5.6 3.4v5a4.4 4.4 0 0 0 8.8 0v-5M4.4 3.4h2.4M13.2 3.4h2.4M10 12.8v2.6a4.3 4.3 0 0 0 8.6 0V14"/>
-              <circle cx="18.6" cy="11.6" r="2.4"/>
-            </svg>
-            <span>Asesoría profesional</span>
-          </h3>
-        </div>
+        <h3 class="fa-serv__tit">
+          <svg class="fa-serv__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5.6 3.4v5a4.4 4.4 0 0 0 8.8 0v-5M4.4 3.4h2.4M13.2 3.4h2.4M10 12.8v2.6a4.3 4.3 0 0 0 8.6 0V14"/>
+            <circle cx="18.6" cy="11.6" r="2.4"/>
+          </svg>
+          <span>Asesoría profesional</span>
+        </h3>
         <p class="fa-serv__txt">Cada producto con la orientación de nuestro equipo veterinario. Dosis, uso correcto y seguridad para tu mascota.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano, sello del lema y Misión/Visión =====
+<section data-hilo="Por qué elegirnos" class="pu" id="por-que-elegirnos" aria-labelledby="pu-title" data-pulso>
+  <div class="pu-pista">
+    <div class="pu-escena">
+      <div class="pu-in">
+      <header class="pu-cab">
+        <p class="pu-eyebrow">Por qué elegirnos</p>
+        <h2 class="pu-titulo" id="pu-title">Medicina veterinaria con estándar <em>humano.</em></h2>
+        <a class="pu-cta" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener" aria-label="Agendar una consulta para tu mascota. Se abre en una pestaña nueva.">Agendar consulta</a>
+      </header>
+      <ol class="pu-lista" aria-live="polite">
+          <li class="pu-slide" style="--foco:52% 5%">
+            <figure class="pu-foto"><img src="img/elegirnos/atencion-640.webp?v=4"
+              srcset="img/elegirnos/atencion-640.webp?v=4 640w, img/elegirnos/atencion-1024.webp?v=4 1024w"
+              sizes="100vw" width="1024" height="1536" loading="lazy" decoding="async" alt="Una veterinaria conversa con calma con una dueña y su perro canela, sentados en la sala de consulta"></figure>
+            <div class="pu-txt">
+              <h3 class="pu-h">Atención cercana</h3>
+              <p class="pu-p">Te explicamos cada paso con paciencia.</p>
+              <a class="pu-link" href="consulta.html">Conocer la consulta <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="pu-slide" style="--foco:44% 12%">
+            <figure class="pu-foto"><img src="img/elegirnos/diagnostico-640.webp"
+              srcset="img/elegirnos/diagnostico-640.webp 640w, img/elegirnos/diagnostico-1024.webp 1024w"
+              sizes="100vw" width="1024" height="1536" loading="lazy" decoding="async" alt="Un veterinario le hace una ecografía a un gato atigrado tranquilo sobre la mesa de examen"></figure>
+            <div class="pu-txt">
+              <h3 class="pu-h">Diagnóstico preciso</h3>
+              <p class="pu-p">Ecografía y análisis de laboratorio propios.</p>
+              <a class="pu-link" href="ecografia.html">Conocer la ecografía <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="pu-slide" style="--foco:51% 21%">
+            <figure class="pu-foto"><img src="img/elegirnos/farmacia-640.webp"
+              srcset="img/elegirnos/farmacia-640.webp 640w, img/elegirnos/farmacia-1024.webp 1024w"
+              sizes="100vw" width="1024" height="1536" loading="lazy" decoding="async" alt="En la farmacia de la clínica, una veterinaria entrega una bolsita y una caja de medicina a una dueña que carga a su caniche"></figure>
+            <div class="pu-txt">
+              <h3 class="pu-h">Farmacia integrada</h3>
+              <p class="pu-p">Medicamentos, vacunas y alimento.</p>
+              <a class="pu-link" href="#farmacia">Ver la farmacia <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="pu-slide" style="--foco:45% 6%">
+            <figure class="pu-foto"><img src="img/elegirnos/domicilio-640.webp?v=4"
+              srcset="img/elegirnos/domicilio-640.webp?v=4 640w, img/elegirnos/domicilio-1024.webp?v=4 1024w"
+              sizes="100vw" width="1024" height="1536" loading="lazy" decoding="async" alt="En la sala de una casa, un veterinario revisa con el estetoscopio a un perro mayor mientras su dueña sonríe desde el sofá"></figure>
+            <div class="pu-txt">
+              <h3 class="pu-h">También a domicilio</h3>
+              <p class="pu-p">Llevamos la consulta hasta tu casa.</p>
+              <a class="pu-link" href="#contacto">Pregunta aquí <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+      </ol>
+      <div class="pu-monitor">
+        <div class="pu-trazo"><svg class="pu-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="puOro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8903C"/><stop offset=".5" stop-color="#F2D27C"/><stop offset="1" stop-color="#DDBB63"/></linearGradient></defs>
+          <defs><path id="pu-recorrido" d="M0 70 L90 70 Q105 56 120 70 L146 70 L152 76 L160 6 L169 104 L176 70 L196 70 Q218 52 240 70 L370 70 Q385 56 400 70 L426 70 L432 76 L440 6 L449 104 L456 70 L476 70 Q498 52 520 70 L650 70 Q665 56 680 70 L706 70 L712 76 L720 6 L729 104 L736 70 L756 70 Q778 52 800 70 L930 70 Q945 56 960 70 L986 70 L992 76 L1000 6 L1009 104 L1016 70 L1036 70 Q1058 52 1080 70 L1200 70"/></defs>
+          <use class="pu-fantasma" href="#pu-recorrido"/>
+          <use class="pu-viva" href="#pu-recorrido"/>
+        </svg>
+        <span class="pu-cabeza" aria-hidden="true"></span></div>
+        <div class="pu-marcas" role="group" aria-label="Por qué elegirnos">
+          <button class="pu-marca" type="button" data-x="160" aria-current="true" aria-label="Atención cercana">Atención</button>
+          <button class="pu-marca" type="button" data-x="440" aria-current="false" aria-label="Diagnóstico preciso">Diagnóstico</button>
+          <button class="pu-marca" type="button" data-x="720" aria-current="false" aria-label="Farmacia integrada">Farmacia</button>
+          <button class="pu-marca" type="button" data-x="1000" aria-current="false" aria-label="A domicilio">A domicilio</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano y Misión/Visión (sin sello del lema desde 2026-12-09) =====
      CSS: css/seccion-nosotros.css · JS: js/seccion-nosotros.js (necesita gsap, ScrollTrigger, DrawSVGPlugin y secciones-comun.js).
      El titular lo anima seccion-nosotros.js (no lleva data-sc-titulo): sube por renglón con la misma máscara y tiempos
      de la base, y luego se abre entre «tu» y «mascota» para dejar ver la ventanita. Sin JS o con «reducir movimiento»,
@@ -628,16 +574,11 @@
 
     <div class="no-cuerpo">
       <div class="no-foto">
-        <!-- marco que recorta la foto mientras aparece con el scroll (el sello queda fuera del recorte) -->
-        <span class="no-foto__marco"><img class="no-foto__img" src="img/nosotros/recepcion-1536.webp"
+        <img class="no-foto__img" src="img/nosotros/recepcion-1536.webp"
           srcset="img/nosotros/recepcion-960.webp 960w, img/nosotros/recepcion-1536.webp 1536w"
           sizes="(min-width: 1024px) max(62vw, 820px), calc(100vw - 40px)"
           width="1536" height="1024" loading="lazy" decoding="async"
-          alt="Una familia llega con su golden retriever a la recepción luminosa de una clínica veterinaria y una recepcionista lo saluda"></span>
-        <!-- Lema (#3): sello dorado que gira con el scroll y se despega con el cursor (secciones-comun.js) -->
-        <div class="sc-sello no-sello" data-sc-sello="-8">
-          <p class="sc-sello__cara no-sello__cara">Tu mascota, nuestro compromiso inquebrantable.</p>
-        </div>
+          alt="Una familia llega con su golden retriever a la recepción luminosa de una clínica veterinaria y una recepcionista lo saluda">
       </div>
 
       <ul class="no-mv">
@@ -908,8 +849,8 @@
         <p class="pi-h" id="pi-nav">Navegación</p>
         <ul class="pi-lista pi-lista--nav">
           <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#por-que-elegirnos">Por qué elegirnos</a></li>
           <li><a href="#farmacia">Farmacia</a></li>
+          <li><a href="#por-que-elegirnos">Por qué elegirnos</a></li>
           <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -946,19 +887,23 @@
 <script src="js/hero-nuevo.js?v=10" defer></script>
 <script src="js/servicios-nuevo.js?v=12" defer></script>
 <!-- ===== JS secciones nuevas (armar-pagina.py) ===== -->
-<script src="js/intro-huella.js?v=18" defer></script>
+<script src="js/intro-huella.js?v=20" defer></script>
 <script src="js/vendor/gsap-3.15/SplitText.min.js?v=1" defer></script>
 <script src="js/vendor/gsap-3.15/Flip.min.js?v=1" defer></script>
 <script src="js/vendor/gsap-3.15/DrawSVGPlugin.min.js?v=1" defer></script>
-<script src="js/secciones-comun.js?v=18" defer></script>
-<script src="js/por-que-elegirnos.js?v=18" defer></script>
-<script src="js/seccion-farmacia.js?v=18" defer></script>
-<script src="js/seccion-nosotros.js?v=18" defer></script>
-<script src="js/seccion-contacto.js?v=18" defer></script>
-<script src="js/hilo-secciones.js?v=18" defer></script>
+<script src="js/secciones-comun.js?v=20" defer></script>
+<script src="js/pulso.js?v=4" defer></script>
+<script src="js/seccion-farmacia.js?v=20" defer></script>
+<script src="js/seccion-nosotros.js?v=20" defer></script>
+<script src="js/efecto-velocidad-curva.js?v=5" defer></script>
+<script src="js/seccion-contacto.js?v=20" defer></script>
+<script src="js/hilo-secciones.js?v=20" defer></script>
 <script src="js/config.js?v=2" defer></script>
 <!-- ===== FIN JS secciones nuevas ===== -->
 <script src="js/botones-nuevo.js?v=1" defer></script>
-<script src="js/cabecera-vidrio.js?v=1" defer></script>
+<script src="js/cabecera-vidrio.js?v=2" defer></script>
+<script src="js/fondo-vivo.js?v=2" defer></script>
+<script src="js/servicios-liquido.js?v=2" defer></script>
+<script src="js/fondos-secciones.js?v=4" defer></script>
 </body>
 </html>

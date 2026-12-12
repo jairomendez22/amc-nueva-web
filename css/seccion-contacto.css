@@ -174,7 +174,7 @@
 .co-lado{display:grid;gap:clamp(18px, 2.6vw, 24px);min-width:0;align-content:start}
 .co-datos{padding:clamp(20px, 3vw, 32px);border-radius:28px;background:var(--sc-paper)}
 .co-lista{display:grid;gap:20px;margin:0;padding:0;list-style:none}
-.co-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.co-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start}   /* columna del ícono: 28 px desde que no lleva aro (2026-12-09) */
 .co-item__txt{min-width:0;font-size:15px;line-height:1.5;color:var(--sc-muted)}
 .co-item__txt p{margin:0}
 .co-item__tit{margin:0 0 2px!important;font:700 15px/1.3 "Inter",system-ui,sans-serif;color:var(--sc-ink)}
@@ -188,16 +188,16 @@
 .co-horas li:last-child{border-bottom:0}
 .co-horas span:last-child{font-weight:700;color:var(--sc-ink);text-align:right}
 
-/* Íconos propios: dos tonos y aro dorado (como los de los pósters) */
+/* Íconos propios: dos tonos en cobalto */
+/* (2026-12-09) Sin aro dorado: pedido de Jairo («quita los círculos dorados»). Ícono cobalto suelto, como .fa-serv__ic.
+   Respaldo con aro: hero-herramientas/versiones/2026-12-09-antes-de-fondos-por-seccion/ */
 .co-ic{
-  display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid transparent;
-  background:radial-gradient(120% 120% at 30% 20%,#FFFDF7 0%,#FBF4E2 55%,#F3E6C3 100%) padding-box, var(--sc-gold) border-box;
-  box-shadow:0 8px 16px -10px rgba(142,108,40,.75);
+  display:grid;place-items:center;flex:none;width:28px;height:28px;margin-top:-2px;
 }
-.co-ic--sm{width:36px;height:36px}
-.co-ic svg{display:block;width:56%;height:56%;overflow:visible;fill:none;stroke:var(--sc-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.co-ic .co-g{fill:#B8903C;fill:url(#coGold);stroke:none}
-.co-ic path.co-g[stroke]{fill:none;stroke:#B8903C;stroke:url(#coGold)}
+.co-ic--sm{width:22px;height:22px;margin-top:0}
+.co-ic svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--sc-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.co-ic .co-g{fill:rgba(45,91,227,.2);stroke:none}
+.co-ic path.co-g[stroke]{fill:none;stroke:var(--sc-blue)}
 
 /* Redes */
 .co-redes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid rgba(14,20,51,.08)}

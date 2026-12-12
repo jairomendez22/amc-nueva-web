@@ -1,6 +1,6 @@
 /* ============================================================
    Farmacia — Animal Medical Center (prefijo fa-)
-   Se apoya en css/secciones-comun.css (.sc, .sc-head, .sc-btn, [data-sc-inclina], .sc-sello).
+   Se apoya en css/secciones-comun.css (.sc, .sc-head, .sc-btn, [data-sc-inclina]).
    - Vitrina de 4 categorías: abanico suave en PC (≥1024 px), carril con scroll-snap en teléfono y tablet.
      Capas: li.fa-item (lugar en la fila, lo mueve Flip) > .fa-fan (arco del abanico) > .fa-card (inclinación).
    - Filtros (pastillas con aria-pressed): los muestra el JS; sin JS se ven las 4 tarjetas.
@@ -81,16 +81,15 @@
 
 .fa-body{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 20px 22px}
 .fa-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+/* (2026-12-09) Sin aro dorado: pedido de Jairo («quita los círculos dorados»). Ícono cobalto suelto, como .fa-serv__ic.
+   Respaldo con aro: hero-herramientas/versiones/2026-12-09-antes-de-fondos-por-seccion/ */
 .fa-icon{
-  --fa-ic:44px;
-  display:grid;place-items:center;flex:none;width:var(--fa-ic);height:var(--fa-ic);margin:0;border-radius:50%;
-  border:2px solid transparent;                              /* aro dorado metálico, como .pq-icon */
-  background:radial-gradient(120% 120% at 30% 20%,#FFFDF7 0%,#FBF4E2 55%,#F3E6C3 100%) padding-box, var(--sc-gold) border-box;
-  box-shadow:0 8px 16px -10px rgba(142,108,40,.75);
+  --fa-ic:30px;
+  display:grid;place-items:center;flex:none;width:var(--fa-ic);height:var(--fa-ic);margin:0;
 }
-.fa-icon svg{display:block;width:56%;height:56%;overflow:visible;
-  fill:none;stroke:#0E1433;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.fa-icon .fa-g{fill:#B8903C;fill:url(#faGold);stroke:none}
+.fa-icon svg{display:block;width:100%;height:100%;overflow:visible;
+  fill:none;stroke:#2D5BE3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fa-icon .fa-g{fill:rgba(45,91,227,.2);stroke:none}
 .fa-tag{display:inline-block;margin:0;padding:.38em .8em;border-radius:99px;background:#E3E9FD;color:#1D3FA8;
   font:700 13px/1.2 "Inter",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .fa-name{margin:14px 0 0;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
@@ -141,36 +140,31 @@
   .fa-filtro{transition:none}
 }
 
-/* ---------- Los 3 servicios: sellos dorados ---------- */
+/* ---------- Los 3 servicios: ícono y título simples ----------
+   2026-12-09, pedido de Jairo: sin los sellos dorados redondos («no lo hacen ver bien»).
+   Respaldo con sellos: hero-herramientas/versiones/2026-12-09-antes-de-quitar-sellos-y-liquido/ */
 .fa-servicios{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:28px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:26px;
   margin:clamp(36px, 5vw, 56px) 0 0;padding:28px 22px 30px;list-style:none;
   border-radius:28px;background:#F3F6FC;
   box-shadow:inset 0 0 0 1px rgba(14,20,51,.05);
 }
-.fa-serv{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;margin:0;padding:0}
-.fa-sello{--sc-sello:118px;flex:none}
-.fa-sello__cara{
-  margin:0;padding:14px 12px;align-content:center;gap:5px;
-  font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:-.01em;
-  color:#0F0C07;                                   /* ≥ 4,5:1 sobre todo el dorado */
-}
-.fa-sello__cara span{display:block;max-width:9ch;margin:0 auto}
-.fa-sello__ic{display:block;width:26px;height:26px;margin:0 auto;overflow:visible;
-  fill:none;stroke:#0F0C07;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.fa-sello__luz{fill:rgba(255,248,225,.55);stroke:none}
+.fa-serv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0}
+.fa-serv__tit{display:flex;align-items:center;gap:12px;margin:0;
+  font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;font-size:clamp(19px, 1.6vw, 22px);line-height:1.15;letter-spacing:-.02em;
+  color:#0E1433}
+.fa-serv__ic{flex:none;width:28px;height:28px;overflow:visible;
+  fill:none;stroke:#2D5BE3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}   /* cobalto de la marca */
 .fa-serv__txt{margin:0;max-width:44ch;font-size:16px;line-height:1.55;color:#4A5272;text-wrap:pretty}
 
 @media (min-width:480px){
-  .fa-servicios{padding:28px 28px 30px}
-  .fa-serv{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:22px}
+  .fa-servicios{padding:30px 30px 32px}
 }
-/* PC: 3 sellos que asoman por el borde del sobre, como estampillas */
+/* PC: los 3 servicios en fila dentro del sobre */
 @media (min-width:1024px){
   .fa-servicios{grid-template-columns:repeat(3, minmax(0,1fr));gap:clamp(24px, 3vw, 48px);
-    margin-top:clamp(80px, 7vw, 104px);padding:0 clamp(28px, 3vw, 44px) clamp(28px, 3vw, 40px)}
-  .fa-serv{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;row-gap:16px}
-  .fa-sello{--sc-sello:124px;margin-top:-50px}
+    padding:clamp(30px, 3vw, 40px) clamp(28px, 3vw, 44px) clamp(30px, 3vw, 40px)}
+  .fa-serv{align-content:start;row-gap:12px}
   .fa-serv__txt{max-width:36ch}
 }
 

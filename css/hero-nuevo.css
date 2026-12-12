@@ -1,7 +1,7 @@
 /* ============================================================
    Hero por capas (prototipo) — Animal Medical Center
    Orden de atrás hacia adelante:
-   cielo (video en bucle) → «Medical Center» → paisaje → cinta dorada → perro → botones
+   cielo (video en bucle) → «Animal Medical Center» → paisaje → cinta dorada → perro → botones
    Todo lo que es texto, cinta y botones es HTML/SVG: nítido a cualquier resolución.
    El escenario guarda la proporción de la foto (2752×1536) y usa unidades cqw,
    así las letras quedan siempre clavadas detrás de las orejas.
@@ -49,10 +49,13 @@
 /* ---------- Letras detrás del perro ---------- */
 .hx-title{
   position:absolute;z-index:1;margin:0;left:0;right:0;
-  /* tamaño: ~90 % del ancho de la foto, pero nunca más ancho que la pantalla (ventanas casi cuadradas) */
+  /* tamaño: «Animal Medical Center» en una línea, ~89 % del ancho de la foto, nunca más ancho que la pantalla (ventanas casi cuadradas).
+     Antes, con «Medical Center», era min(13.4cqw, 13.2vw). */
   font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:900;
-  font-size:min(13.4cqw, 13.2vw);
-  top:calc(19.26cqw - .794em);               /* línea base fija al 34,5 % del alto de la foto: siempre tras las orejas */line-height:.86;letter-spacing:-.045em;
+  font-size:min(9cqw, 8.85vw);
+  /* línea base fija al 31 % del alto de la foto: las orejas tapan solo el pie de «ca» y «C», «Medical» se lee entero
+     (antes 19.26cqw: con letras más chicas la cabeza tapaba «cal») */
+  top:calc(17.4cqw - .794em);line-height:.86;letter-spacing:-.045em;
   text-align:center;white-space:nowrap;color:#fff;
   text-shadow:0 .012em .05em rgba(10,52,120,.22), 0 .02em .18em rgba(10,52,120,.16);
   transform:translate3d(calc(var(--mx) * -22px), calc(var(--my) * -10px), 0);will-change:transform;
@@ -83,7 +86,7 @@
 .hx-ribbon__path{fill:none;stroke:url(#hxGold);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:1 1;stroke-dashoffset:0}
 
-/* ---------- Teléfono / vertical: escenario más ancho, centrado en el perro, letras en dos líneas ---------- */
+/* ---------- Teléfono / vertical: escenario más ancho, centrado en el perro, letras en tres líneas ---------- */
 @media (max-aspect-ratio: 4/5){
   .hx{--sw:min(236vw, 111svh);height:100svh;min-height:540px;background:#5FA9EE}   /* tablet vertical: el escenario no pasa del ~62 % del alto */
   .hx-stage{
@@ -94,7 +97,10 @@
   .hx::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(clamp(112px,14svh,132px) + 40px);
     background:linear-gradient(180deg,rgba(66,80,26,0) 0,rgba(58,70,22,.92) 40px,#2C3313 calc(40px + 35%),#16140F 100%)}
   .hx-title{top:auto;bottom:calc(100% - 18.9cqw);left:calc(var(--sw) * .575 - 50vw);right:auto;width:100vw;
-    font-size:10.7cqw;line-height:.84;white-space:normal;letter-spacing:-.05em}
+    /* tres líneas que crecen hacia arriba desde el pie fijo (18.9cqw): en teléfonos bajos (360×640, 320×568) se achican
+       para que «Animal» quede ~24 px bajo la cabecera (68 px). 36.914cqw = alto del escenario − 18.9cqw; 2.55 em ≈ alto de 3 líneas */
+    font-size:min(10.7cqw, calc((100svh - clamp(112px,14svh,132px) - 36.914cqw - 92px) / 2.55));
+    line-height:.84;white-space:normal;letter-spacing:-.05em}
   .hx-word{display:block}
   .hx-ui{background:none;padding-bottom:max(22px, env(safe-area-inset-bottom))}
   .hx-ui__inner{flex-direction:column;align-items:stretch;gap:12px}

@@ -1,0 +1,24 @@
+/* La foto de recepción permanece estática y visible desde el inicio. */
+#nosotros .no-foto {
+  animation: none;
+  view-timeline: none;
+}
+.ev-lienzo {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 5;
+  pointer-events: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #servicios .sv-fig.ev-activa {
+    background: transparent;
+    box-shadow: none;
+  }
+  #servicios .ev-activa > img { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ev-lienzo { display: none; }
+}

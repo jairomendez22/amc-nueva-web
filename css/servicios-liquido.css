@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Servicios · fondo líquido (js/servicios-liquido.js crea la capa)
+   Velo de fluido transparente detrás de las fotos y textos de «Servicios médicos».
+   - La capa cubre toda la sección; el lienzo va «sticky» y mide lo que la pantalla,
+     así sirve igual con la sección fijada (avance horizontal) y en el respaldo vertical.
+   - Queda debajo de las huellas y del contenido, y nunca recibe clics.
+   - Solo se ve cuando el JS arrancó bien (html.sv-liquido-on).
+   ========================================================================== */
+.sv-liquido{position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:0;transition:opacity .9s ease}
+html.sv-liquido-on .sv-liquido{opacity:1}
+.sv-liquido__lienzo{position:sticky;top:0;display:block;width:100%;
+  height:100vh;height:100lvh;pointer-events:none}
+@media (prefers-reduced-motion: reduce){ .sv-liquido{display:none} }

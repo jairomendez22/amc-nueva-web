@@ -12,6 +12,9 @@
    3) Destello dorado: una luz que solo se ve en el canto. En reposo queda
       quieta arriba a la izquierda; con mouse sigue al cursor cuando se acerca;
       pasa una sola vez al cargar. Con «reducir movimiento» queda quieta.
+   4) Nombre: mientras el hero está bajo la píldora, solo se ve el logo (el hero ya
+      dice «Animal Medical Center» en grande). Al llegar la segunda sección aparece
+      «Animal Medical Center» junto al logo (.cv-sin-nombre se quita).
    ============================================================ */
 (function () {
   "use strict";
@@ -42,14 +45,27 @@
 
   /* ---------- 1) Modo claro / cielo ---------- */
   // Vidrio azul solo mientras debajo hay cielo limpio: en cuanto llegan las letras blancas
-  // «Medical Center» (o se acaba el hero), pasa al vidrio claro con texto azul marino.
+  // «Animal Medical Center» (o se acaba el hero), pasa al vidrio claro con texto azul marino.
   var titulo = hero && hero.querySelector(".hx-title");
   var tamTitulo = titulo ? parseFloat(getComputedStyle(titulo).fontSize) || 0 : 0;
   var claro = null;
+  // 4) Nombre junto al logo: oculto en la portada. La primera vez se pone sin transición
+  // (al cargar no se ve desvanecerse); desde ahí, .cv-nombre-listo activa la transición del CSS.
+  var conNombre = null;
+  function revisarNombre(enPortada) {
+    var n = !enPortada;
+    if (n === conNombre) return;
+    var primera = conNombre === null;
+    conNombre = n;
+    hdr.classList.toggle("cv-sin-nombre", !n);
+    if (primera) { void hdr.offsetWidth; hdr.classList.add("cv-nombre-listo"); }
+  }
+
   function revisarModo() {
-    var c = true, abajo = arriba + H;
+    var c = true, abajo = arriba + H, enPortada = false;
     if (hero) {
       var cielo = hero.getBoundingClientRect().bottom > abajo + 6;
+      enPortada = cielo;                          // el hero sigue bajo la píldora: solo el logo
       if (cielo && titulo) {
         // arriba de las letras: la caja del título empieza ~0,03 em sobre el trazo más alto (la «d», el punto de la «i»).
         // Pueden asomar en el canto de abajo (ahí no hay texto), pero no subir a la franja del texto.
@@ -62,6 +78,7 @@
       }
       c = !cielo;
     }
+    revisarNombre(enPortada);
     if (c === claro) return;
     claro = c;
     hdr.classList.toggle("cv-claro", c);          // los dos tintes se cruzan en 0,3 s (CSS)

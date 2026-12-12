@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Fondo vivo: seda de luz + polvo dorado (Three.js) detrás de las secciones claras.
+   - El lienzo lo crea js/fondo-vivo.js; va fijo detrás de todo (z-index -1).
+   - Las secciones solo se vuelven transparentes cuando el lienzo YA pintó
+     (html.fv-on). Sin JS, sin WebGL, con «reducir movimiento» o ahorro de datos
+     queda el color de siempre.
+   ========================================================================== */
+.fv-lienzo{
+  position:fixed;inset:0;z-index:-1;
+  width:100%;height:100%;height:100lvh;          /* lvh: no salta cuando la barra del teléfono se esconde */
+  display:block;pointer-events:none;
+  background:#F3F6FC;                            /* mismo papel: el primer cuadro no parpadea */
+  opacity:0;transition:opacity .6s ease;
+}
+html.fv-on .fv-lienzo{opacity:1}
+
+/* Las secciones claras dejan ver el fondo vivo */
+html.fv-on .sv,
+html.fv-on .pq,
+html.fv-on .sc,
+html.fv-on .sc.fa,
+html.fv-on .co,
+html.fv-on .pi{background:transparent}
