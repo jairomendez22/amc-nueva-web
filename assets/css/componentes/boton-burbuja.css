@@ -1,0 +1,165 @@
+/* ============================================================
+   Botón «burbuja» — Animal Medical Center (boton-burbuja.css)
+   Pastilla plana y redonda. Al pasar el cursor, la palabra sale hacia arriba
+   y vuelve a entrar desde abajo, letra por letra, con un leve desenfoque.
+   Recreación del botón de referencia (Collect UI, botón azul que cambia de
+   contenido), con los colores de la página.
+
+   Va con ../../js/componentes/boton-burbuja.js (sin dependencias), que parte el texto en letras
+   y dispara la animación. Sin JS el botón se ve igual, solo sin la animación.
+   Cárgalo DESPUÉS de los demás CSS: estas clases se suman a las que ya tiene
+   cada botón (.btn, .sc-btn, .sv-more, .fa-filtro, .pu-link…) y ganan por orden.
+   No toca transform, opacity ni animation del botón (los usan las intros).
+
+   Clases:
+     .burbuja              principal dorado (igual que .burbuja--oro)
+     .burbuja--linea       secundario claro (blanco con filo azul marino)
+     .burbuja--noche       sobre foto u oscuro (vidrio azul marino, filo dorado)
+     .burbuja--cobalto     azul de la marca (el color más cercano a la referencia)
+     .burbuja--chip        filtro; con aria-pressed="true" lo pinta la marca azul de farmacia
+     .burbuja--wa          WhatsApp (verde)
+     .burbuja--en-oscuro   anillo de foco blanco, para botones claros sobre fondo oscuro
+     .burbuja--grande / .burbuja--chico   60 px y 44 px de alto
+   ============================================================ */
+
+.burbuja{
+  /* Piel (fondo), tinta (texto) y filo (borde interior) */
+  --bu-piel:linear-gradient(180deg,#E6C877 0%,#D2AE55 100%);
+  --bu-tinta:#0E1433;                     /* 8,5:1 sobre el dorado más oscuro */
+  --bu-filo:0 0 0 0 transparent;
+  --bu-sombra:0 1px 2px rgba(14,20,51,.10);
+  --bu-brillo:1.05;                        /* cuánto se aclara la piel al pasar el cursor */
+  --bu-foco:#2D5BE3;
+  --bu-foco-halo:#FFFFFF;
+  /* Animación de las letras */
+  --bu-dura:480ms;
+  --bu-sube:.52em;                         /* cuánto suben al salir */
+  --bu-entra:.6em;                         /* desde qué tan abajo vuelven a entrar */
+  --bu-blur:4px;
+
+  isolation:isolate;
+  cursor:pointer;
+  text-decoration:none;
+  font-kerning:none;font-variant-ligatures:none;   /* el ancho no cambia cuando el JS parte las letras */
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+/* Doble clase: gana a las reglas de contexto (p. ej. «.nav-links a», «.btn--gold», «.pu-link»)
+   sin !important. El fondo, el borde y la sombra los pinta la piel (::before). */
+.burbuja.burbuja{
+  border:0;border-radius:999px;
+  background:transparent;box-shadow:none;
+  color:var(--bu-tinta);
+  gap:.5em;                                /* fijo: el botón no cambia de ancho al pasar el cursor */
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;   /* el tamaño lo pone cada sección */
+}
+/* Medidas por defecto con especificidad cero: ceden ante las reglas de cada sección
+   (el botón del menú móvil, los anchos al 100 %, el hero en teléfono…). */
+:where(.burbuja){
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:52px;margin:0;padding:0 1.6em;
+  font:600 16px/1.2 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em;
+  text-align:center;
+}
+:where(.burbuja) svg{width:1.15em;height:1.15em;flex:none}
+
+/* La piel va en su capa: así puede encogerse al presionar sin mover el botón */
+.burbuja::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:var(--bu-piel);
+  box-shadow:var(--bu-filo), var(--bu-sombra);
+  transition:transform .16s cubic-bezier(.2,.8,.2,1), filter .2s ease;
+  pointer-events:none;
+}
+
+/* Las clases viejas movían el botón, cambiaban su fondo o su espacio al pasar o presionar */
+.burbuja.burbuja:is(:hover,:active,:focus-visible){
+  background:transparent;box-shadow:none;transform:none;color:var(--bu-tinta);gap:.5em;
+}
+@media (hover:hover){
+  .burbuja:hover::before{filter:brightness(var(--bu-brillo))}
+}
+.burbuja:active::before{transform:scale(.965);filter:brightness(.96)}
+
+/* Foco con teclado: anillo de 3 px separado 3 px, con halo para cualquier fondo */
+.burbuja:focus-visible{outline:3px solid var(--bu-foco);outline-offset:3px}
+.burbuja:focus-visible::before{box-shadow:var(--bu-filo), 0 0 0 9px var(--bu-foco-halo)}
+.burbuja:focus:not(:focus-visible){outline:none}
+
+/* ---------- Variantes ---------- */
+.burbuja--oro{}   /* es la de base; se deja explícita para leer el HTML */
+
+.burbuja--linea{
+  --bu-piel:#FFFFFF;
+  --bu-tinta:#0E1433;
+  --bu-filo:inset 0 0 0 1.5px rgba(14,20,51,.16);
+  --bu-brillo:.97;
+}
+
+.burbuja--noche{
+  --bu-piel:rgba(14,20,51,.62);
+  --bu-tinta:#FFFFFF;
+  --bu-filo:inset 0 0 0 1px rgba(242,210,124,.62);
+  --bu-sombra:0 8px 24px -12px rgba(0,0,0,.45);
+  --bu-brillo:1.35;
+  --bu-foco:#FFFFFF;--bu-foco-halo:#0E1433;
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+}
+
+.burbuja--cobalto{
+  --bu-piel:#2D5BE3;
+  --bu-tinta:#FFFFFF;                      /* 5,7:1 */
+  --bu-sombra:0 0 0 0 transparent;
+  --bu-brillo:1.08;
+}
+
+.burbuja--wa{
+  --bu-piel:linear-gradient(180deg,#34D673 0%,#22B85A 100%);
+  --bu-tinta:#06200F;                      /* 6,6:1 sobre el verde más oscuro */
+}
+
+.burbuja--chip{
+  --bu-piel:#FFFFFF;
+  --bu-tinta:#0E1433;
+  --bu-filo:inset 0 0 0 1.5px rgba(14,20,51,.16);
+  --bu-sombra:0 0 0 0 transparent;
+  --bu-brillo:.97;
+}
+.burbuja--chip[aria-pressed="true"]{--bu-tinta:#FFFFFF}
+/* La marca azul de farmacia (.fa-filtro__marca) se desliza hasta el filtro elegido y queda
+   encima de la piel. Sin la marca (sin JS), el filtro elegido se pinta azul por su cuenta. */
+.burbuja--chip[aria-pressed="true"]:not(:has(.fa-filtro__marca)){--bu-piel:#2D5BE3;--bu-filo:0 0 0 0 transparent}
+
+.burbuja--en-oscuro{--bu-foco:#FFFFFF;--bu-foco-halo:#0E1433}
+
+/* ---------- Tamaños ---------- */
+.burbuja--grande{min-height:60px;padding:0 2em;font-size:18px}
+.burbuja--chico{min-height:44px;padding:0 1.25em;font-size:15px}
+
+/* ---------- Letras (las crea el JS) ---------- */
+.burbuja__p{white-space:nowrap}                       /* una palabra nunca se parte entre letras */
+.burbuja__c{display:inline-block;white-space:pre}
+svg.burbuja__c{display:block}
+.burbuja--rueda .burbuja__c{
+  animation:burbuja-rueda var(--bu-dura) calc(var(--i, 0) * var(--bu-paso, 16ms)) both;
+}
+@keyframes burbuja-rueda{
+  /* Sale hacia arriba, acelerando… */
+  0%{transform:translateY(0);opacity:1;filter:blur(0);animation-timing-function:cubic-bezier(.55,0,.8,.3)}
+  40%{transform:translateY(calc(var(--bu-sube) * -1));opacity:0;filter:blur(var(--bu-blur))}
+  /* …y vuelve a entrar desde abajo, frenando suave (sin rebote) */
+  40.1%{transform:translateY(var(--bu-entra));opacity:0;filter:blur(var(--bu-blur));animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  100%{transform:translateY(0);opacity:1;filter:blur(0)}
+}
+
+/* ---------- Movimiento reducido: sin desplazamiento, solo el cambio de brillo ---------- */
+@media (prefers-reduced-motion:reduce){
+  .burbuja::before{transition:filter .2s ease}
+  .burbuja:active::before{transform:none}
+  .burbuja--rueda .burbuja__c{animation:none}
+}
+
+@media (forced-colors:active){
+  .burbuja{border:1px solid ButtonText}
+  .burbuja::before{background:ButtonFace}
+}

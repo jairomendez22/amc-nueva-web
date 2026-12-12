@@ -1,0 +1,18 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Entornos y secretos (este repo es solo frontend: nunca deben entrar)
+.env
+.env.*
+*.pem
+secrets/
+
+# Respaldos de edición
+*.bak
+*.bak-*
