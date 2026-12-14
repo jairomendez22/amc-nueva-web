@@ -1,1 +1,58 @@
-{"productos": [], "categorias": [], "muestra": false}
+{
+  "muestra": true,
+  "categorias": [
+    "Antiparasitarios",
+    "Suplementos",
+    "Cuidado externo"
+  ],
+  "productos": [
+    {
+      "nombre": "Garrakill Can",
+      "categoria": "Antiparasitarios",
+      "foto": "assets/img/productos/garrakill-can.jpg",
+      "precio": null
+    },
+    {
+      "nombre": "Tonipet",
+      "categoria": "Suplementos",
+      "foto": "assets/img/productos/tonipet.webp",
+      "precio": null
+    },
+    {
+      "nombre": "Ciclorac",
+      "categoria": "Cuidado externo",
+      "foto": "assets/img/productos/ciclorac-piel-y-heridas.webp",
+      "precio": null
+    },
+    {
+      "nombre": "Condrovet Force HA",
+      "categoria": "Suplementos",
+      "foto": "assets/img/productos/condrovet-force-ha.webp",
+      "precio": null
+    },
+    {
+      "nombre": "Bongo Complex",
+      "categoria": "Suplementos",
+      "foto": "assets/img/productos/bongo-complex.jpg",
+      "precio": null
+    },
+    {
+      "nombre": "Puloff",
+      "categoria": "Antiparasitarios",
+      "foto": "assets/img/productos/puloff.webp",
+      "precio": null
+    },
+    {
+      "nombre": "Terbigerm",
+      "categoria": "Cuidado externo",
+      "foto": "assets/img/productos/terbigerm.webp",
+      "precio": null
+    },
+    {
+      "nombre": "Potenpet Gatos",
+      "categoria": "Suplementos",
+      "foto": "assets/img/productos/potenpet-gatos.webp",
+      "precio": null
+    }
+  ]
+}

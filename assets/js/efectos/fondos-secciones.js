@@ -2,7 +2,7 @@
    Fondos por sección · capas decorativas (script clásico con defer, sin dependencias;
    funciona también abriendo la página con doble clic). Estilos: assets/css/efectos/fondos-secciones.css
    - Farmacia: vitrina de vidrio detrás de .fa-list (se reubica si cambia el tamaño).
-   - Nosotros: luz de ventanal + rastro de huellas que entra por la derecha (se mueven solo con la sección a la vista).
+   - Nosotros: luz de ventanal. Cuatro secciones reciben huellas aleatorias (se mueven solo con la sección a la vista).
    - Contacto: calles de Santa Rosa + punto cobalto en la clínica.
    Comparar: ?sin-fondos (todo apagado) o ?sin-fondos=pq,fa,no,co (solo esas secciones).
    ========================================================================== */
@@ -58,65 +58,8 @@
     addEventListener("load", ubicar, { once: true });
   }
 
-  /* ---------- Nosotros: luz de ventana + rastro de huellas ----------
-     (2026-12-10) Las huellas reemplazan a la rama con hojas. Un perro entra por la derecha y camina
-     hacia el párrafo por la franja vacía de «Conócenos» (no pasa por detrás del texto). Hasta 14 huellas. El rastro se mide
-     con el titular y el párrafo, así que se acomoda a cada ancho y al cambio de letra. */
   var no = document.getElementById("nosotros");
-  if (no && !apagada("no")) {
-    capa(no, "fs-luz", [["div", "fs-luz__ventana"]]);
-    var MAX = 14, huellas = [];
-    for (var i = 0; i < MAX; i++) huellas.push(["span", "fs-huella"]);
-    var rastro = capa(no, "fs-huellas", huellas);       // va encima de la luz
-    var titulo = no.querySelector(".no-titulo"), lede = no.querySelector(".sc-lede"), ceja = no.querySelector(".sc-eyebrow"), caja = no.querySelector(".sc-wrap");
-    var trazar = function () {
-      if (!titulo || !lede) return;
-      var S = no.getBoundingClientRect(), t = titulo.getBoundingClientRect(), l = lede.getBoundingClientRect();
-      var c = ceja ? ceja.getBoundingClientRect() : t, W = S.width;
-      var alLado = l.left > t.right;                     // PC: párrafo a la derecha del titular
-      // franja libre: desde la altura de «Conócenos» hasta el párrafo (PC) o el titular (tablet/teléfono)
-      var arriba = Math.max(8, c.top - S.top - 20), abajo = (alLado ? l.top : t.top) - S.top - 8;
-      var tam = Math.max(24, Math.min(56, W * 0.04, (abajo - arriba) * 0.72));
-      var sep = tam * 0.22;                              // separación izquierda/derecha del rastro
-      var xMin = (alLado ? l.left : c.right + 24) - S.left + tam * 0.6;
-      var y0 = arriba + tam * 0.55 + sep, y1 = Math.max(y0, abajo - tam * 0.55 - sep);
-      // en pantallas anchas el contenido queda centrado: el rastro empieza cerca de él y no en el borde,
-      // y sus primeras huellas son más tenues (el perro viene de lejos)
-      var borde = caja ? caja.getBoundingClientRect().right - S.left : W;
-      var x0 = Math.min(W + tam * 0.35, borde + tam * 5), x1 = xMin, deLejos = x0 < W;
-      // camino en curva suave (cuadrática), muestreado para repartir las huellas a igual distancia
-      var cx = (x0 + x1) / 2, cy = Math.min(y1, (y0 + y1) / 2 + (y1 - y0) * 0.45);
-      var pts = [], L = 0;
-      for (var k = 0; k <= 120; k++) {
-        var u = k / 120, v = 1 - u;
-        var x = v * v * x0 + 2 * v * u * cx + u * u * x1, y = v * v * y0 + 2 * v * u * cy + u * u * y1;
-        if (k) L += Math.hypot(x - pts[k - 1][0], y - pts[k - 1][1]);
-        pts.push([x, y, L]);
-      }
-      var paso = tam * 1.25, n = Math.min(MAX, Math.floor(L / paso) + 1), j = 0;
-      rastro.childNodes.forEach(function (e, i) {
-        if (i >= n) { e.style.display = "none"; return; }
-        var d = i * paso;
-        while (j < pts.length - 2 && pts[j + 1][2] < d) j++;
-        var a = pts[j], b = pts[j + 1], f = (d - a[2]) / Math.max(1e-6, b[2] - a[2]);
-        var dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1;
-        var lado = i % 2 ? 1 : -1;                       // izquierda, derecha, izquierda…
-        var px = a[0] + dx * f - (dy / m) * sep * lado, py = a[1] + dy * f + (dx / m) * sep * lado;
-        var giro = Math.atan2(dy, dx) * 180 / Math.PI + 90 + lado * 7 + ((i * 37) % 9 - 4);   // dedos hacia donde camina
-        e.style.cssText = "display:block;left:" + px.toFixed(1) + "px;top:" + py.toFixed(1) + "px;width:" + tam.toFixed(1) +
-          "px;height:" + tam.toFixed(1) + "px;transform:translate(-50%,-50%) rotate(" + giro.toFixed(1) + "deg);animation-delay:" + (i * 0.45).toFixed(2) +
-          "s;--fs-f:" + (deLejos ? Math.min(1, (i + 1) / 3) : 1).toFixed(2);
-      });
-    };
-    trazar();
-    if ("ResizeObserver" in window) {
-      var ro2 = new ResizeObserver(trazar);
-      ro2.observe(no); if (titulo) ro2.observe(titulo); if (lede) ro2.observe(lede);
-    }
-    addEventListener("resize", trazar, { passive: true });
-    addEventListener("load", trazar, { once: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(trazar);
-  }
+  if (no && !apagada("no")) capa(no, "fs-luz", [["div", "fs-luz__ventana"]]);
 
   /* ---------- Contacto: calles de Santa Rosa ---------- */
   var co = document.getElementById("contacto");
@@ -125,6 +68,94 @@
     // crédito de los datos (licencia ODbL): capa aparte, sin el desvanecido del mapa, para que se lea
     capa(co, "fs-osm", [["p", "fs-mapa__osm", "Calles: © colaboradores de OpenStreetMap"]]);
   }
+
+  // Se sortea el recorrido una sola vez por carga. Al cambiar el ancho, las fuentes
+  // o los filtros se vuelven a comprobar las zonas libres con la misma semilla.
+  function huellas(host, key) {
+    if (!host || apagada(key)) return;
+    var strip = capa(host, "fs-huellas", []);
+    host.appendChild(strip); // sobre la foto de Pulso, por debajo del contenido
+    var seed = Math.floor(Math.random() * 4294967296);
+    var avoid = "h1,h2,h3,h4,p,a,button,label,input,textarea,.sc-head,.fa-list,.fa-servicios,.pharma-info,.cat-grid,.cat-controls,.no-card,.no-foto,.co-grid,.co-agenda,.co-datos,.pu-txt,.pu-monitor,.fs-mapa__punto";
+    var frame = 0;
+    function plot() {
+      frame = 0;
+      var area = strip.getBoundingClientRect();
+      var W = area.width, H = area.height;
+      if (!W || !H) return;
+      var obstacles = Array.from(host.querySelectorAll(avoid), function (e) {
+        var b = e.getBoundingClientRect();
+        if (!b.width || !b.height) return null;
+        return [b.left-area.left, b.top-area.top, b.right-area.left, b.bottom-area.top];
+      }).filter(Boolean);
+      var state = seed;
+      function rand() {
+        state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+        return state / 4294967296;
+      }
+      // Se valida el recorrido entero, con margen para las esquinas al girar.
+      function attempt(y, size, arc) {
+        var sign = rand() < .5 ? 1 : -1;
+        var step = size * (1.32 + .2 * rand());
+        var max = Math.min(14, 1 + Math.floor((W - size * 2) / step));
+        if (max < 5) return null;
+        var count = 5 + Math.floor(rand() * (max - 4));
+        var origin = size + rand() * Math.min((W - size * 2) - step * (count - 1), W * .16);
+        var points = [];
+        for (var i = 0; i < count; ++i) {
+          var u = i / (count - 1), x = origin + i * step;
+          if (sign < 0) x = W - x;
+          var side = i % 2 ? -1 : 1;
+          var cy = y + arc * Math.sin(u * Math.PI) + side * size * .12;
+          var d = Math.max(24, Math.min(56, size * (.92 + rand() * .12)));
+          var r = d * .71 + 2;
+          if (cy < r || cy > H - r || obstacles.some(function (b) {
+            return x+r > b[0] && cy+r > b[1] && x-r < b[2] && cy-r < b[3];
+          })) return null;
+          var angle = Math.atan2(arc * Math.PI * Math.cos(u * Math.PI), sign * step * (count-1));
+          points.push([x, cy, d, angle * 180 / Math.PI + 90 + side * 7 + rand() * 14 - 7]);
+        }
+        return points;
+      }
+      var trail;
+      for (var j = 0; !trail && j < 48; ++j) {
+        var size = 24 + rand() * Math.min(32, W * .02);
+        var y = key === "pq" ? 100 + rand() * (Math.min(700, H) * .42) :
+          (j % 3 === 0 ? H - 28 - rand() * 50 : 28 + rand() * 80);
+        trail = attempt(y, size, (rand() - .5) * Math.min(120, H * .14));
+      }
+      // En las pantallas más estrechas queda libre el margen de la sección.
+      for (var top = 24; !trail && top < Math.min(240, H); top += 4) {
+        trail = attempt(top, 24, rand() - .5);
+      }
+      var marks = trail || [];
+      while (strip.children.length > marks.length) strip.lastChild.remove();
+      marks.forEach(function (point, i) {
+        var el = strip.children[i] || strip.appendChild(document.createElement("span"));
+        el.className = "fs-huella";
+        var x = point[0], y = point[1], d = point[2];
+        el.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d +
+          "px;transform:translate(-50%,-50%) rotate(" + point[3] + "deg);animation-delay:" + (i * .4) + "s";
+      });
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(plot); }
+    if ("ResizeObserver" in window) {
+      var sizes = new ResizeObserver(schedule);
+      sizes.observe(host);
+      host.querySelectorAll(".sc-head,.fa-list,.no-titulo,.pu-lista,.pu-monitor,.co-grid,.co-agenda").forEach(function (node) { sizes.observe(node); });
+    }
+    if (document.fonts) document.fonts.ready.then(schedule);
+    addEventListener("resize", schedule, { passive:true });
+    addEventListener("load", schedule, { once:true });
+    host.addEventListener("change", schedule);
+    plot();
+  }
+  huellas(fa, "fa");
+  huellas(document.querySelector(".fn-info"), "fa");
+  huellas(document.querySelector(".fn-cat"), "fa");
+  huellas(document.querySelector("#por-que-elegirnos .pu-in"), "pq");
+  huellas(no, "no");
+  huellas(co, "co");
 
   /* ---------- Las animaciones corren solo con la sección a la vista ---------- */
   if ("IntersectionObserver" in window) {

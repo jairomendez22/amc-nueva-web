@@ -9,6 +9,9 @@
   var search = document.getElementById("catSearch");
   var empty = document.getElementById("catEmpty");
   if (!grid) return;
+  // El prototipo no comparte carrito con la tienda real ni atribuye precios a la muestra.
+  var fuenteMuestra = grid.getAttribute("data-muestra");
+  var claveCarrito = fuenteMuestra ? "amc_cart_muestra" : "amc_cart";
 
   var DATA = [], PROD = {}, categoriaActiva = "Todos", termino = "", MUESTRA = false;
 
@@ -53,8 +56,8 @@
 
   // ---------------- CARRITO ----------------
   var CART = {};
-  try { CART = JSON.parse(localStorage.getItem("amc_cart") || "{}") || {}; } catch (e) { CART = {}; }
-  function saveCart() { try { localStorage.setItem("amc_cart", JSON.stringify(CART)); } catch (e) {} }
+  try { CART = JSON.parse(localStorage.getItem(claveCarrito) || "{}") || {}; } catch (e) { CART = {}; }
+  function saveCart() { try { localStorage.setItem(claveCarrito, JSON.stringify(CART)); } catch (e) {} }
   function cartCount() { var n = 0; for (var k in CART) n += CART[k].qty; return n; }
   function cartTotal() { var t = 0; for (var k in CART) t += CART[k].qty * (CART[k].precio || 0); return t; }
   function addToCart(p) {
@@ -65,6 +68,13 @@
   }
   function setQty(k, q) { if (!CART[k]) return; if (q <= 0) delete CART[k]; else CART[k].qty = q; saveCart(); updateCart(); }
   function cartWaLink() {
+    if (fuenteMuestra) {
+      var consulta = ["Hola, quiero consultar precio y disponibilidad para este pedido:", ""];
+      Object.keys(CART).forEach(function (k) {
+        consulta.push("• " + CART[k].qty + " × " + CART[k].nombre);
+      });
+      return "https://wa.me/" + WA + "?text=" + encodeURIComponent(consulta.join("\n"));
+    }
     var lines = ["Hola, quiero hacer un *pedido* en la Farmacia de Animal Medical Center:", ""];
     for (var k in CART) {
       var it = CART[k];
@@ -102,7 +112,7 @@
       return '<div class="cart-item">' +
         '<div class="cart-item__info"><b>' + esc(it.nombre) + '</b>' +
           (it.presentacion ? '<small>' + esc(it.presentacion) + '</small>' : "") +
-          '<span>' + money(it.precio) + ' c/u</span></div>' +
+          '<span>' + (fuenteMuestra ? "Precio por confirmar" : money(it.precio) + " c/u") + '</span></div>' +
         '<div class="cart-qty"><button data-dec="' + esc(k) + '" aria-label="Quitar uno">−</button>' +
           '<span>' + it.qty + '</span><button data-inc="' + esc(k) + '" aria-label="Agregar uno">+</button></div>' +
         '<button class="cart-del" data-del="' + esc(k) + '" aria-label="Eliminar">&times;</button>' +
@@ -114,7 +124,7 @@
     fab.hidden = n === 0;
     if (n === 0 && !modal.hidden) closeCart();
     fab.querySelector(".cart-count").textContent = n;
-    modal.querySelector("#cartTotal").textContent = money(cartTotal());
+    modal.querySelector("#cartTotal").textContent = fuenteMuestra ? "Por confirmar" : money(cartTotal());
     modal.querySelector("#cartSend").href = cartWaLink();
     renderItems();
   }
@@ -142,7 +152,7 @@
   }
   function openDetalle(p) {
     var body = dModal.querySelector("#prodBody");
-    var comprable = (p.precio > 0) || (p.precio_unidad > 0);
+    var comprable = !!fuenteMuestra || (p.precio > 0) || (p.precio_unidad > 0);
     body.innerHTML =
       '<div class="prod-hero">' +
         '<div class="prod-photo">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '">'
@@ -152,7 +162,7 @@
           '<h3>' + esc(p.nombre) + '</h3>' +
           (p.principio ? '<p class="prod-pa">' + esc(p.principio) + '</p>' : "") +
           '<div class="prod-price">' + (p.precio ? money(p.precio) + (p.precio_unidad ? ' <small style="font-size:.8rem;color:var(--muted);font-weight:400">la caja · ' + money(p.precio_unidad) + ' c/u</small>' : ' <small style="font-size:.8rem;color:var(--muted);font-weight:400">la caja</small>') : (p.precio_unidad ? money(p.precio_unidad) + ' <small style="font-size:.8rem;color:var(--muted);font-weight:400">c/u</small>' : "Consultar")) +
-            ' <span class="prod-disp ' + (p.disponible ? "on" : "off") + '">' + (p.disponible ? "En stock" : "Por pedido") + '</span></div>' +
+            ' <span class="prod-disp ' + (p.disponible ? "on" : "off") + '">' + (fuenteMuestra ? "Muestra" : p.disponible ? "En stock" : "Por pedido") + '</span></div>' +
         '</div>' +
       '</div>' +
       '<div class="prod-facts">' +
@@ -190,7 +200,7 @@
 
   // ---------------- CATÁLOGO ----------------
   function card(p) {
-    var comprable = (p.precio > 0) || (p.precio_unidad > 0); // todo el catálogo con precio (caja o unidad) se puede pedir (disponibilidad se confirma por WhatsApp)
+    var comprable = !!fuenteMuestra || (p.precio > 0) || (p.precio_unidad > 0); // todo el catálogo con precio (caja o unidad) se puede pedir (disponibilidad se confirma por WhatsApp)
     var k = esc(keyOf(p));
     return (
       '<article class="cat-card">' +
@@ -200,7 +210,7 @@
         "</div>" +
         '<div class="cat-card__top">' +
           '<span class="cat-badge">' + esc(catLabel(p.categoria || "Otros")) + "</span>" +
-          '<span class="cat-dot ' + (p.disponible ? "is-on" : "is-off") + '" title="' + (p.disponible ? "En stock" : "Por pedido") + '"></span>' +
+          '<span class="cat-dot ' + (p.disponible ? "is-on" : "is-off") + '" title="' + (fuenteMuestra ? "Muestra" : p.disponible ? "En stock" : "Por pedido") + '"></span>' +
         "</div>" +
         '<h3 class="cat-name" data-detalle="' + k + '">' + esc(p.nombre) + "</h3>" +
         (p.presentacion ? '<p class="cat-pres">' + esc(p.presentacion) + "</p>" : "") +
@@ -283,7 +293,7 @@
     if (el) el.hidden = !(feed && feed.muestra && (feed.productos || []).length);
   }
 
-  fetch("data/productos.json?_=" + Date.now())
+  fetch((fuenteMuestra || "data/productos.json") + "?_=" + Date.now())
     .then(function (r) { return r.ok ? r.json() : { productos: [], categorias: [] }; })
     .then(function (feed) {
       DATA = (feed && feed.productos) || [];

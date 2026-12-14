@@ -8,6 +8,7 @@
    Sin JS o con «reducir movimiento»: todo visible y quieto.
    ============================================================ */
 .sc.fa{background:#fff}
+.fa .sc-title{font-family:"Sora","Inter Tight",sans-serif;font-weight:800}
 .fa-defs{position:absolute;width:0;height:0;overflow:hidden}
 .fa [hidden]{display:none!important}
 
@@ -55,10 +56,10 @@
 .fa-list:focus-visible{outline:3px solid #2D5BE3;outline-offset:-3px;border-radius:12px}
 .fa-item{
   --fa-off:0;                                    /* lugar respecto al centro: −1,5 … 1,5 (lo pone el JS) */
-  display:flex;flex:0 0 min(78vw, 320px);margin:0;padding:0;scroll-snap-align:start;
+  display:flex;min-width:0;max-width:var(--fa-ancho-max,none);flex:0 0 calc((100vw - var(--sc-gutter) - var(--fa-gap)) / 1.18);margin:0;padding:0;scroll-snap-align:start;
 }
 .fa-fan{
-  display:flex;width:100%;
+  display:flex;min-width:0;width:100%;
   transform-origin:50% 62%;
   transform:translateY(calc(var(--fa-off) * var(--fa-off) * var(--fa-abanico) * 8px))
             rotate(calc(var(--fa-off) * var(--fa-abanico) * 2deg));
@@ -79,7 +80,7 @@
 .fa-foto__img--medicamentos{object-position:50% 62%}     /* x 15–75, y 30–80 */
 .fa-foto__img--alimentos{object-position:50% 78%}        /* x 18–77, y 43–72 */
 
-.fa-body{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 20px 22px}
+.fa-body{display:flex;flex-direction:column;padding:14px 18px 18px}
 .fa-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
 /* (2026-12-09) Sin aro dorado: pedido de Jairo («quita los círculos dorados»). Ícono cobalto suelto, como .fa-serv__ic.
    Respaldo con aro: hero-herramientas/versiones/2026-12-09-antes-de-fondos-por-seccion/ */
@@ -92,9 +93,8 @@
 .fa-icon .fa-g{fill:rgba(45,91,227,.2);stroke:none}
 .fa-tag{display:inline-block;margin:0;padding:.38em .8em;border-radius:99px;background:#E3E9FD;color:#1D3FA8;
   font:700 13px/1.2 "Inter",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
-.fa-name{margin:14px 0 0;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
+.fa-name{overflow-wrap:anywhere;margin:9px 0 0;font-family:"Sora","Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
   font-size:clamp(21px, 1.7vw, 24px);line-height:1.08;letter-spacing:-.028em;word-spacing:.06em;color:#0E1433}
-.fa-text{margin:8px 0 0;font-size:15px;line-height:1.5;color:#4A5272;text-wrap:pretty}
 
 .fa-pista{display:flex;align-items:center;gap:.4em;margin:-14px 0 0;color:#4A5272;font:600 14px/1.4 "Inter",system-ui,sans-serif}
 .fa-pista span{color:#2D5BE3;font-weight:700}
@@ -112,6 +112,13 @@
     .fa-fan{animation:fa-arco linear both;animation-timeline:--fa-tarjeta}
   }
 }
+
+/* Una tarjeta y un 18 % de la siguiente. En tablet caben dos y el mismo adelanto. */
+@media (min-width:620px) and (max-width:1023.98px) {
+  .fa-item{flex-basis:calc((100vw - var(--sc-gutter) - 2 * var(--fa-gap)) / 2.18)}
+  .fa-foto{aspect-ratio:1/1}
+}
+.fa-pista span{display:inline-block;font-size:1.3em;line-height:1}
 
 /* ---------- PC: abanico de 4 en una fila ---------- */
 @media (min-width:1024px){
@@ -151,7 +158,7 @@
 }
 .fa-serv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0}
 .fa-serv__tit{display:flex;align-items:center;gap:12px;margin:0;
-  font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;font-size:clamp(19px, 1.6vw, 22px);line-height:1.15;letter-spacing:-.02em;
+  font-family:"Sora","Inter Tight","Inter",system-ui,sans-serif;font-weight:800;font-size:clamp(19px, 1.6vw, 22px);line-height:1.15;letter-spacing:-.02em;
   color:#0E1433}
 .fa-serv__ic{flex:none;width:28px;height:28px;overflow:visible;
   fill:none;stroke:#2D5BE3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}   /* cobalto de la marca */
@@ -168,10 +175,6 @@
   .fa-serv__txt{max-width:36ch}
 }
 
-/* Teléfono acostado: tarjetas algo más angostas para que quepan más */
-@media (max-height:500px) and (orientation:landscape){
-  .fa-item{flex-basis:min(40vw, 300px)}
-}
 
 /* ---------- Fotos que aparecen con el scroll (2026-12-04) ----------
    Antes de bajar no hay fotos: la de cada tarjeta se descubre de arriba abajo (cortina) mientras se aleja de 1,1× a 1×.

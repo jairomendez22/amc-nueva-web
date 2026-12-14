@@ -29,3 +29,11 @@
   font-display: swap;
   src: url("../../fonts/hero/inter-tight-latin-wght-normal.woff2") format("woff2");
 }
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../../fonts/hero/sora-latin-wght-normal.woff2") format("woff2");
+}

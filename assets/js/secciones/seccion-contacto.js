@@ -19,7 +19,11 @@
   if (gsap && Flip) gsap.registerPlugin(Flip);
   var ANIM = !!(gsap && Flip && !REDUCED);
 
-  var WA = "https://wa.me/593969688873";
+  var datosDemo = {};
+  function whatsapp() {
+    var enlace = doc.querySelector("#pie .pi-wa");
+    return (enlace || doc.getElementById("co-msg")).getAttribute(enlace ? "href" : "action").split("?")[0];
+  }
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   var DIAS3 = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -30,7 +34,7 @@
   var pase = doc.getElementById("co-pase");
   var diasBox = doc.getElementById("co-dias");
   var atajosBox = doc.getElementById("co-atajos");
-  var horarioTxt = doc.getElementById("co-horario-txt");
+  var fecha = doc.getElementById("co-fecha");
   var notaPref = doc.getElementById("co-nota-pref");
   if (!agenda || !form || !diasBox) return;
 
@@ -44,8 +48,8 @@
   /* ---------- Horario real de un día (texto de data-cfg) ---------- */
   function claveHorario(d) { var n = d.getDay(); return n === 6 ? "horario_sab" : n === 0 ? "horario_dom" : "horario_lv"; }
   function horarioDe(d) {
-    var el = sec.querySelector('[data-cfg="' + claveHorario(d) + '"]');
-    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    var el = doc.querySelector('#pie [data-cfg="' + claveHorario(d) + '"]');
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : datosDemo[claveHorario(d)] || "";
   }
   function horaCierre(txt) {                       // minutos de la última hora escrita («08:00 – 13:00» → 780)
     var m = txt.match(/(\d{1,2})[:h.](\d{2})/g);
@@ -152,9 +156,7 @@
   function actualizarHorario() {
     if (diaActual < 0) return;
     var d = dias[diaActual], txt = horarioDe(d);
-    horarioTxt.innerHTML = "<b></b> · <span></span>";
-    horarioTxt.firstChild.textContent = cap(nombreLargo(d));
-    horarioTxt.lastChild.textContent = txt || "Horario por confirmar";
+    fecha.textContent = cap(nombreLargo(d));
     var solo = soloManana(txt);
     if (prefTarde) {
       prefTarde.disabled = solo;
@@ -162,13 +164,13 @@
     }
     if (notaPref) {
       notaPref.hidden = !solo;
-      if (solo) notaPref.textContent = "Ese día atendemos de " + txt.replace(/\s*[–-]\s*/, " a ") + ": solo en la mañana.";
+      if (solo) notaPref.textContent = "Para esta fecha solo puedes elegir la mañana.";
     }
   }
   /* si el panel de la clínica cambia un horario (config.js), se actualiza al instante */
   if (w.MutationObserver) {
     var obs = new MutationObserver(function () { actualizarDisponibles(); actualizarHorario(); });
-    qa("[data-cfg]").forEach(function (el) { obs.observe(el, { childList: true, characterData: true, subtree: true }); });
+    qa("#pie [data-cfg^=horario_]", doc).forEach(function (el) { obs.observe(el, { childList: true, characterData: true, subtree: true }); });
   }
   function actualizarDisponibles() {
     labels.forEach(function (lab, idx) {
@@ -184,6 +186,15 @@
   }
   actualizarDisponibles();
   elegirPrimero();
+
+  // La demo de la agenda se sirve por separado, sin el pie.
+  if (!doc.querySelector("#pie") && w.fetch) {
+    fetch("data/contenido.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (datos) {
+      datosDemo = datos;
+      actualizarDisponibles();
+      actualizarHorario();
+    }).catch(function () { /* El portal de citas permanece disponible. */ });
+  }
 
   /* ---------- Pastilla «Agendar consulta / Escribir directo» ---------- */
   var ops = qa(".co-modo__op");
@@ -224,7 +235,6 @@
     msg = msg.replace(",,", ",");                    // «hoy, jueves 3 de diciembre,, en el horario…» → una coma
     return {
       dia: cap(nombreLargo(d)) + (diaActual === 0 ? " · hoy" : diaActual === 1 ? " · mañana" : ""),
-      horario: horarioDe(d) || "Por confirmar",
       pref: PREF_TXT[pref], mascota: mascotaTxt, motivo: cap(MOTIVO[mot]), msg: msg
     };
   }
@@ -233,11 +243,10 @@
   function mostrarPase() {
     var r = datos();
     doc.getElementById("co-r-dia").textContent = r.dia;
-    doc.getElementById("co-r-horario").textContent = r.horario;
     doc.getElementById("co-r-pref").textContent = r.pref;
     doc.getElementById("co-r-mascota").textContent = r.mascota;
     doc.getElementById("co-r-motivo").textContent = r.motivo;
-    wa.href = WA + "?text=" + encodeURIComponent(r.msg);
+    wa.href = whatsapp() + "?text=" + encodeURIComponent(r.msg);
     wa.setAttribute("data-mensaje", r.msg);
     form.hidden = true;
     zona.hidden = false;
@@ -271,7 +280,7 @@
     if (!t) return;                                  // el navegador muestra «completa este campo»
     e.preventDefault();
     var a = doc.createElement("a");
-    a.href = WA + "?text=" + encodeURIComponent(t); a.target = "_blank"; a.rel = "noopener";
+    a.href = whatsapp() + "?text=" + encodeURIComponent(t); a.target = "_blank"; a.rel = "noopener";
     doc.body.appendChild(a); a.click(); a.remove();
   });
 })();

@@ -6,7 +6,6 @@
    Sin JS: portal, WhatsApp y el mensaje directo funcionan como enlaces y formulario normales.
    ============================================================ */
 .co{background:#fff}
-.co-defs{position:absolute;width:0;height:0;overflow:hidden}
 .co-oculto{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 .co-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px, 2.6vw, 32px);align-items:start}
@@ -91,10 +90,7 @@
 .co-dia:has(input:disabled){opacity:.4;cursor:not-allowed}
 .co-dia:has(input:disabled) input{cursor:not-allowed}
 
-/* Horario real del día elegido */
-.co-horario{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#fff;
-  font-size:15px;line-height:1.45;color:var(--sc-ink)}
-.co-horario b{font-weight:700}
+.co-fecha{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--sc-ink);font-weight:700}
 
 /* Chips (preferencia, especie, motivo) */
 .co-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -165,57 +161,6 @@
 
 /* ---------- Escribir directo ---------- */
 .co-msg{margin:0}
-.co-etq--correos{margin-top:28px}
-.co-correos{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.co-correos a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.3 "Inter",system-ui,sans-serif;color:#1D3FA8;
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
-
-/* ---------- Datos y mapa ---------- */
-.co-lado{display:grid;gap:clamp(18px, 2.6vw, 24px);min-width:0;align-content:start}
-.co-datos{padding:clamp(20px, 3vw, 32px);border-radius:28px;background:var(--sc-paper)}
-.co-lista{display:grid;gap:20px;margin:0;padding:0;list-style:none}
-.co-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start}   /* columna del ícono: 28 px desde que no lleva aro (2026-12-09) */
-.co-item__txt{min-width:0;font-size:15px;line-height:1.5;color:var(--sc-muted)}
-.co-item__txt p{margin:0}
-.co-item__tit{margin:0 0 2px!important;font:700 15px/1.3 "Inter",system-ui,sans-serif;color:var(--sc-ink)}
-.co-link{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;max-width:100%;
-  font:600 15px/1.3 "Inter",system-ui,sans-serif;color:#1D3FA8;text-decoration:underline;text-decoration-thickness:1px;
-  text-underline-offset:4px;overflow-wrap:anywhere}
-.co-link--fuerte{font-weight:700;font-size:17px}
-.co-link:focus-visible,.co-correos a:focus-visible{outline:3px solid var(--sc-blue);outline-offset:2px;border-radius:6px}
-.co-horas{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}
-.co-horas li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(14,20,51,.12)}
-.co-horas li:last-child{border-bottom:0}
-.co-horas span:last-child{font-weight:700;color:var(--sc-ink);text-align:right}
-
-/* Íconos propios: dos tonos en cobalto */
-/* (2026-12-09) Sin aro dorado: pedido de Jairo («quita los círculos dorados»). Ícono cobalto suelto, como .fa-serv__ic.
-   Respaldo con aro: hero-herramientas/versiones/2026-12-09-antes-de-fondos-por-seccion/ */
-.co-ic{
-  display:grid;place-items:center;flex:none;width:28px;height:28px;margin-top:-2px;
-}
-.co-ic--sm{width:22px;height:22px;margin-top:0}
-.co-ic svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--sc-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.co-ic .co-g{fill:rgba(45,91,227,.2);stroke:none}
-.co-ic path.co-g[stroke]{fill:none;stroke:var(--sc-blue)}
-
-/* Redes */
-.co-redes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid rgba(14,20,51,.08)}
-.co-red{
-  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--sc-ink);background:#fff;
-  box-shadow:inset 0 0 0 1px rgba(14,20,51,.10);transition:box-shadow .2s ease, color .2s ease, transform .15s var(--sc-ease);
-}
-.co-red svg{display:block;width:21px;height:21px;fill:currentColor}
-.co-red svg.co-red--trazo{fill:none;stroke:currentColor;stroke-width:1.8}
-.co-red .co-red__punto{fill:currentColor;stroke:none}
-.co-red:focus-visible{outline:3px solid var(--sc-blue);outline-offset:3px}
-.co-red:active{transform:scale(.95)}
-
-/* Mapa */
-.co-mapa{position:relative;overflow:hidden;overflow:clip;border-radius:28px;background:#E4E9F5;aspect-ratio:4 / 3;
-  box-shadow:0 2px 6px rgba(14,20,51,.05), 0 22px 44px -30px rgba(14,20,51,.45)}
-.co-mapa iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
-
 /* ---------- Tamaños ---------- */
 @media (max-width:599.98px){
   .co-acciones .sc-btn{width:100%}
@@ -228,24 +173,15 @@
   .co-dia{width:auto;height:72px}
   .co-fila{grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
   .co-enviar .sc-btn{width:auto;min-width:240px}
-  .co-mapa{aspect-ratio:16 / 10}
 }
-/* 900–1199 px: agenda a todo el ancho; debajo, datos y mapa lado a lado */
-@media (min-width:900px){
-  .co-lado{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
-  .co-mapa{aspect-ratio:auto;min-height:320px}
-}
-/* PC (≥ 1200 px): agenda a la izquierda; a la derecha datos y mapa, que termina en la misma línea que la agenda */
-@media (min-width:1200px){
-  .co-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:clamp(32px, 6vw, 96px);align-items:stretch}   /* mismas columnas que el encabezado: los datos alinean con el párrafo */
-  .co-agenda{align-self:start}
-  .co-lado{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(240px, 1fr);align-content:stretch}
-  .co-mapa{min-height:240px}
-  /* datos más compactos en PC (con mouse no hace falta el alto de 44 px del teléfono) */
-  .co-lista{gap:16px}
-  .co-link{min-height:34px}
-  .co-horas li{padding:4px 0}
-  .co-redes{margin-top:18px;padding-top:16px}
+/* El encabezado y el acceso al portal acompañan a la agenda en escritorio. */
+@media (min-width:1120px){
+  .co .sc-wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(32px,5vw,90px);align-items:start}
+  .co .sc-head{display:block;margin:0;padding-top:clamp(14px,3vw,54px)}
+  .co .sc-title{font-size:clamp(42px,4.35vw,68px);text-wrap:balance}
+  .co .sc-head__side{margin-top:24px}
+  .co .sc-lede{max-width:32ch}
+  .co-grid{min-width:0}
 }
 
 /* ---------- Reacción al cursor (solo mouse) ---------- */
@@ -254,15 +190,11 @@
   .co-atajo:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.6)}
   .co-dia:not(:has(input:checked)):not(:has(input:disabled)):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.55)}
   .co-chip:not(:has(input:checked)):not(:has(input:disabled)):hover{box-shadow:inset 0 0 0 1.5px rgba(45,91,227,.55)}
-  .co-red:hover{color:#1D3FA8;box-shadow:inset 0 0 0 1.5px rgba(221,187,99,.9), 0 10px 22px -14px rgba(142,108,40,.8)}
-  .co-link:hover,.co-correos a:hover,.co-pase__alt a:hover{text-decoration-thickness:2px}
+  .co-pase__alt a:hover{text-decoration-thickness:2px}
   .co-volver:hover{color:var(--sc-ink)}
 }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .co-red:hover{transform:translateY(-2px)}
-}
 @media (prefers-reduced-motion:reduce){
-  .co-modo__op span,.co-dia span,.co-chip,.co-atajo,.co-input,.co-red{transition:none}
+  .co-modo__op span,.co-dia span,.co-chip,.co-atajo,.co-input{transition:none}
 }
 
 /* ---------- Solo para la página de prueba (no se copia) ---------- */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farmacia Veterinaria | Animal Medical Center</title>
 <meta name="description" content="Farmacia veterinaria Animal Medical Center: medicamentos, antiparasitarios, dermatológicos, vitaminas y alimento para perros y gatos. Consulta precios y haz tu pedido por WhatsApp.">
-<meta name="theme-color" content="#16140F">
+<meta name="theme-color" content="#2D5BE3">
 <link rel="canonical" href="https://www.vetanimalmedicalcenter.com/farmacia.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">
@@ -19,10 +19,7 @@
 <meta name="twitter:image" content="https://www.vetanimalmedicalcenter.com/img/logo-amc.png">
 <link rel="icon" type="image/png" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base/styles.css?v=29">
+<meta name="robots" content="noindex">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -45,131 +42,199 @@
   {"@type":"ListItem","position":2,"name":"Farmacia","item":"https://www.vetanimalmedicalcenter.com/farmacia.html"}
 ]}
 </script>
+<link rel="stylesheet" href="assets/css/base/fuentes-hero.css?v=2">
+<link rel="stylesheet" href="assets/css/base/styles.css?v=29">
+<link rel="stylesheet" href="assets/css/base/secciones-comun.css?v=20">
+<link rel="stylesheet" href="assets/css/componentes/boton-burbuja.css?v=1">
+<link rel="stylesheet" href="assets/css/componentes/cabecera-vidrio.css?v=3">
+<link rel="stylesheet" href="assets/css/efectos/fondos-secciones.css?v=6">
+<link rel="stylesheet" href="assets/css/componentes/botones-vidrio.css?v=2">
+<link rel="stylesheet" href="assets/css/secciones/seccion-pie.css?v=31">
+<link rel="stylesheet" href="assets/css/secciones/farmacia-nueva.css?v=1">
+<link rel="stylesheet" href="assets/css/componentes/interaccion.css?v=2">
+<script src="assets/js/componentes/interaccion.js?v=2" defer></script>
 </head>
-<body>
+<body class="fn">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-<!-- ===== Header ===== -->
-<header class="site-header is-solid" id="header">
+<header class="site-header cv cv-claro scrolled" id="header">
+  <!-- Filtro de refracción del vidrio (solo Chrome/Edge; el mapa lo arma assets/js/componentes/cabecera-vidrio.js a la medida de la píldora) -->
+  <svg class="cv-svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="cvRefraccion" x="0" y="0" width="1180" height="64" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="1180" height="64" preserveAspectRatio="none" result="mapa"/>
+      <feDisplacementMap in="SourceGraphic" in2="mapa" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
   <div class="container nav">
-    <a href="index.html" class="brand" aria-label="Animal Medical Center inicio">
-      <span class="brand-badge"><img class="brand-logo" src="assets/img/logo-isotype.png?v=3" alt="Animal Medical Center" width="86" height="86"></span>
+    <span class="cv-vidrio" aria-hidden="true"><span class="cv-velo"></span><span class="cv-halo"></span><span class="cv-destello"><span class="cv-luz"></span></span></span>
+    <a href="index.html#inicio" class="brand" aria-label="Animal Medical Center inicio">
+      <span class="brand-badge">
+        <img class="brand-logo" src="assets/img/logo-isotype.png?v=3" alt="Animal Medical Center" width="86" height="86">
+      </span>
       <span class="brand-text"><b>Animal Medical Center</b><span>Clínica y Farmacia Veterinaria</span></span>
     </a>
     <nav class="nav-links" id="menu">
       <a href="index.html#servicios">Servicios</a>
-      <a href="index.html#clinica">Clínica</a>
-      <a href="farmacia.html" aria-current="page">Farmacia</a>
+      <a href="#catalogo" aria-current="page">Farmacia</a>
       <a href="index.html#nosotros">Nosotros</a>
       <a href="index.html#contacto">Contacto</a>
-    <a href="https://mascota.vetanimalmedicalcenter.com/pre" class="btn btn--gold nav-cta-mobile" target="_blank" rel="noopener">Agenda tu cita</a></nav>
+      <a href="https://mascota.vetanimalmedicalcenter.com/pre" class="btn btn--gold nav-cta-mobile burbuja burbuja--oro" target="_blank" rel="noopener">Agenda tu cita</a>
+    </nav>
     <div class="nav-cta">
-      <a href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia" class="btn btn--gold" target="_blank" rel="noopener">Haz tu pedido</a>
+      <a href="https://mascota.vetanimalmedicalcenter.com/pre" class="btn btn--gold burbuja burbuja--oro" target="_blank" rel="noopener">Agenda tu cita</a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
-
 <main id="contenido">
-<!-- ===== Hero farmacia ===== -->
-<section class="pharma-hero">
-  <div class="container">
-    <span class="eyebrow" style="color:var(--gold-light)">Farmacia Veterinaria</span>
-    <h1>Todo lo que tu mascota necesita, con asesoría profesional</h1>
-    <p>Medicamentos, antiparasitarios, dermatológicos, vitaminas y alimento para perros y gatos. Lo que el médico receta, lo encuentras aquí mismo — con precios claros y pedido por WhatsApp.</p>
-    <div class="pharma-hero__cta">
-      <a href="#catalogo" class="btn btn--gold">Ver catálogo</a>
-      <a href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" class="btn btn--ghost" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  <section class="sc fn-hero" aria-labelledby="fn-titulo">
+    <div class="sc-wrap">
+      <div class="fn-copy">
+        <p class="sc-eyebrow">Animal Medical Center</p>
+        <h1 id="fn-titulo" data-sc-titulo>Farmacia <em>veterinaria</em></h1>
+        <p class="sc-lede">Medicamentos, antiparasitarios, vitaminas y alimento para perros y gatos, con asesoría de nuestro equipo veterinario.</p>
+        <div class="sc-cta">
+          <a href="#catalogo" class="sc-btn burbuja burbuja--oro">Ver catálogo</a>
+          <a href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" class="sc-btn burbuja burbuja--wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <figure class="fn-mostrador">
+        <img src="assets/img/farmacia/mostrador-1536.webp"
+          srcset="assets/img/farmacia/mostrador-768.webp 768w, assets/img/farmacia/mostrador-1152.webp 1152w, assets/img/farmacia/mostrador-1536.webp 1536w"
+          sizes="(max-width: 899px) min(95vw, 680px), min(53vw, 730px)" width="1536" height="1024" fetchpriority="high" alt="Veterinaria junto a un perro en el mostrador de la farmacia">
+      </figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== Catálogo ===== -->
-<section class="section" id="catalogo">
-  <div class="container">
-    <div class="section-head" style="margin-bottom:1.4rem">
-      <span class="eyebrow">Catálogo</span>
-      <h2>Productos y precios</h2>
-      <p>Busca por nombre o principio activo y filtra por categoría. Los productos «Bajo receta» requieren prescripción de tu médico veterinario.</p>
+  <section class="sc fn-cat" id="catalogo" aria-labelledby="fn-productos">
+    <div class="sc-wrap">
+      <header class="sc-head">
+        <div>
+          <span class="sc-eyebrow">Catálogo</span>
+          <h2 class="sc-title" id="fn-productos" data-sc-titulo>Productos y precios</h2>
+        </div>
+        <p class="sc-lede">Busca por nombre o principio activo y filtra por categoría. Los productos bajo receta requieren prescripción veterinaria.</p>
+      </header>
+      <p class="cat-muestra" id="catMuestra" hidden><b>Catálogo de muestra.</b> Confirma precios y disponibilidad por WhatsApp.</p>
+      <div class="cat-controls">
+        <input type="search" id="catSearch" class="cat-search" placeholder="Buscar producto o principio activo…" aria-label="Buscar producto o principio activo" aria-controls="catGrid">
+        <div class="cat-chips" id="catChips" role="group" aria-label="Filtrar por categoría"></div>
+      </div>
+      <div class="cat-grid" id="catGrid" data-muestra="data/productos.json" aria-live="polite"></div>
+      <p class="cat-empty" id="catEmpty" hidden></p>
+      <noscript><a class="sc-btn burbuja burbuja--wa" href="https://wa.me/593969688873">Consultar productos por WhatsApp</a></noscript>
+      <p class="cat-note">Los precios pueden variar. La disponibilidad se confirma al momento del pedido. Los medicamentos de venta bajo receta requieren prescripción del médico veterinario.</p>
     </div>
-    <p class="cat-muestra" id="catMuestra" hidden>🔎 Catálogo de <b>muestra</b> — próximamente los productos y precios reales de nuestra farmacia. Escríbenos por WhatsApp para consultar disponibilidad hoy.</p>
-    <div class="cat-controls">
-      <input type="search" id="catSearch" class="cat-search" placeholder="Buscar producto o principio activo…" aria-label="Buscar producto">
-      <div class="cat-chips" id="catChips"></div>
-    </div>
-    <div class="cat-grid" id="catGrid" aria-live="polite"></div>
-    <p class="cat-empty" id="catEmpty" hidden></p>
-    <p class="cat-note">Los precios pueden variar. La disponibilidad se confirma al momento del pedido. Los medicamentos de venta bajo receta requieren prescripción del médico veterinario.</p>
-  </div>
-</section>
-
-<!-- ===== Info farmacia ===== -->
-<section class="section section--cream" id="info-farmacia">
-  <div class="container">
+  </section>
+<section class="sc fn-info" aria-labelledby="fn-ayuda" id="info-farmacia">
+  <div class="sc-wrap">
+    <h2 class="sc-title" id="fn-ayuda" data-sc-titulo>Cómo hacer tu pedido</h2>
     <div class="pharma-info">
-      <div class="pi-card">
+      <div class="pi-card" data-sc-inclina>
         <div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18l-2 9H5l-2-9ZM7 11V8a5 5 0 0110 0v3"/></svg></div>
         <h3>Pedido por WhatsApp</h3>
         <p>Escríbenos el producto y te confirmamos disponibilidad y precio en horario de atención. Preparamos tu pedido para que solo pases a retirarlo.</p>
       </div>
-      <div class="pi-card">
+      <div class="pi-card" data-sc-inclina>
         <div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5 12 3l9 6.5V21H3V9.5Z"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Entrega a domicilio</h3>
         <p>¿No puedes acercarte? Llevamos el tratamiento y los productos hasta la puerta de tu casa.</p>
       </div>
-      <div class="pi-card">
+      <div class="pi-card" data-sc-inclina>
         <div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Asesoría profesional</h3>
         <p>Cada producto con la orientación de nuestro equipo veterinario. Dosis, uso correcto y seguridad para tu mascota.</p>
       </div>
     </div>
     <p class="center" style="margin-top:34px">
-      <a href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" class="btn btn--gold" target="_blank" rel="noopener">Hacer un pedido</a>
+      <a href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" class="sc-btn burbuja burbuja--wa" target="_blank" rel="noopener">Hacer un pedido</a>
     </p>
   </div>
 </section>
 </main>
-
-<!-- ===== Footer ===== -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="assets/img/logo-light.png" alt="Animal Medical Center" width="700" height="700" loading="lazy" decoding="async">
-        <p>Clínica y farmacia veterinaria. Tu mascota, nuestro compromiso inquebrantable.</p>
+<footer class="pi pi-amc" id="pie" aria-label="Pie de página">
+  <div class="pi-panel">
+    <div class="pi-links">
+      <div class="pi-centro">
+        <a href="index.html#inicio" class="pi-marca" aria-label="Animal Medical Center, inicio">
+          <img src="assets/img/logo-isotype.png" width="80" height="80" loading="lazy" alt="">
+          <span>Animal<br>Medical Center</span>
+        </a>
+        <address data-cfg="direccion">Av. Simón Bolívar y Libertad, esquina · Barrio Central · Santa Rosa – El Oro</address>
+        <a class="pi-ruta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Sim%C3%B3n+Bol%C3%ADvar+y+Libertad,+Santa+Rosa,+El+Oro,+Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
+        <details class="pi-mapa">
+          <summary>Ver mapa</summary>
+          <iframe title="Ubicación de Animal Medical Center en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.%20Sim%C3%B3n%20Bol%C3%ADvar%20y%20Libertad,%20Santa%20Rosa,%20El%20Oro,%20Ecuador&amp;z=16&amp;output=embed"></iframe>
+        </details>
       </div>
-      <div class="foot-col">
-        <h4>Navegación</h4>
-        <a href="index.html#servicios">Por qué AMC</a>
-        <a href="index.html#clinica">Servicios clínicos</a>
-        <a href="farmacia.html">Farmacia</a>
+      <nav class="pi-explora" aria-label="Explora">
+        <h2>Explora</h2>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#farmacia">Farmacia</a>
+        <a href="#catalogo">Ver catálogo</a>
+        <a href="index.html#por-que-elegirnos">Por qué elegirnos</a>
         <a href="index.html#nosotros">Nosotros</a>
         <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <nav class="pi-servicios" aria-label="Servicios veterinarios">
+        <h2>Servicios</h2>
+        <a href="consulta.html">Consulta</a>
+        <a href="cirugia.html">Cirugía</a>
+        <a href="ecografia.html">Ecografía</a>
+        <a href="hospitalizacion.html">Hospitalización</a>
+        <a href="laboratorio.html">Laboratorio</a>
+        <a href="oncologia.html">Oncología</a>
+      </nav>
+      <div class="pi-horas">
+        <h2>Horario</h2>
+        <p>Lunes a viernes<span data-cfg="horario_lv">Con cita previa</span></p>
+        <p>Sábados<span data-cfg="horario_sab">08:00 – 13:00</span></p>
+        <p>Domingos<span data-cfg="horario_dom">08:00 – 13:00</span></p>
       </div>
-      <div class="foot-col">
-        <h4>Contacto</h4>
-        <a href="https://wa.me/593969688873" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-        <a href="mailto:farmacia@vetanimalmedicalcenter.com">farmacia@vetanimalmedicalcenter.com</a>
-        <span>Av. Simón Bolívar y Libertad</span>
-        <span>Santa Rosa – El Oro – Ecuador</span>
-      </div>
+      <nav aria-label="Escríbenos">
+        <h2>Escríbenos</h2>
+        <a href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" class="pi-wa">WhatsApp <span data-cfg="whatsapp">0969688873</span></a>
+        <a class="pi-pedido" href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener">Pedir en farmacia</a>
+        <a href="mailto:info@vetanimalmedicalcenter.com" class="pi-info" title="info@vetanimalmedicalcenter.com">Correo general <span class="pi-mail" data-cfg="email">info@vetanimalmedicalcenter.com</span></a>
+        <a href="mailto:farmacia@vetanimalmedicalcenter.com" title="farmacia@vetanimalmedicalcenter.com">Correo de farmacia</a>
+        <a href="https://mascota.vetanimalmedicalcenter.com/" target="_blank" rel="noopener">Portal de tu mascota</a>
+        <a href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Agenda tu cita</a>
+      </nav>
     </div>
-    <div class="foot-bottom">
-      <span>© Animal Medical Center · Clínica y Farmacia Veterinaria</span>
-      <span>Hecho con cuidado para las mascotas 🐾</span>
+    <div class="pi-firma">
+      <nav class="pi-redes" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/AnimalMedicalCenterEC/" data-cfg-href="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/vet_animalmedicalcenter/" data-cfg-href="instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@animalmedicalcenterec" data-cfg-href="tiktok" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@AnimalMedicalCenterEC" data-cfg-href="youtube" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+      <p>© Animal Medical Center · Clínica y Farmacia Veterinaria</p>
+      <a class="pi-citas" href="mailto:citas@vetanimalmedicalcenter.com">citas@vetanimalmedicalcenter.com</a>
     </div>
   </div>
+  <div class="pi-prado" aria-hidden="true" data-hierba="assets/img/pie-amc/prado-hierba.webp" data-alas="assets/img/pie-amc/prado-alas.webp">
+    <img class="pi-respaldo" src="assets/img/pie-amc/prado-quieto.webp?v=2" loading="lazy" decoding="async" width="1440" height="288" alt="">
+    <canvas class="pi-vuelo"></canvas>
+    <canvas class="pi-cesped"></canvas>
+  </div>
 </footer>
-
 <a class="wa-float" href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.86 11.86 0 01-1.59-5.95C.16 5.34 5.5 0 12.05 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.42c0 6.55-5.33 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zM6.6 20.13l.36.22a9.86 9.86 0 005.03 1.38h.01c5.45 0 9.88-4.43 9.88-9.88a9.82 9.82 0 00-2.89-6.99A9.82 9.82 0 0012.06 1.96c-5.45 0-9.88 4.43-9.88 9.88 0 1.86.52 3.68 1.5 5.25l.24.38-1 3.65 3.68-.99z"/></svg>
   <span>Escríbenos</span>
 </a>
-
-<!-- Barra de acciones fija (solo móvil) -->
-
-<script>(function(){var b=document.body,t=document.getElementById("navToggle");if(!t)return;t.addEventListener("click",function(){var o=b.classList.toggle("nav-open");t.setAttribute("aria-expanded",o?"true":"false");});document.addEventListener("click",function(e){if(!b.classList.contains("nav-open"))return;if(e.target.closest(".nav-links")||e.target.closest("#navToggle"))return;b.classList.remove("nav-open");t.setAttribute("aria-expanded","false");});})();</script>
-<script src="assets/js/secciones/catalogo.js?v=11"></script>
-<script src="assets/js/componentes/asistente.js?v=3"></script>
+<script src="assets/js/vendor/gsap-3.15/gsap.min.js?v=1" defer></script>
+<script src="assets/js/vendor/gsap-3.15/ScrollTrigger.min.js?v=1" defer></script>
+<script src="assets/js/vendor/gsap-3.15/SplitText.min.js?v=1" defer></script>
+<script src="assets/js/vendor/gsap-3.15/Flip.min.js?v=1" defer></script>
+<script src="assets/js/base/secciones-comun.js?v=20" defer></script>
+<script src="assets/js/base/config.js?v=2" defer></script>
+<script src="assets/js/componentes/cabecera-vidrio.js?v=2" defer></script>
+<script src="assets/js/efectos/fondos-secciones.js?v=6" defer></script>
+<script src="assets/js/componentes/boton-burbuja.js?v=1" defer></script>
+<script src="assets/js/componentes/asistente.js?v=3" defer></script>
+<script src="assets/js/secciones/pie-amc.js?v=11" defer></script>
+<script src="assets/js/secciones/catalogo.js?v=12" defer></script>
+<script src="assets/js/secciones/farmacia-nueva.js?v=1" defer></script>
+<script src="assets/js/componentes/botones-vidrio.js?v=3" defer></script>
 </body>
 </html>

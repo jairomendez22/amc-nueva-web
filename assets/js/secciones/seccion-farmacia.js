@@ -56,6 +56,40 @@
     if (desborda) list.setAttribute("tabindex", "0"); else list.removeAttribute("tabindex");
   }
 
+  // El desplazamiento de prueba solo mueve los envoltorios interiores. El scroll y los
+  // puntos de encaje de los li quedan bajo control del navegador en todo momento.
+  var pista = sec.querySelector(".fa-pista span");
+  var guia, gestos = [], usada = false;
+  var estrecha = mm && mm("(max-width:1023.98px)");
+  function cancelarGuia() {
+    usada = true;
+    if (guia) guia.disconnect();
+    gestos.forEach(function (anim) { anim.cancel(); });
+    gestos = [];
+  }
+  function mostrarGuia(entries) {
+    if (usada || !entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.55; })) return;
+    if (!estrecha.matches || reduced() || list.scrollWidth <= list.clientWidth + 2 || list.scrollLeft > 1) return;
+    usada = true;
+    guia.disconnect();
+    var frames = [0, -56, -54, 0, -4, 0].map(function (x, i) {
+      return { transform: "translateX(" + x + "px)", offset: [0, .34, .46, .78, .87, 1][i], easing: "ease-in-out" };
+    });
+    var timing = { duration: 1050, iterations: 2, delay: 180 };
+    list.querySelectorAll(".fa-fan").forEach(function (el) { gestos.push(el.animate(frames, timing)); });
+    if (pista) gestos.push(pista.animate([{transform:"translateX(0)"}, {transform:"translateX(14px)"}, {transform:"translateX(0)"}], timing));
+  }
+  if (estrecha && "IntersectionObserver" in w && list.animate) {
+    guia = new IntersectionObserver(mostrarGuia, { threshold: 0.55 });
+    guia.observe(list);
+    ["pointerdown", "touchstart", "scroll", "wheel", "keydown"].forEach(function (event) {
+      list.addEventListener(event, cancelarGuia, { passive:true, once:true });
+    });
+    bar.addEventListener("pointerdown", cancelarGuia, { once:true });
+    if (estrecha.addEventListener) estrecha.addEventListener("change", cancelarGuia);
+    if (reducedMQ.addEventListener) reducedMQ.addEventListener("change", cancelarGuia);
+  }
+
   function anunciar(vis) {
     if (!status) return;
     var nombres = vis.map(nombre);
@@ -71,6 +105,7 @@
   }
 
   function aplicar(f) {
+    cancelarGuia();
     if (f === actual) return;
     actual = f;
     var animar = canFlip();
@@ -131,7 +166,13 @@
 
   // si una foto termina de cargar mientras las tarjetas vuelan (Flip las pone en absolute), medir ahí daba
   // un alto menor y lo de abajo subía 22 px en el teléfono: se espera a que termine el vuelo
-  function medir() { if (animando) { setTimeout(medir, 250); return; } fijarAlto(); carril(); }
+  function medir() {
+    if (animando) { setTimeout(medir, 250); return; }
+    // La foto mayor tiene 1024 px. La cortina puede ampliarla un 10 %.
+    list.style.setProperty("--fa-ancho-max", Math.floor(1024 / ((w.devicePixelRatio || 1) * 1.1)) + "px");
+    fijarAlto();
+    carril();
+  }
   var t = 0;
   w.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(medir, 120); });
   // las fotos perezosas y las fuentes cambian el alto: se vuelve a medir

@@ -60,14 +60,17 @@ html.fs-sin-fa .fs-vitrina{display:none}
   opacity:.66;will-change:transform;transform-origin:0 0;
 }
 .fs-huellas{opacity:.13}
+.pu-in{position:relative}
+.pu .fs-huellas{opacity:.18}
+.pu .fs-huella{filter:brightness(0) invert(1)}
 .fs-huella{                /* --fs-f: tenue al empezar el rastro en pantallas anchas (lo pone el JS) */
-  display:none;position:absolute;left:0;top:0;opacity:var(--fs-f, 1);
+  display:block;position:absolute;left:0;top:0;opacity:var(--fs-f, 1);
   background:url("../../img/fondos/nosotros-huella.webp") center / contain no-repeat;
 }
 @media (max-width:759.98px){
   .fs-luz__ventana{height:46%}
 }
-html.fs-sin-no .fs-luz,html.fs-sin-no .fs-huellas{display:none}
+html.fs-sin-no .fs-luz,html.fs-sin-no .no .fs-huellas{display:none}
 
 @media (prefers-reduced-motion:no-preference){
   .fs-luz__ventana{animation:fs-sol 26s ease-in-out infinite alternate both paused}

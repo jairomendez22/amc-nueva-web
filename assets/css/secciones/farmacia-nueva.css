@@ -1,0 +1,100 @@
+/* Farmacia AMC. La portada y el catálogo comparten cabecera, fuentes, controles y pie. */
+.fn{--ink:#0e1433;--text:#28345a;--muted:#495475;--blue:#2d5be3;--paper:white;--gold-deep:#755415;
+  background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.fn [hidden]{display:none!important}
+.fn :is(h1,h2,h3,.cart-head b,.cart-total-row b,.cat-price,.prod-price){font-family:Sora,Inter,sans-serif}
+.fn .sc-title{font-weight:800;letter-spacing:-.045em}
+.fn .fn-hero{background:radial-gradient(ellipse at 19% 6%,#e5f3ff,transparent 63%),linear-gradient(155deg,#fbfdff,#f7f3e9);
+  padding-top:clamp(125px,10vw,172px);padding-bottom:clamp(56px,6vw,100px)}
+.fn-hero .sc-wrap{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 50%;gap:5%}
+.fn .sc-eyebrow{color:#2049bd}
+.fn .fn-copy h1{font-size:clamp(52px,6.25vw,90px);line-height:1.04;letter-spacing:-.068em;
+  font-weight:800;margin:22px 0;color:#0e1433}
+.fn-copy h1 em{color:#2d5be3;font-family:inherit;font-style:normal;font-weight:inherit}
+.fn-copy .sc-lede{max-width:42ch}
+.fn-copy .sc-cta{gap:12px;margin-top:30px}
+.fn-mostrador{position:relative;margin:0;isolation:isolate;border-radius:36% 36px 36px 36px;
+  box-shadow:0 24px 55px -28px #162e7970;aspect-ratio:1.31;justify-self:center;width:100%;max-width:1290px}
+.fn-mostrador:before{content:"";position:absolute;inset:-11px 12px 12px -11px;border:2px solid #c5973d;border-radius:inherit;z-index:-1}
+.fn-mostrador img{display:block;object-fit:cover;height:100%;width:100%;border-radius:inherit}
+.fn .fn-cat{background:#f8fbff;padding-block:clamp(68px,6vw,102px)}
+.fn-cat .sc-head{margin-bottom:30px}
+.fn .cat-muestra{padding:14px 20px;color:#523b0b;border:1px solid #e0c88d;background:#fff5dc;font-size:15px;line-height:1.5;border-radius:16px;margin:0 0 26px}
+.fn .cat-controls{gap:18px;justify-content:space-between;margin:0 0 32px}
+.fn .cat-search{min-width:0;max-width:450px;min-height:54px;border-color:#93a3cb;color:#0e1433;background:white}
+.fn .cat-search:focus{outline:3px solid #2d5be3;outline-offset:2px}
+.fn .cat-search::placeholder{color:#4c5977}
+.fn .cat-chips{gap:10px;padding:6px;flex-wrap:wrap;overflow:visible}
+.fn .cat-chip{padding:0 16px}
+.fn .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.fn .cat-card{min-width:0;padding:clamp(15px,1.45vw,23px);border:1px solid #dfe7fb;border-radius:26px;
+  box-shadow:0 8px 28px #1229650a;background:white;overflow:hidden}
+.fn .cat-card:hover{transform:none;box-shadow:0 15px 35px #0c25581a}
+.fn :is(.cat-photo,.prod-photo){grid-template:minmax(0,1fr) / minmax(0,1fr)}
+.fn .cat-photo{height:clamp(165px,14vw,205px);background:#fff;margin-bottom:18px}
+.fn .cat-photo img,.fn .prod-photo img{min-height:0;max-height:100%;width:auto;height:auto;max-width:100%;padding:0;object-fit:contain}
+.fn .cat-name{font-size:clamp(18px,1.4vw,22px);font-weight:750;letter-spacing:-.03em;overflow-wrap:anywhere}
+.fn .cat-badge{background:#e4ebff;color:#1d3fa8;padding:6px 11px;font-size:11px;font-weight:700}
+.fn .cat-dot,.fn .prod-disp{display:none}
+.fn .cat-detalle{margin:2px 0 10px;padding:8px 0;min-height:40px;color:#2249c3;align-self:flex-start;font-size:15px}
+.fn .cat-card__foot{border-top:1px solid #dee5fa;flex-wrap:wrap;gap:10px}
+.fn .cat-price{font-size:15px;color:#354366}
+.fn .cat-buy{padding:0 14px;justify-content:center}
+.fn .cat-note{font-size:14px;color:#485572;margin:30px auto 0;max-width:78ch;text-align:center}
+.fn .fn-info{background:#fff}
+.fn .fn-info h2{text-align:center;margin:0 auto 44px}
+.fn .pi-card{background:#f3f7ff;border:1px solid #d9e3fe;border-radius:26px;box-shadow:none}
+.fn .pi-card h3{color:#0e1433;font-weight:750;letter-spacing:-.032em}
+.fn .pi-card .ic{background:#dce7ff;color:#2048be}
+.fn :is(.cart-modal,.prod-modal){z-index:200;background:#0e14337a}
+.fn :is(.cart-box,.prod-box){border-radius:28px;box-shadow:0 22px 80px #0e143348}
+.fn .cart-fab{min-width:64px;min-height:54px}
+.fn .cart-send{display:flex;justify-content:center}
+.fn .cart-total-row{flex-wrap:wrap;gap:6px}
+.fn .prod-actions .btn{min-height:52px}
+.fn :is(.prod-x,.cart-x,.cart-del,.cart-qty button){min-width:36px;min-height:36px;border-radius:50%;background:#e7eeff;color:#153593}
+.fn .prod-price,.fn .cart-total-row b{color:#193faa}
+.fn .nav-toggle{position:relative;z-index:65}
+.fn :is(.cart-box,.prod-box,.cat-card) :focus-visible{outline:3px solid #2d5be3;outline-offset:2px}
+@media(min-resolution:2dppx){.fn-mostrador{max-width:660px}}
+@media(min-resolution:3dppx){.fn-mostrador{max-width:440px}}
+@media(max-width:1100px){.fn .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fn .cat-controls{justify-content:center}}
+@media(max-width:899.98px){
+  .fn .fn-hero{padding-top:110px}
+  .fn-hero .sc-wrap{grid-template-columns:1fr;gap:42px}
+  .fn .fn-copy{text-align:center}
+  .fn .fn-copy h1{font-size:clamp(43px,10.4vw,76px);max-width:10ch;margin:16px auto}
+  .fn-copy .sc-lede{margin-inline:auto}
+  .fn-copy .sc-cta{justify-content:center;margin-top:22px}
+  .fn .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fn .cat-chips{justify-content:center}
+  .fn .fn-mostrador{width:96%;aspect-ratio:1.48}
+}
+@media(max-width:590px){
+  .fn .cat-grid{grid-template-columns:1fr}
+  .fn .cat-controls,.fn .cat-chips{width:100%;padding:0}
+  .fn .cat-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fn .cat-chip{font-size:14px;padding:0 5px;white-space:normal}
+  .fn-copy .sc-btn{font-size:14px;padding:0 13px;min-height:48px}
+  .fn .cat-search{font-size:16px}
+  .fn .cart-fab{left:12px;bottom:16px}
+  .fn .cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .fn .cart-item__info{grid-column:1/-1}
+  .fn .cart-qty{justify-content:start}
+  .fn .cart-item__info b{overflow-wrap:anywhere}
+  .fn .cat-card{padding:20px}
+}
+@keyframes fn-resorte{from{transform:translateY(35px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+@keyframes fn-abrir{from{clip-path:inset(100% 0 0 round 15px)}to{clip-path:inset(0 round 15px)}}
+@keyframes fn-acercar{from{scale:1.06}to{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+  .fn .cart-modal:not([hidden]) .cart-box{animation:fn-resorte .5s cubic-bezier(.2,1.52,.35,1)}
+  @supports(animation-timeline:view()){
+    .fn .cat-photo{view-timeline:--fn-card;animation:fn-abrir linear both;animation-timeline:--fn-card;animation-range:entry 0% entry 80%}
+    .fn .cat-photo img{animation:fn-acercar linear both;animation-timeline:--fn-card;animation-range:entry 0% entry 100%}
+    .fn .cat-card:focus-within .cat-photo{animation:none}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .fn .cat-card,.fn .cart-fab,.fn .cart-box,.fn .nav-links,.fn .sc-btn{transition:none;animation:none}
+}

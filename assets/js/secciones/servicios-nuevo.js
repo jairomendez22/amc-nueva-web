@@ -23,12 +23,13 @@
   var endTitle = sec.querySelector(".sv-end h3");
   var items = Array.prototype.slice.call(sec.querySelectorAll(".sv-item"));
   var header = document.getElementById("header");
-  var progNum = sec.querySelector(".sv-progress__num");
-  var progBar = sec.querySelector(".sv-progress__bar i");
   if (!track || !layer || !head || !endTitle || !items.length) return;
 
   var docEl = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var tactile = window.matchMedia("(hover: none), (pointer: coarse)");
+  var stableHeight;
+  function viewHeight() { return tactile.matches && stableHeight || window.innerHeight; }
   var wide = window.matchMedia("(min-width: 760px)");
   var gsap = window.gsap, ST = window.ScrollTrigger;
   var MIN_H = 600;                     /* alto mínimo (px) para el modo horizontal; medido con huellas-h.mjs */
@@ -329,6 +330,8 @@
     return hit || best;                     /* todavía sin cargar: el más grande (se recalcula al cargar) */
   }
   function zCapFor(i) {
+    // En táctiles la cortina se conserva, pero el zoom no cambia el encuadre durante el gesto.
+    if (tactile.matches) return 1;
     var im = zImgs[i], f = zFig[i], rw = im ? srcW(im) : 0;
     if (!f || !rw || !f.w) return 1;
     var ar = (+im.getAttribute("height") || 1) / (+im.getAttribute("width") || 1);
@@ -378,7 +381,7 @@
   }
   function zoomH() {
     if (!zOn || !zFig.length) return;
-    var x0 = zBase - trackX(), w = vw(), vh = window.innerHeight, st = tween && tween.scrollTrigger;
+    var x0 = zBase - trackX(), w = vw(), vh = viewHeight(), st = tween && tween.scrollTrigger;
     var D = st ? st.start - window.scrollY : 0;   /* px que le faltan a la sección para fijarse */
     for (var i = 0; i < zFig.length; i++) {
       /* acercamiento, por marco: 1 cuando su borde de arriba asoma por abajo de la pantalla, 0 al fijarse */
@@ -396,7 +399,7 @@
   }
   var zRaf = 0, zLast = 0, pT = [], pCur = [];
   function zTargetsV() {
-    var top = track.getBoundingClientRect().top, vh = window.innerHeight;
+    var top = track.getBoundingClientRect().top, vh = viewHeight();
     for (var i = 0; i < zFig.length; i++) pT[i] = zP(top + zFig[i].cy, zFig[i].h, vh);
   }
   function zApplyV(i, p) { zSet(i, zAt(i, p)); rSet(i, rAt(p, RV1)); }
@@ -522,7 +525,7 @@
       var cur = trackX(), w = vw(), left = maxX() - cur;
       pen = cur + w * (0.62 + 0.38 * clamp(1 - left / (w * 0.6), 0, 1));
     } else {
-      var vh = window.innerHeight, se = document.scrollingElement || docEl;
+      var vh = viewHeight(), se = document.scrollingElement || docEl;
       var rest = se.scrollHeight - vh - window.scrollY;
       pen = vh * ((wide.matches ? 0.7 : 0.74) + 0.3 * clamp(1 - rest / (vh * 0.6), 0, 1)) - track.getBoundingClientRect().top;
     }
@@ -548,20 +551,16 @@
     var h = header ? Math.ceil(header.getBoundingClientRect().bottom) : 72;
     sec.style.setProperty("--hdr", Math.max(48, h) + "px");
   }
-  var lastIdx = -1;
   function moveH() {
     if (mode !== "h") return;
     zoomH();                                                         /* [ZOOM] */
     if (!paws.length) return;
     D = target();
     apply(D);
-    var cur = trackX(), w = vw(), mx = maxX(), idx = 0;
+    var cur = trackX(), w = vw();
     for (var i = 0; i < items.length; i++) {
       if (itemL[i] < cur + w * 0.9) items[i].classList.add("is-in");
-      if (itemL[i] < cur + w * 0.5) idx = i;
     }
-    if (progBar) progBar.style.setProperty("--p", mx ? (cur / mx).toFixed(4) : "0");
-    if (progNum && idx !== lastIdx) { lastIdx = idx; progNum.textContent = (idx < 9 ? "0" : "") + (idx + 1); }
   }
   /* Con teclado: al enfocar un enlace de un servicio que está fuera de pantalla, llevar el scroll hasta él */
   function onFocusH(e) {
@@ -598,7 +597,14 @@
     pista.className = "sv-pista";
     sec.parentNode.insertBefore(pista, sec);
     pista.appendChild(sec);
-    function medirPista() { pista.style.height = (sec.offsetHeight + maxX()) + "px"; }
+    var anchoPista;
+    function medirPista() {
+      if (tactile.matches && anchoPista === vw()) return;
+      anchoPista = vw();
+      pista.style.height = (sec.offsetHeight + maxX()) + "px";
+    }
+    function fuentesListas() { anchoPista = null; }
+    if (document.fonts) document.fonts.ready.then(fuentesListas);
     medirPista();
     ST.addEventListener("refreshInit", medirPista);
     tween = gsap.to(track, {
@@ -684,16 +690,31 @@
        Si es muy bajo, la foto y su texto apilados no caben: se usa el respaldo vertical. */
     var probe = document.createElement("div");
     probe.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
-    function tallEnough() {
+    // El cambio de alto de la barra móvil no debe desmontar el sticky ni su ScrollTrigger.
+    var lastWidth, lastHeight, context;
+    function configure(force) {
+      var width = vw();
+      if (!force && width === lastWidth && (tactile.matches || lastHeight === window.innerHeight)) return;
+      lastWidth = width;
+      lastHeight = window.innerHeight;
       document.body.appendChild(probe);
-      var h = probe.offsetHeight;
+      stableHeight = probe.offsetHeight;
       probe.remove();
-      return h >= MIN_H;
+      var horizontal = !reduce.matches && stableHeight >= MIN_H;
+      if (context && !force && horizontal === (mode === "h")) {
+        sec.classList.toggle("sv-bajo", tactile.matches && stableHeight < 760);
+        ST.refresh();
+        return;
+      }
+      if (context) context.revert();
+      sec.classList.toggle("sv-bajo", tactile.matches && stableHeight < 760);
+      context = gsap.context(function () { return horizontal ? setupH() : setupV(); });
     }
-    gsap.matchMedia().add({
-      h: "(prefers-reduced-motion: no-preference) and (min-height: " + MIN_H + "px)",
-      v: "(prefers-reduced-motion: reduce), (max-height: " + (MIN_H - 0.02) + "px)"
-    }, function (ctx) { return ctx.conditions.h && tallEnough() ? setupH() : setupV(); });
+    configure(true);
+    window.addEventListener("resize", function () { configure(false); }, { passive: true });
+    [reduce, tactile].forEach(function (mq) {
+      mq.addEventListener("change", function () { configure(true); });
+    });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
     window.addEventListener("load", function () { ST.refresh(); });
   } else {

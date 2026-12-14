@@ -16,13 +16,13 @@
 <meta name="twitter:title" content="Consulta veterinaria y medicina general">
 <meta name="twitter:image" content="https://www.vetanimalmedicalcenter.com/img/consulta-veterinaria-santa-rosa.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base/styles.css?v=29">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Consulta veterinaria y medicina general", "url": "https://www.vetanimalmedicalcenter.com/consulta.html", "about": {"@type": "VeterinaryCare", "name": "Animal Medical Center", "url": "https://www.vetanimalmedicalcenter.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cada cuánto debo llevar a mi mascota a control si está sana?", "acceptedAnswer": {"@type": "Answer", "text": "Como regla general, una vez al año para perros y gatos adultos sanos. En mascotas mayores (más o menos desde los 7 años) recomendamos cada 6 meses, porque a esa edad los cambios de salud aparecen más rápido. Los cachorros y gatitos son caso aparte: en sus primeros meses vienen varias veces, cada pocas semanas, para completar su esquema de vacunas y desparasitación. En la consulta ajustamos la frecuencia a la edad y la salud de tu mascota."}}, {"@type": "Question", "name": "¿Qué llevo a la primera consulta?", "acceptedAnswer": {"@type": "Answer", "text": "Trae el carné de vacunas si lo tienes, la lista de lo que come y cualquier medicina que esté tomando. Si notaste algo puntual (vómito, heces raras, una herida), una foto o video ayuda mucho. A los gatos tráelos en transportadora para que viajen más tranquilos."}}, {"@type": "Question", "name": "¿Ya me pueden dar el tratamiento en la misma consulta?", "acceptedAnswer": {"@type": "Answer", "text": "En muchos casos sí: tras el examen definimos el plan y empezamos. En otros necesitamos exámenes para estar seguros antes de medicar, porque tratar sin un diagnóstico correcto puede hacer perder tiempo valioso. Siempre te explicamos el porqué antes de decidir."}}, {"@type": "Question", "name": "¿Cuánto cuesta la consulta?", "acceptedAnswer": {"@type": "Answer", "text": "La consulta en clínica cuesta $10 y a domicilio $15, más un recargo según la distancia. Vacunas, desparasitación o exámenes se cotizan aparte según lo que tu mascota necesite."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.vetanimalmedicalcenter.com/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://www.vetanimalmedicalcenter.com/#clinica"},{"@type":"ListItem","position":3,"name":"Consulta","item":"https://www.vetanimalmedicalcenter.com/consulta.html"}]}</script>
+<link rel="stylesheet" href="assets/css/base/fuentes-hero.css?v=2">
+<link rel="stylesheet" href="assets/css/secciones/seccion-pie.css?v=31">
+<link rel="stylesheet" href="assets/css/componentes/interaccion.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -33,7 +33,7 @@
       <span class="brand-text"><b>Animal Medical Center</b><span>Clínica y Farmacia Veterinaria</span></span>
     </a>
     <nav class="nav-links" id="menu">
-      <a href="index.html#clinica">Servicios</a>
+      <a href="index.html#servicios">Servicios</a>
       <a href="farmacia.html">Farmacia</a>
       <a href="index.html#nosotros">Nosotros</a>
       <a href="index.html#contacto">Contacto</a>
@@ -44,11 +44,11 @@
     </div>
   </div>
 </header>
-<main>
+<main id="contenido">
 <section class="svc-hero">
   <div class="svc-hero-grid">
     <div class="svc-hero-text">
-      <div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#clinica">Servicios</a> › Consulta</div>
+      <div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#servicios">Servicios</a> › Consulta</div>
       <span class="eyebrow" style="color:var(--gold-light)">Medicina general</span>
       <h1>Consulta veterinaria y medicina general</h1>
       <p>En Animal Medical Center revisamos a tu perro o gato de la cabeza a la cola, con calma y en palabras que entiendas. La consulta de medicina general es la puerta de entrada a todo: aquí escuchamos tu preocupación, examinamos a tu mascota y armamos juntos un plan claro, ya sea que venga enfermo o solo para su control sano.</p>
@@ -100,30 +100,71 @@
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="assets/img/logo-light.png" alt="Animal Medical Center" width="700" height="700" loading="lazy" decoding="async">
-        <p>Clínica y farmacia veterinaria. Tu mascota, nuestro compromiso inquebrantable.</p>
+<footer class="pi pi-amc" id="pie" aria-label="Pie de página">
+  <div class="pi-panel">
+    <div class="pi-links">
+      <div class="pi-centro">
+        <a href="index.html#inicio" class="pi-marca" aria-label="Animal Medical Center, inicio">
+          <img src="assets/img/logo-isotype.png" width="80" height="80" loading="lazy" alt="">
+          <span>Animal<br>Medical Center</span>
+        </a>
+        <address data-cfg="direccion">Av. Simón Bolívar y Libertad, esquina · Barrio Central · Santa Rosa – El Oro</address>
+        <a class="pi-ruta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Sim%C3%B3n+Bol%C3%ADvar+y+Libertad,+Santa+Rosa,+El+Oro,+Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
+        <details class="pi-mapa">
+          <summary>Ver mapa</summary>
+          <iframe title="Ubicación de Animal Medical Center en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.%20Sim%C3%B3n%20Bol%C3%ADvar%20y%20Libertad,%20Santa%20Rosa,%20El%20Oro,%20Ecuador&amp;z=16&amp;output=embed"></iframe>
+        </details>
       </div>
-      <div class="foot-col">
-        <h4>Servicios</h4>
-        <a href="consulta.html">Consulta</a><a href="cirugia.html">Cirugía</a>
-        <a href="ecografia.html">Ecografía</a><a href="hospitalizacion.html">Hospitalización</a>
-        <a href="laboratorio.html">Laboratorio</a><a href="oncologia.html">Oncología</a>
+      <nav class="pi-explora" aria-label="Explora">
+        <h2>Explora</h2>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#farmacia">Farmacia</a>
+        <a href="farmacia.html#catalogo">Ver catálogo</a>
+        <a href="index.html#por-que-elegirnos">Por qué elegirnos</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <nav class="pi-servicios" aria-label="Servicios veterinarios">
+        <h2>Servicios</h2>
+        <a href="consulta.html">Consulta</a>
+        <a href="cirugia.html">Cirugía</a>
+        <a href="ecografia.html">Ecografía</a>
+        <a href="hospitalizacion.html">Hospitalización</a>
+        <a href="laboratorio.html">Laboratorio</a>
+        <a href="oncologia.html">Oncología</a>
+      </nav>
+      <div class="pi-horas">
+        <h2>Horario</h2>
+        <p>Lunes a viernes<span data-cfg="horario_lv">Con cita previa</span></p>
+        <p>Sábados<span data-cfg="horario_sab">08:00 – 13:00</span></p>
+        <p>Domingos<span data-cfg="horario_dom">08:00 – 13:00</span></p>
       </div>
-      <div class="foot-col">
-        <h4>Contacto</h4>
-        <a href="https://wa.me/593969688873" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-        <a href="mailto:info@vetanimalmedicalcenter.com">info@vetanimalmedicalcenter.com</a>
-        <span>Av. Simón Bolívar y Libertad</span><span>Santa Rosa – El Oro – Ecuador</span>
-      </div>
+      <nav aria-label="Escríbenos">
+        <h2>Escríbenos</h2>
+        <a href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" class="pi-wa">WhatsApp <span data-cfg="whatsapp">0969688873</span></a>
+        <a class="pi-pedido" href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener">Pedir en farmacia</a>
+        <a href="mailto:info@vetanimalmedicalcenter.com" class="pi-info" title="info@vetanimalmedicalcenter.com">Correo general <span class="pi-mail" data-cfg="email">info@vetanimalmedicalcenter.com</span></a>
+        <a href="mailto:farmacia@vetanimalmedicalcenter.com" title="farmacia@vetanimalmedicalcenter.com">Correo de farmacia</a>
+        <a href="https://mascota.vetanimalmedicalcenter.com/" target="_blank" rel="noopener">Portal de tu mascota</a>
+        <a href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Agenda tu cita</a>
+      </nav>
     </div>
-    <div class="foot-bottom">
-      <span>© Animal Medical Center · Clínica y Farmacia Veterinaria</span>
-      <span>Hecho con cuidado para las mascotas 🐾</span>
+    <div class="pi-firma">
+      <nav class="pi-redes" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/AnimalMedicalCenterEC/" data-cfg-href="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/vet_animalmedicalcenter/" data-cfg-href="instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@animalmedicalcenterec" data-cfg-href="tiktok" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@AnimalMedicalCenterEC" data-cfg-href="youtube" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+      <p>© Animal Medical Center · Clínica y Farmacia Veterinaria</p>
+      <a class="pi-citas" href="mailto:citas@vetanimalmedicalcenter.com">citas@vetanimalmedicalcenter.com</a>
     </div>
+  </div>
+  <div class="pi-prado" aria-hidden="true" data-hierba="assets/img/pie-amc/prado-hierba.webp" data-alas="assets/img/pie-amc/prado-alas.webp">
+    <img class="pi-respaldo" src="assets/img/pie-amc/prado-quieto.webp?v=2" loading="lazy" decoding="async" width="1440" height="288" alt="">
+    <canvas class="pi-vuelo"></canvas>
+    <canvas class="pi-cesped"></canvas>
   </div>
 </footer>
 <!-- WhatsApp flotante -->
@@ -135,5 +176,7 @@
 <script>(function(){var b=document.body,t=document.getElementById("navToggle");if(!t)return;t.addEventListener("click",function(){var o=b.classList.toggle("nav-open");t.setAttribute("aria-expanded",o?"true":"false");});document.addEventListener("click",function(e){if(!b.classList.contains("nav-open"))return;if(e.target.closest(".nav-links")||e.target.closest("#navToggle"))return;b.classList.remove("nav-open");t.setAttribute("aria-expanded","false");});})();</script>
 <script src="assets/js/componentes/asistente.js?v=3"></script>
 <script src="assets/js/base/config.js?v=2"></script>
+<script src="assets/js/secciones/pie-amc.js?v=11" defer></script>
+<script src="assets/js/componentes/interaccion.js?v=2" defer></script>
 </body>
 </html>

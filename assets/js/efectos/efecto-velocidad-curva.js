@@ -1,11 +1,14 @@
 (() => {
   "use strict";
+  // En táctiles la foto se desplaza siempre con su marco nativo.
+  const touch = matchMedia("(hover: none), (pointer: coarse)");
+  if (touch.matches) return;
   const photos = document.querySelectorAll("#servicios .sv-fig > img");
   if (!photos.length || !("IntersectionObserver" in window)) return;
 
   const near = new Set();
   const active = new Set();
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)");
 
   // Copia reducida de cada foto, al tamaño que ocupa en el lienzo. Se prepara fuera del hilo
   // principal (createImageBitmap) cuando la foto se acerca: subir la imagen original (1536 px)

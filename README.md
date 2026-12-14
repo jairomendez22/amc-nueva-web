@@ -53,7 +53,7 @@ Hace falta un servidor local, aunque sea el de Python. Si abres `index.html` con
 │
 └── data/
     ├── contenido.json       Textos, horarios y teléfonos editables desde el panel de la clínica
-    └── productos.json       Catálogo de farmacia (vacío en la vista previa; ver «Limitaciones»)
+    └── productos.json       Catálogo de farmacia (muestra en la vista previa)
 ```
 
 **Regla general:** `css/` y `js/` usan las mismas cuatro capas. Para cambiar algo de una sección, sus estilos están en `assets/css/secciones/` y su comportamiento en `assets/js/secciones/`, con el mismo nombre.
@@ -77,8 +77,8 @@ Hace falta un servidor local, aunque sea el de Python. Si abres `index.html` con
 | **4 · Por qué elegirnos** (pulso) | `secciones/pulso.css` | `secciones/pulso.js` |
 | **5 · Nosotros** | `secciones/seccion-nosotros.css` | `secciones/seccion-nosotros.js` |
 | **6 · Contacto** (agenda) | `secciones/seccion-contacto.css` | `secciones/seccion-contacto.js` |
-| Pie de página | `secciones/seccion-pie.css` | (en `base/secciones-comun.js`) |
-| Catálogo de `farmacia.html` | `base/styles.css` | `secciones/catalogo.js` |
+| Pie de página | `secciones/seccion-pie.css` | `secciones/pie-amc.js` |
+| Catálogo de `farmacia.html` | `secciones/farmacia-nueva.css` | `secciones/catalogo.js` y `secciones/farmacia-nueva.js` |
 | Entrada con huella | `efectos/intro-huella.css` | `efectos/intro-huella-inicio.js`, `efectos/intro-huella.js` |
 | Seda y partículas de fondo (Three.js) | `efectos/fondo-vivo.css` | `efectos/fondo-vivo.js` → `efectos/fondo-vivo-escena.js` |
 | Fondo líquido de Servicios (WebGL) | `efectos/servicios-liquido.css` | `efectos/servicios-liquido.js` |
@@ -104,7 +104,7 @@ Las rutas de la tabla son relativas a `assets/css/` y `assets/js/`.
 
 GitHub Pages solo sirve archivos estáticos. Dos partes del sitio real necesitan el servidor de la clínica:
 
-- **Catálogo de farmacia:** el servidor genera `productos.json` desde el inventario. Aquí va vacío y la página invita a escribir por WhatsApp.
+- El catálogo de Farmacia incluye ocho artículos de muestra con fotos locales. El inventario real se genera desde la base de la clínica. Por WhatsApp se consultan cantidades, precio y disponibilidad.
 - **Asistente de chat:** responde desde `/api/asistente/chat`. Aquí no hay servidor, así que ofrece WhatsApp en su lugar.
 
 ---
