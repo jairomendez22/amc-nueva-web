@@ -207,7 +207,7 @@
     if (op) mover(indModo, op, { duration: 0.58, ease: "back.out(1.35)" });
     if (animar && ANIM) {
       var panel = q(m === "escribir" ? ".co-panel--escribir" : ".co-panel--agenda");
-      gsap.fromTo(panel, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity,visibility" });
+      gsap.fromTo(panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity" });
     }
   }
   ops.forEach(function (o) { o.querySelector("input").addEventListener("change", function () { aplicarModo(true); }); });

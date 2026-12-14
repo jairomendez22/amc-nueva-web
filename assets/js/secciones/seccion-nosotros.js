@@ -1,131 +1,264 @@
 /* ============================================================
-   Nosotros — Animal Medical Center (prototipo)
-   #7 de la investigación: foto viva dentro del titular y trazo dorado dibujado en vivo (DrawSVG).
-   - El titular no usa data-sc-titulo: la ventanita necesita mover palabras sueltas, y el SplitText de la base
-     rehace el HTML del titular. Aquí se anima a mano con la misma sensación de la base: cada renglón sube desde
-     su máscara (1,05 s, expo.out, 0,09 s entre renglones, al llegar al 88 % de la pantalla).
-   - Luego las palabras de ese renglón se separan y la ventanita se abre entre «tu» y «mascota» (solo transform:
-     el hueco ya está reservado en el CSS, sin saltos de alto). Después se dibuja el trazo dorado bajo «la familia».
-   - Con mouse, la foto de la ventanita se desplaza apenas dentro de su marco (foto viva). El texto no se toca.
-   Sin JS, sin GSAP o con «reducir movimiento»: ventanita abierta y trazo completo desde el inicio.
+   Nosotros — Animal Medical Center
+   Selector elástico Misión / Visión sin dependencias y aislado de interaccion.js.
+   - Sin JS: las pestañas permanecen ocultas y ambos textos se muestran completos.
+   - Con JS: patrón ARIA tablist/tab/tabpanel, teclado completo, toque/arrastre
+     horizontal suave y movimiento reducido respetado en vivo.
    ============================================================ */
 (function () {
   "use strict";
-  var w = window, doc = document;
+  var win = window, doc = document;
   var sec = doc.getElementById("nosotros");
   if (!sec) return;
-  var titulo = sec.querySelector(".no-titulo");
-  var mm = w.matchMedia;
-  var REDUCED = !!(mm && mm("(prefers-reduced-motion: reduce)").matches);
-  var FINE = !!(mm && mm("(hover: hover) and (pointer: fine)").matches);
-  var gsap = w.gsap, ST = w.ScrollTrigger, Draw = w.DrawSVGPlugin;
-  if (!gsap || !ST || REDUCED || !titulo) return;
-  gsap.registerPlugin(ST);
-  if (Draw) gsap.registerPlugin(Draw);
 
-  var masks = [].slice.call(titulo.querySelectorAll(".no-m"));
-  var words = masks.map(function (m) { return m.firstElementChild; });
-  var pill = titulo.querySelector(".no-ventana");
-  var foto = pill && pill.querySelector(".no-ventana__img");
-  var path = titulo.querySelector(".no-trazo__path");
+  var tablist = sec.querySelector('.no-tabs[role="tablist"]');
+  if (!tablist) return;
+  var tabs = [].slice.call(tablist.querySelectorAll('[role="tab"]'));
+  if (tabs.length < 2) return;
 
-  // Estado inicial (solo con movimiento): palabras bajo su máscara, ventanita cerrada, trazo sin dibujar.
-  // Se pone recién al crear el disparador (con las fuentes listas o a los 1,5 s): si las fuentes no llegan,
-  // el titular nunca queda escondido.
-  function esconder() {
-    titulo.classList.add("is-anima");
-    gsap.set(words, { yPercent: 118 });
-    if (pill) gsap.set(pill, { scale: 0 });
-    if (foto) gsap.set(foto, { scale: 1.35 });
-    if (path && Draw) gsap.set(path, { drawSVG: "0%" });
+  var panels = tabs.map(function (tab) {
+    var id = tab.getAttribute("aria-controls");
+    return id ? doc.getElementById(id) : null;
+  });
+  if (panels.some(function (p) { return !p; })) return;
+
+  var reduceMQ = win.matchMedia ? win.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var clamp = function (n, a, b) { return Math.max(a, Math.min(b, n)); };
+
+  // Activa el modo interactivo de una sola vista
+  sec.classList.add("no--js");
+  tablist.hidden = false;
+  panels.forEach(function (panel, i) {
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tabs[i].id);
+  });
+
+  // Resorte de dos bordes: el borde líder adelanta y el trasero lo sigue (estiramiento elástico)
+  var edges = [
+    { x: 0, v: 0, target: 0, k: 560, c: 34 },
+    { x: 0, v: 0, target: 0, k: 210, c: 22 }
+  ];
+  var active = Math.max(0, tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; }));
+  var baseY = 0, baseH = 0, baseW = 0;
+  var frame = 0, last = 0;
+  var drag = null, ignoreClick = false;
+
+  function draw() {
+    if (!baseW || !baseH) return;
+    var left = edges[0].x, right = edges[1].x;
+    var len = Math.max(24, right - left);
+    var h = baseH * clamp(Math.sqrt(baseW / len), 0.86, 1.04);
+    var y = baseY + (baseH - h) / 2;
+    tablist.style.setProperty("--no-x", left.toFixed(2) + "px");
+    tablist.style.setProperty("--no-y", y.toFixed(2) + "px");
+    tablist.style.setProperty("--no-w", len.toFixed(2) + "px");
+    tablist.style.setProperty("--no-h", h.toFixed(2) + "px");
+    tablist.classList.add("is-listo");
   }
 
-  // Renglones según el ancho actual: se agrupan las máscaras por su altura en pantalla
-  function renglones() {
-    var out = [], tops = [];
-    masks.forEach(function (m) {
-      var t = Math.round(m.getBoundingClientRect().top);
-      var i = -1;
-      for (var k = 0; k < tops.length; k++) if (Math.abs(tops[k] - t) < 4) { i = k; break; }
-      if (i < 0) { tops.push(t); out.push([]); i = out.length - 1; }
-      out[i].push(m);
-    });
-    return out;
-  }
-
-  var jugado = false, st = null;
-  function play() {
-    if (jugado) return;
-    jugado = true;
-    if (st) st.kill();
-    var lines = renglones();
-    var tl = gsap.timeline({
-      onComplete: function () {
-        titulo.classList.remove("is-anima");
-        gsap.set(masks, { clearProps: "transform" });
-        gsap.set(words, { clearProps: "transform" });
-        if (pill) gsap.set(pill, { clearProps: "transform" });
-      }
-    });
-    lines.forEach(function (ln, i) {
-      tl.to(ln.map(function (m) { return m.firstElementChild; }), { yPercent: 0, duration: 1.05, ease: "expo.out" }, i * 0.09);
-    });
-
-    var abre = 0;
-    if (pill) {
-      // renglón de la ventanita y palabras a cada lado
-      // (la ventanita está en escala 0: se mide con offsetTop/offsetHeight, que no ven el transform)
-      var cy = pill.offsetTop + pill.offsetHeight / 2;
-      var fila = -1, izq = [], der = [];
-      lines.forEach(function (ln, i) {
-        var t = ln[0].offsetTop, b = t + ln[0].offsetHeight;
-        if (cy >= t && cy <= b) fila = i;
-      });
-      if (fila >= 0) lines[fila].forEach(function (m) {
-        if (pill.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_PRECEDING) izq.push(m); else der.push(m);
-      });
-      // cuánto se cierra: el hueco entre la palabra de la izquierda y la de la derecha, menos un espacio normal
-      var d = 0;
-      if (izq.length && der.length) {
-        var a = izq[izq.length - 1], b2 = der[0];
-        var hueco = b2.offsetLeft - (a.offsetLeft + a.offsetWidth);
-        var espacio = masks[1].offsetLeft - (masks[0].offsetLeft + masks[0].offsetWidth);
-        d = Math.max(0, (hueco - espacio) / 2);
-      } else {
-        d = pill.offsetWidth / 2;
-      }
-      if (izq.length) gsap.set(izq, { x: d });
-      if (der.length) gsap.set(der, { x: -d });
-      abre = Math.max(0, fila) * 0.09 + 0.5;
-      if (izq.length + der.length) tl.to(izq.concat(der), { x: 0, duration: 0.95, ease: "expo.inOut" }, abre);
-      tl.to(pill, { scale: 1, duration: 0.95, ease: "expo.inOut" }, abre);
-      if (foto) tl.to(foto, { scale: 1, duration: 1.8, ease: "power2.out" }, abre + 0.1);
+  function stopFrame() {
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
     }
-    if (path && Draw) tl.to(path, { drawSVG: "100%", duration: 1.5, ease: "power2.inOut" }, abre + 0.7);
+    last = 0;
   }
 
-  var creado = false;
-  function crear() {
-    if (creado) return;
-    creado = true;
-    esconder();
-    st = ST.create({ trigger: titulo, start: "top 88%", onEnter: play, onEnterBack: play, onLeave: play });
-    // si la página ya cargó más abajo del titular, se muestra de una vez
-    if (st.scroll() > st.start) play();
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000 || 1 / 60, 1 / 30) / 4;
+    last = now;
+    var moving = false;
+    for (var j = 0; j < 2; j++) {
+      var s = edges[j];
+      for (var step = 0; step < 4; step++) {
+        s.v += ((s.target - s.x) * s.k - s.v * s.c) * dt;
+        s.x += s.v * dt;
+      }
+      if (Math.abs(s.target - s.x) < 0.08 && Math.abs(s.v) < 0.4) {
+        s.x = s.target;
+        s.v = 0;
+      } else {
+        moving = true;
+      }
+    }
+    draw();
+    if (moving) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      frame = 0;
+      last = 0;
+    }
   }
-  var fuentes = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
-  Promise.race([fuentes, new Promise(function (r) { setTimeout(r, 1500); })]).then(crear);
 
-  // Foto viva: con mouse, la foto se desplaza apenas dentro de la ventanita
-  if (FINE && foto) {
-    var qx = gsap.quickTo(foto, "xPercent", { duration: 0.9, ease: "power3.out" });
-    var qy = gsap.quickTo(foto, "yPercent", { duration: 0.9, ease: "power3.out" });
-    sec.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var r = sec.getBoundingClientRect();
-      qx(-((e.clientX - r.left) / r.width - 0.5) * 8);
-      qy(-((e.clientY - r.top) / r.height - 0.5) * 8);
+  function move(tab, instant, center) {
+    var w = tab.offsetWidth, h = tab.offsetHeight;
+    if (!w || !h) return;
+    baseY = tab.offsetTop;
+    baseH = h;
+    baseW = w;
+    var start = (center == null || reduceMQ.matches) ? tab.offsetLeft : center - w / 2;
+    var toRight = start + w / 2 > (edges[0].x + edges[1].x) / 2;
+    var snap = Boolean(instant || reduceMQ.matches || !tablist.classList.contains("is-listo"));
+
+    for (var i = 0; i < 2; i++) {
+      var s = edges[i];
+      s.target = start + i * w;
+      var lead = Boolean(i) === toRight;
+      if (drag && drag.live) {
+        s.k = lead ? 980 : 320;
+        s.c = lead ? 52 : 26;
+      } else {
+        s.k = lead ? 560 : 210;
+        s.c = lead ? 34 : 22;
+      }
+      if (snap) {
+        s.x = s.target;
+        s.v = 0;
+      }
+    }
+    if (snap) {
+      stopFrame();
+      draw();
+    } else if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function select(index, opts) {
+    var next = ((index % tabs.length) + tabs.length) % tabs.length;
+    var instant = Boolean(opts && opts.instant);
+    var shouldFocus = Boolean(opts && opts.focus);
+    active = next;
+
+    tabs.forEach(function (tab, i) {
+      var on = i === active;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.setAttribute("tabindex", on ? "0" : "-1");
+      var panel = panels[i];
+      panel.classList.toggle("is-activa", on);
+      if (on) {
+        panel.removeAttribute("aria-hidden");
+        panel.setAttribute("tabindex", "0");
+      } else {
+        panel.setAttribute("aria-hidden", "true");
+        panel.setAttribute("tabindex", "-1");
+      }
+      if ("inert" in panel) panel.inert = !on;
     });
-    sec.addEventListener("pointerleave", function () { qx(0); qy(0); });
+
+    move(tabs[active], instant);
+    if (shouldFocus) {
+      try { tabs[active].focus({ preventScroll: true }); } catch (_) { tabs[active].focus(); }
+    }
   }
+
+  function sync(instant) {
+    move(tabs[active], instant !== false);
+  }
+
+  // Clic y teclado (patrón WAI-ARIA Tabs)
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      if (ignoreClick) return;
+      select(i);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowRight" || k === "ArrowDown") {
+        e.preventDefault();
+        select(i + 1, { focus: true });
+      } else if (k === "ArrowLeft" || k === "ArrowUp") {
+        e.preventDefault();
+        select(i - 1, { focus: true });
+      } else if (k === "Home") {
+        e.preventDefault();
+        select(0, { focus: true });
+      } else if (k === "End") {
+        e.preventDefault();
+        select(tabs.length - 1, { focus: true });
+      } else if (k === "Enter" || k === " ") {
+        e.preventDefault();
+        select(i);
+      }
+    });
+  });
+
+  // Arrastre horizontal elástico sobre la pastilla (ratón y toque)
+  function centerOf(tab) {
+    return tab.offsetLeft + tab.offsetWidth / 2;
+  }
+
+  tablist.addEventListener("pointerdown", function (e) {
+    if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, live: false, index: active };
+  });
+
+  tablist.addEventListener("pointermove", function (e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    var dx = e.clientX - drag.x;
+    var dy = e.clientY - drag.y;
+    if (!drag.live) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+        drag = null;
+        return;
+      }
+      if (Math.abs(dx) < 6) return;
+      drag.live = true;
+      try { tablist.setPointerCapture(e.pointerId); } catch (_) { /* navegador sin captura */ }
+    }
+    var x = e.clientX - tablist.getBoundingClientRect().left;
+    var nearest = 0, best = Infinity;
+    for (var i = 0; i < tabs.length; i++) {
+      var d = Math.abs(centerOf(tabs[i]) - x);
+      if (d < best) { best = d; nearest = i; }
+    }
+    drag.index = nearest;
+    var minX = centerOf(tabs[0]);
+    var maxX = centerOf(tabs[tabs.length - 1]);
+    var clamped = clamp(x, minX, maxX);
+    var rubber = clamped + 7 * Math.tanh((x - clamped) / 24);
+    move(tabs[nearest], false, rubber);
+  });
+
+  function endDrag(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    var state = drag;
+    drag = null;
+    if (!state.live) return;
+    if (e.type === "pointerup") {
+      ignoreClick = true;
+      setTimeout(function () { ignoreClick = false; }, 0);
+      select(state.index);
+    } else {
+      sync(false);
+    }
+  }
+
+  win.addEventListener("pointerup", endDrag);
+  win.addEventListener("pointercancel", endDrag);
+
+  // Recalibración ante cambios de tamaño, fuentes o preferencia de movimiento
+  if (win.ResizeObserver) {
+    var ro = new ResizeObserver(function () { sync(true); });
+    ro.observe(tablist);
+    tabs.forEach(function (t) { ro.observe(t); });
+  }
+  win.addEventListener("resize", function () { sync(true); }, { passive: true });
+  doc.addEventListener("visibilitychange", function () {
+    if (doc.hidden) {
+      stopFrame();
+      sync(true);
+    }
+  });
+  if (reduceMQ.addEventListener) {
+    reduceMQ.addEventListener("change", function () { sync(true); });
+  } else if (reduceMQ.addListener) {
+    reduceMQ.addListener(function () { sync(true); });
+  }
+  if (doc.fonts && doc.fonts.ready) {
+    doc.fonts.ready.then(function () { sync(true); });
+  }
+
+  select(active, { instant: true });
 })();

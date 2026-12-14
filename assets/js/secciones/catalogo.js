@@ -3,7 +3,7 @@
    Detalle: info del producto (composición, especies, conservación…) SIN dosis (eso lo indica el veterinario). */
 (function () {
   "use strict";
-  var WA = "593969688873";
+  var WA = "593991520523";
   var grid = document.getElementById("catGrid");
   var chipsBox = document.getElementById("catChips");
   var search = document.getElementById("catSearch");

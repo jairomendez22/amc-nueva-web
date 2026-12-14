@@ -3,7 +3,7 @@
    Sin dependencias. Degrada solo: si el backend cae, ofrece el WhatsApp. */
 (function () {
   "use strict";
-  var WA = "593969688873";
+  var WA = "593991520523";
   var API = "/api/asistente/chat";
   var CHIPS = ["Horarios", "¿Dónde están?", "¿Qué servicios tienen?", "Agendar consulta"];
   var history = [];

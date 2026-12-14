@@ -159,7 +159,7 @@
       frame=0;
       if(!canvas.isConnected || reduce.matches || contrast.matches || el.matches(':disabled,[aria-disabled=true]'))return clear();
       const dt=clamp((now-last)/1000,1/240,1/30);last=now;
-      const age=pulse ? (now-pulse.time)/680 : 1;
+      const age=pulse ? Math.max(0,(now-pulse.time)/680) : 1;
       const active=state.hover || state.focus || age<.45;
       const far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y));
       const target=active ? far*1.13 : 0;
@@ -178,7 +178,7 @@
         const progress=clamp((age-.55)/.45,0,1);
         const radius=age<.36 ? peak*(1-(1-age/.36)**3) :
           peak*(1-.14*Math.sin(clamp((age-.36)/.19,0,1)*Math.PI))+progress*far;
-        ring.setAttribute('r',radius);
+        ring.setAttribute('r',Math.max(0,radius));
         ring.setAttribute('stroke-width',2.4-progress);
         ring.setAttribute('opacity',.85*(1-progress));
       }else ring.setAttribute('opacity',0);

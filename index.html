@@ -24,10 +24,10 @@
 <link rel="stylesheet" href="assets/css/base/secciones-comun.css?v=20">
 <link rel="stylesheet" href="assets/css/secciones/pulso.css?v=6">
 <link rel="stylesheet" href="assets/css/secciones/seccion-farmacia.css?v=21">
-<link rel="stylesheet" href="assets/css/secciones/seccion-nosotros.css?v=20">
+<link rel="stylesheet" href="assets/css/secciones/seccion-nosotros.css?v=22">
 <link rel="stylesheet" href="assets/css/efectos/efecto-velocidad-curva.css?v=4">
 <link rel="stylesheet" href="assets/css/secciones/seccion-contacto.css?v=21">
-<link rel="stylesheet" href="assets/css/secciones/seccion-pie.css?v=31">
+<link rel="stylesheet" href="assets/css/secciones/seccion-pie.css?v=32">
 <link rel="stylesheet" href="assets/css/componentes/hilo-secciones.css?v=20">
 <link rel="stylesheet" href="assets/css/efectos/intro-huella.css?v=20">
 <script src="assets/js/efectos/intro-huella-inicio.js?v=20"></script>
@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="assets/css/efectos/fondos-secciones.css?v=6">
 <link rel="stylesheet" href="assets/css/componentes/botones-vidrio.css?v=2">
 <link rel="stylesheet" href="assets/css/componentes/interaccion.css?v=2">
-<script src="assets/js/componentes/interaccion.js?v=2" defer></script>
+<script src="assets/js/componentes/interaccion.js?v=3" defer></script>
 </head>
 <body>
 <!-- ===== ENTRADA CON HUELLA (armar-pagina.py) ===== -->
@@ -290,7 +290,7 @@
         <p class="sc-lede">Lo que el médico receta, lo encuentras aquí mismo. Productos veterinarios confiables, con asesoría profesional incluida.</p>
         <p class="sc-cta">
           <a class="sc-btn burbuja burbuja--oro" href="farmacia.html">Ver catálogo y precios</a>
-          <a class="sc-btn sc-btn--line burbuja burbuja--wa" href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener"
+          <a class="sc-btn sc-btn--line burbuja burbuja--wa" href="https://wa.me/593991520523?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener"
              aria-label="Pedir por WhatsApp. Se abre en una pestaña nueva.">Pedir por WhatsApp</a>
         </p>
       </div>
@@ -530,82 +530,43 @@
   </div>
 </section>
 
-<!-- ===== Nosotros: foto viva dentro del titular, trazo dorado dibujado a mano y Misión/Visión (sin sello del lema desde 2026-12-09) =====
-     CSS: assets/css/secciones/seccion-nosotros.css · JS: assets/js/secciones/seccion-nosotros.js (necesita gsap, ScrollTrigger, DrawSVGPlugin y secciones-comun.js).
-     El titular lo anima seccion-nosotros.js (no lleva data-sc-titulo): sube por renglón con la misma máscara y tiempos
-     de la base, y luego se abre entre «tu» y «mascota» para dejar ver la ventanita. Sin JS o con «reducir movimiento»,
-     la ventanita está abierta y el trazo completo. El lector de pantalla lee la frase entera del aria-label
-     (las palabras sueltas van con aria-hidden, igual que hace SplitText en los otros titulares). -->
+<!-- ===== Nosotros: composición editorial asimétrica y tarjeta translúcida Misión/Visión =====
+     CSS: assets/css/secciones/seccion-nosotros.css · JS: assets/js/secciones/seccion-nosotros.js (sin dependencias).
+     Sin JS: las pestañas quedan ocultas y Misión y Visión se muestran completas. -->
 <section data-hilo="Nosotros" class="sc no" id="nosotros" aria-labelledby="no-titulo">
-  <svg class="no-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="noGoldIc" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#DDBB63"/>
-        <stop offset=".55" stop-color="#B8903C"/>
-        <stop offset="1" stop-color="#8E6C28"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <div class="sc-wrap">
-    <header class="sc-head">
-      <p class="sc-eyebrow">Conócenos</p>
-      <h2 class="sc-title no-titulo" id="no-titulo" aria-label="Una clínica que trata a tu mascota como de la familia"><span class="no-frase" aria-hidden="true"><span class="no-m"><span class="no-w">Una</span></span> <span class="no-m"><span class="no-w">clínica</span></span> <span class="no-m"><span class="no-w">que</span></span> <span class="no-m"><span class="no-w">trata</span></span> <span class="no-m"><span class="no-w">a</span></span> <span class="no-m"><span class="no-w">tu</span></span> <span class="no-ventana" aria-hidden="true"><img class="no-ventana__img" src="assets/img/nosotros/ventana-830.webp" srcset="assets/img/nosotros/ventana-415.webp 415w, assets/img/nosotros/ventana-830.webp 830w" sizes="(min-width: 900px) 180px, 110px" width="830" height="350" alt="" loading="lazy" decoding="async"></span> <span class="no-m"><span class="no-w">mascota</span></span> <span class="no-m"><span class="no-w">como</span></span> <span class="no-m"><span class="no-w">de</span></span> <span class="no-familia"><span class="no-m"><span class="no-w">la</span></span> <span class="no-m"><span class="no-w">familia</span></span><svg class="no-trazo" viewBox="0 0 320 64" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="noGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
-                <stop offset="0" stop-color="#B8903C"/>
-                <stop offset=".22" stop-color="#E9C976"/>
-                <stop offset=".46" stop-color="#C79A3E"/>
-                <stop offset=".7" stop-color="#F0D689"/>
-                <stop offset="1" stop-color="#A9822F"/>
-              </linearGradient>
-            </defs>
-            <path class="no-trazo__path" d="M5 34 C 52 25, 116 19, 180 19 C 226 19, 258 24, 276 32 C 292 39, 297 53, 285 57 C 271 61, 262 47, 275 37 C 287 28, 304 22, 317 17"/>
-          </svg></span></span></h2>
-      <div class="sc-head__side">
-        <p class="sc-lede">Somos <b class="no-marca">Animal Medical Center</b>, un centro de clínica y farmacia veterinaria donde la medicina de calidad se une a un trato humano. Creamos un ambiente acogedor para que tu mascota —y tú— se sientan cuidados.</p>
-      </div>
+  <div class="sc-wrap no-grid">
+    <header class="sc-head no-head">
+      <p class="no-eyebrow">Conócenos</p>
+      <h2 class="no-titulo" id="no-titulo">Tu mascota, parte de <em class="no-titulo__em">nuestra familia</em></h2>
+      <p class="no-lede">Somos <b class="no-marca">Animal Medical Center</b>, un centro de clínica y farmacia veterinaria donde la medicina de calidad se une a un trato humano. Creamos un ambiente acogedor para que tu mascota —y tú— se sientan cuidados.</p>
     </header>
 
-    <div class="no-cuerpo">
-      <div class="no-foto">
+    <div class="no-media">
+      <figure class="no-foto">
         <img class="no-foto__img" src="assets/img/nosotros/recepcion-1536.webp"
           srcset="assets/img/nosotros/recepcion-960.webp 960w, assets/img/nosotros/recepcion-1536.webp 1536w"
-          sizes="(min-width: 1024px) max(62vw, 820px), calc(100vw - 40px)"
+          sizes="(min-width: 1024px) min(62vw, 850px), calc(100vw - 40px)"
           width="1536" height="1024" loading="lazy" decoding="async"
           alt="Una familia llega con su golden retriever a la recepción luminosa de una clínica veterinaria y una recepcionista lo saluda">
-      </div>
+      </figure>
 
-      <ul class="no-mv">
-        <li class="no-mv__item">
-          <article class="no-card" data-sc-inclina aria-labelledby="no-mision">
-            <div class="no-card__top">
-              <span class="no-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
-                <circle cx="11" cy="13" r="7.6"/>
-                <circle cx="11" cy="13" r="4.1"/>
-                <circle class="no-g" cx="11" cy="13" r="2"/>
-                <path d="M11 13 18.6 5.4M18.6 5.4h2.6M18.6 5.4V2.8"/>
-              </svg></span>
-              <h3 class="no-card__name" id="no-mision">Misión</h3>
-            </div>
-            <p class="no-card__text">Brindar atención integral y de calidad a nuestros pacientes animales, promoviendo su salud y bienestar con servicios médicos y farmacéuticos excepcionales, en un ambiente donde mascotas y dueños se sientan cómodos y cuidados.</p>
+      <div class="no-card">
+        <div class="no-tabs" role="tablist" aria-label="Misión y Visión" hidden>
+          <span class="no-tab" id="no-tab-mision" role="tab" tabindex="0" aria-selected="true" aria-controls="no-panel-mision">Misión</span>
+          <span class="no-tab" id="no-tab-vision" role="tab" tabindex="-1" aria-selected="false" aria-controls="no-panel-vision">Visión</span>
+        </div>
+
+        <div class="no-panels">
+          <article class="no-panel is-activa" id="no-panel-mision" aria-labelledby="no-mision">
+            <h3 class="no-panel__title" id="no-mision">Misión</h3>
+            <p class="no-panel__text">Brindar atención integral y de calidad a nuestros pacientes animales, promoviendo su salud y bienestar con servicios médicos y farmacéuticos excepcionales, en un ambiente donde mascotas y dueños se sientan cómodos y cuidados.</p>
           </article>
-        </li>
-        <li class="no-mv__item">
-          <article class="no-card" data-sc-inclina aria-labelledby="no-vision">
-            <div class="no-card__top">
-              <span class="no-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
-                <path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12z"/>
-                <circle class="no-g" cx="12" cy="12" r="3.5"/>
-                <circle cx="12" cy="12" r="3.5"/>
-                <circle class="no-pupila" cx="12" cy="12" r="1.25"/>
-              </svg></span>
-              <h3 class="no-card__name" id="no-vision">Visión</h3>
-            </div>
-            <p class="no-card__text">Ser el referente en salud animal de nuestra comunidad, destacando por excelencia clínica, prácticas de vanguardia y tecnología actualizada, ampliando nuestros servicios y nuestro impacto positivo en la vida de las mascotas.</p>
+          <article class="no-panel" id="no-panel-vision" aria-labelledby="no-vision">
+            <h3 class="no-panel__title" id="no-vision">Visión</h3>
+            <p class="no-panel__text">Ser el referente en salud animal de nuestra comunidad, destacando por excelencia clínica, prácticas de vanguardia y tecnología actualizada, ampliando nuestros servicios y nuestro impacto positivo en la vida de las mascotas.</p>
           </article>
-        </li>
-      </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -643,7 +604,7 @@
             <p class="co-sinjs__txt">Elige el día y la hora en el portal de pre-consulta, o escríbenos por WhatsApp y te ayudamos a agendar.</p>
             <p class="co-acciones">
               <a class="sc-btn burbuja burbuja--oro" href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Agendar en el portal</a>
-              <a class="sc-btn sc-btn--line burbuja burbuja--wa" href="https://wa.me/593969688873" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+              <a class="sc-btn sc-btn--line burbuja burbuja--wa" href="https://wa.me/593991520523" target="_blank" rel="noopener">Escribir por WhatsApp</a>
             </p>
           </div>
 
@@ -711,7 +672,7 @@
                 <div><dt>Motivo</dt><dd id="co-r-motivo"></dd></div>
               </dl>
               <p class="co-pase__acciones">
-                <a class="sc-btn co-pase__wa burbuja burbuja--wa" id="co-wa" href="https://wa.me/593969688873" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+                <a class="sc-btn co-pase__wa burbuja burbuja--wa" id="co-wa" href="https://wa.me/593991520523" target="_blank" rel="noopener">Enviar por WhatsApp</a>
               </p>
               <p class="co-pase__alt"><a href="https://mascota.vetanimalmedicalcenter.com/pre" target="_blank" rel="noopener">Prefiero llenar la pre-consulta en el portal</a></p>
               <p class="co-pase__alt"><button class="co-volver" id="co-volver" type="button">Cambiar datos</button></p>
@@ -720,7 +681,7 @@
         </div>
 
         <div class="co-panel co-panel--escribir">
-          <form class="co-msg" id="co-msg" action="https://wa.me/593969688873" method="get" target="_blank">
+          <form class="co-msg" id="co-msg" action="https://wa.me/593991520523" method="get" target="_blank">
             <label class="co-etq" for="co-texto">Tu mensaje</label>
             <textarea class="co-input co-texto" id="co-texto" name="text" rows="4" required
               placeholder="Hola, quisiera consultar por mi mascota…"></textarea>
@@ -776,8 +737,8 @@
       </div>
       <nav aria-label="Escríbenos">
         <h2>Escríbenos</h2>
-        <a href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" class="pi-wa">WhatsApp <span data-cfg="whatsapp">0969688873</span></a>
-        <a class="pi-pedido" href="https://wa.me/593969688873?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener">Pedir en farmacia</a>
+        <a href="https://wa.me/593991520523?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" class="pi-wa">WhatsApp <span data-cfg="whatsapp">0991520523</span></a>
+        <a class="pi-pedido" href="https://wa.me/593991520523?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20la%20farmacia%20veterinaria" target="_blank" rel="noopener">Pedir en farmacia</a>
         <a href="mailto:info@vetanimalmedicalcenter.com" class="pi-info" title="info@vetanimalmedicalcenter.com">Correo general <span class="pi-mail" data-cfg="email">info@vetanimalmedicalcenter.com</span></a>
         <a href="mailto:farmacia@vetanimalmedicalcenter.com" title="farmacia@vetanimalmedicalcenter.com">Correo de farmacia</a>
         <a href="https://mascota.vetanimalmedicalcenter.com/" target="_blank" rel="noopener">Portal de tu mascota</a>
@@ -803,7 +764,7 @@
 </footer>
 <nav class="hs" id="hiloSecciones" aria-label="Secciones de la página"></nav>
 <!-- ===== FIN PIE ===== -->
-<a class="wa-float" href="https://wa.me/593969688873?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<a class="wa-float" href="https://wa.me/593991520523?text=Hola%20Animal%20Medical%20Center" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.86 11.86 0 01-1.59-5.95C.16 5.34 5.5 0 12.05 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.42c0 6.55-5.33 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zM6.6 20.13l.36.22a9.86 9.86 0 005.03 1.38h.01c5.45 0 9.88-4.43 9.88-9.88a9.82 9.82 0 00-2.89-6.99A9.82 9.82 0 0012.06 1.96c-5.45 0-9.88 4.43-9.88 9.88 0 1.86.52 3.68 1.5 5.25l.24.38-1 3.65 3.68-.99zM17.5 14.3c-.07-.12-.27-.2-.56-.34s-1.76-.87-2.03-.97-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.64.07a8.13 8.13 0 01-2.39-1.47 8.96 8.96 0 01-1.65-2.06c-.17-.3 0-.46.13-.6s.3-.35.44-.52.2-.3.3-.5.05-.37-.02-.52-.67-1.61-.92-2.21c-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37s-1.04 1.01-1.04 2.46 1.06 2.86 1.21 3.06 2.09 3.2 5.07 4.49c.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42s.25-1.28.17-1.4z"/></svg>
   <span>Escríbenos</span>
 </a>
@@ -820,9 +781,9 @@
 <script src="assets/js/base/secciones-comun.js?v=20" defer></script>
 <script src="assets/js/secciones/pulso.js?v=5" defer></script>
 <script src="assets/js/secciones/seccion-farmacia.js?v=21" defer></script>
-<script src="assets/js/secciones/seccion-nosotros.js?v=20" defer></script>
+<script src="assets/js/secciones/seccion-nosotros.js?v=21" defer></script>
 <script src="assets/js/efectos/efecto-velocidad-curva.js?v=8" defer></script>
-<script src="assets/js/secciones/seccion-contacto.js?v=21" defer></script>
+<script src="assets/js/secciones/seccion-contacto.js?v=22" defer></script>
 <script src="assets/js/componentes/hilo-secciones.js?v=20" defer></script>
 <script src="assets/js/base/config.js?v=2" defer></script>
 <!-- ===== FIN JS secciones nuevas ===== -->
@@ -831,7 +792,7 @@
 <script src="assets/js/efectos/fondo-vivo.js?v=3" defer></script>
 <script src="assets/js/efectos/servicios-liquido.js?v=3" defer></script>
 <script src="assets/js/efectos/fondos-secciones.js?v=6" defer></script>
-<script src="assets/js/componentes/asistente.js?v=3" defer></script>
+<script src="assets/js/componentes/asistente.js?v=4" defer></script>
 <script src="assets/js/componentes/botones-vidrio.js?v=3" defer></script>
 <script src="assets/js/secciones/pie-amc.js?v=11" defer></script>
 </body>
