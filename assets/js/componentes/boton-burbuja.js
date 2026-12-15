@@ -112,7 +112,7 @@
   }
 
   function iniciar(raiz) {
-    (raiz || document).querySelectorAll(".burbuja").forEach(montar);
+    (raiz || document).querySelectorAll(".burbuja[data-animar-letras]").forEach(montar);
   }
 
   window.Burbuja = { iniciar: iniciar };

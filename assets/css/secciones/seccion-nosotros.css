@@ -146,6 +146,7 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
   width: 100%;
   max-width: 260px;
   padding: 3px;
@@ -162,15 +163,12 @@
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
   width: var(--no-w, calc(50% - 3px));
   height: var(--no-h, calc(100% - 6px));
   border-radius: 999px;
-  background: var(--no-navy);
-  box-shadow:
-    inset 0 0 0 1px rgba(221, 187, 99, .45),
-    0 4px 12px -6px rgba(14, 20, 51, .42);
+  box-shadow: inset 0 0 0 2px #ac832c;
   transform: translate3d(var(--no-x, 3px), var(--no-y, 3px), 0);
   opacity: 0;
 }
@@ -180,6 +178,9 @@
 }
 
 .no-tab {
+  appearance: none;
+  border: 0;
+  background: white;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -198,7 +199,7 @@
 }
 
 .no-tab[aria-selected="true"] {
-  color: #FFFFFF;
+  font-weight: 700;
 }
 
 .no-tab:focus-visible {
@@ -207,12 +208,7 @@
   box-shadow: 0 0 0 5px rgba(221, 187, 99, .55);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .no-tab[aria-selected="false"]:hover {
-    color: var(--no-gold-ink);
-    background: rgba(194, 154, 69, .10);
-  }
-}
+
 
 /* ---------- Paneles: sin JS ambos visibles; con JS misma celda (cero saltos) ---------- */
 .no-panels {
